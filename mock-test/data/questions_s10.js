@@ -718,7 +718,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Qisman Indeks (Partial Index): Faqat CANCELLED Parvozlar!",
     "story": "Mock Q10 siri: `flight` da `'COMPLETED'` (96%) ni indekslamaslik kerak, lekin `'CANCELLED'` atigi 2%! Uni `WHERE status = 'CANCELLED'` bilan qisman indekslash juda samarali.",
-    "taskUz": "`flight` jadvalining (scheduled_departure) ustun(lar)i bo'yicha `ix_flight_cancelled_dep` nomli qisman (partial) indeks yarating (faqat `status` = 'CANCELLED' qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `flight`",
+    "taskUz": "`flight` jadvalining (scheduled_departure) ustun(lar)i bo'yicha `ix_flight_cancelled_dep` nomli qisman (partial) indeks yarating (faqat `status` qiymati 'CANCELLED' ga teng qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `flight`",
     "expectedSql": "CREATE INDEX ix_flight_cancelled_dep ON flight (scheduled_departure) WHERE status = 'CANCELLED';",
     "hint": "`CREATE INDEX ... ON flight (scheduled_departure) WHERE status = 'CANCELLED';`.",
     "tags": [
@@ -729,12 +729,12 @@
     "solutions": [
       "CREATE INDEX ix_flight_cancelled_dep ON flight (scheduled_departure) WHERE status = 'CANCELLED';"
     ],
-    "task": "`flight` jadvalining (scheduled_departure) ustun(lar)i bo'yicha `ix_flight_cancelled_dep` nomli qisman (partial) indeks yarating (faqat `status` = 'CANCELLED' qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `flight`",
+    "task": "`flight` jadvalining (scheduled_departure) ustun(lar)i bo'yicha `ix_flight_cancelled_dep` nomli qisman (partial) indeks yarating (faqat `status` qiymati 'CANCELLED' ga teng qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `flight`",
     "explanation": "`CREATE INDEX ... ON flight (scheduled_departure) WHERE status = 'CANCELLED';`.",
     "titleEn": "partial index (Partial Index): only CANCELLED flights!",
     "titleRu": "частичный индекс (Partial Index): только CANCELLED рейсы!",
-    "taskEn": "Create a partial index named `ix_flight_cancelled_dep` on table `flight` covering (scheduled_departure) covering only rows where `status` = 'CANCELLED'.\n\n📋 **Source Table(s):** `flight`",
-    "taskRu": "Создайте частичный индекс с именем `ix_flight_cancelled_dep` на таблице `flight` по (scheduled_departure) только для строк, где `status` = 'CANCELLED'.\n\n📋 **Исходные таблицы:** `flight`",
+    "taskEn": "Create a partial index named `ix_flight_cancelled_dep` on table `flight` covering (scheduled_departure) covering only rows where `status` equals 'CANCELLED'.\n\n📋 **Source Table(s):** `flight`",
+    "taskRu": "Создайте частичный индекс с именем `ix_flight_cancelled_dep` на таблице `flight` по (scheduled_departure) только для строк, где `status` равно 'CANCELLED'.\n\n📋 **Исходные таблицы:** `flight`",
     "hintEn": "`CREATE INDEX ... ON flight (scheduled_departure) WHERE status = 'CANCELLED';`.",
     "hintRu": "`CREATE INDEX ... ON flight (scheduled_departure) WHERE status = 'CANCELLED';`.",
     "difficultyEn": "Sector 10 • Hard",
@@ -747,7 +747,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Qisman Indeks: Faqat Ro'yxatdan O'tmagan Chiptalar (seat_no IS NULL)",
     "story": "Check-in dan o'tmagan chiptalarni tezkor topish uchun kichik va tezkor qisman indeks.",
-    "taskUz": "`ticket` jadvalining (flight_id) ustun(lar)i bo'yicha `ix_ticket_unchecked` nomli qisman (partial) indeks yarating (faqat `seat_no` bo'sh (NULL) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `ticket`",
+    "taskUz": "`ticket` jadvalining (flight_id) ustun(lar)i bo'yicha `ix_ticket_unchecked` nomli qisman (partial) indeks yarating (faqat `seat_no` qiymati ko'rsatilmagan (bo'sh) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `ticket`",
     "expectedSql": "CREATE INDEX ix_ticket_unchecked ON ticket (flight_id) WHERE seat_no IS NULL;",
     "hint": "`WHERE seat_no IS NULL`.",
     "tags": [
@@ -757,12 +757,12 @@
     "solutions": [
       "CREATE INDEX ix_ticket_unchecked ON ticket (flight_id) WHERE seat_no IS NULL;"
     ],
-    "task": "`ticket` jadvalining (flight_id) ustun(lar)i bo'yicha `ix_ticket_unchecked` nomli qisman (partial) indeks yarating (faqat `seat_no` bo'sh (NULL) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `ticket`",
+    "task": "`ticket` jadvalining (flight_id) ustun(lar)i bo'yicha `ix_ticket_unchecked` nomli qisman (partial) indeks yarating (faqat `seat_no` qiymati ko'rsatilmagan (bo'sh) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `ticket`",
     "explanation": "`WHERE seat_no IS NULL`.",
     "titleEn": "partial index: only unregistered tickets (seat_no IS NULL)",
     "titleRu": "частичный индекс: только незарегистрированных билеты (seat_no IS NULL)",
-    "taskEn": "Create a partial index named `ix_ticket_unchecked` on table `ticket` covering (flight_id) covering only rows where `seat_no` is missing (NULL).\n\n📋 **Source Table(s):** `ticket`",
-    "taskRu": "Создайте частичный индекс с именем `ix_ticket_unchecked` на таблице `ticket` по (flight_id) только для строк, где `seat_no` пусто (NULL).\n\n📋 **Исходные таблицы:** `ticket`",
+    "taskEn": "Create a partial index named `ix_ticket_unchecked` on table `ticket` covering (flight_id) covering only rows where `seat_no` is empty (no value recorded).\n\n📋 **Source Table(s):** `ticket`",
+    "taskRu": "Создайте частичный индекс с именем `ix_ticket_unchecked` на таблице `ticket` по (flight_id) только для строк, где `seat_no` не заполнено (пустое значение).\n\n📋 **Исходные таблицы:** `ticket`",
     "hintEn": "`WHERE seat_no IS NULL`.",
     "hintRu": "`WHERE seat_no IS NULL`.",
     "difficultyEn": "Sector 10 • Hard",
@@ -775,7 +775,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Qisman Indeks: Faqat Pudratchi Ta'mirlar (engineer_id IS NULL)",
     "story": "Tashqi pudratchilar bajargan ishlarni alohida indekslaymiz.",
-    "taskUz": "`maintenance_event` jadvalining (event_date) ustun(lar)i bo'yicha `ix_maint_contractor` nomli qisman (partial) indeks yarating (faqat `engineer_id` bo'sh (NULL) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `maintenance_event`",
+    "taskUz": "`maintenance_event` jadvalining (event_date) ustun(lar)i bo'yicha `ix_maint_contractor` nomli qisman (partial) indeks yarating (faqat `engineer_id` qiymati ko'rsatilmagan (bo'sh) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `maintenance_event`",
     "expectedSql": "CREATE INDEX ix_maint_contractor ON maintenance_event (event_date) WHERE engineer_id IS NULL;",
     "hint": "`WHERE engineer_id IS NULL`.",
     "tags": [
@@ -785,12 +785,12 @@
     "solutions": [
       "CREATE INDEX ix_maint_contractor ON maintenance_event (event_date) WHERE engineer_id IS NULL;"
     ],
-    "task": "`maintenance_event` jadvalining (event_date) ustun(lar)i bo'yicha `ix_maint_contractor` nomli qisman (partial) indeks yarating (faqat `engineer_id` bo'sh (NULL) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `maintenance_event`",
+    "task": "`maintenance_event` jadvalining (event_date) ustun(lar)i bo'yicha `ix_maint_contractor` nomli qisman (partial) indeks yarating (faqat `engineer_id` qiymati ko'rsatilmagan (bo'sh) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `maintenance_event`",
     "explanation": "`WHERE engineer_id IS NULL`.",
     "titleEn": "partial index: only contractor maintenance (engineer_id IS NULL)",
     "titleRu": "частичный индекс: только подрядчик техобслуживание (engineer_id IS NULL)",
-    "taskEn": "Create a partial index named `ix_maint_contractor` on table `maintenance_event` covering (event_date) covering only rows where `engineer_id` is missing (NULL).\n\n📋 **Source Table(s):** `maintenance_event`",
-    "taskRu": "Создайте частичный индекс с именем `ix_maint_contractor` на таблице `maintenance_event` по (event_date) только для строк, где `engineer_id` пусто (NULL).\n\n📋 **Исходные таблицы:** `maintenance_event`",
+    "taskEn": "Create a partial index named `ix_maint_contractor` on table `maintenance_event` covering (event_date) covering only rows where `engineer_id` is empty (no value recorded).\n\n📋 **Source Table(s):** `maintenance_event`",
+    "taskRu": "Создайте частичный индекс с именем `ix_maint_contractor` на таблице `maintenance_event` по (event_date) только для строк, где `engineer_id` не заполнено (пустое значение).\n\n📋 **Исходные таблицы:** `maintenance_event`",
     "hintEn": "`WHERE engineer_id IS NULL`.",
     "hintRu": "`WHERE engineer_id IS NULL`.",
     "difficultyEn": "Sector 10 • Hard",
@@ -803,7 +803,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Qisman Indeks: Bonus Olmaydigan Xodimlar",
     "story": "Bonus sxemasidan tashqaridagi xodimlar uchun qisman indeks.",
-    "taskUz": "`employee` jadvalining (salary) ustun(lar)i bo'yicha `ix_emp_no_bonus` nomli qisman (partial) indeks yarating (faqat `bonus` bo'sh (NULL) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `employee`",
+    "taskUz": "`employee` jadvalining (salary) ustun(lar)i bo'yicha `ix_emp_no_bonus` nomli qisman (partial) indeks yarating (faqat `bonus` qiymati ko'rsatilmagan (bo'sh) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `employee`",
     "expectedSql": "CREATE INDEX ix_emp_no_bonus ON employee (salary) WHERE bonus IS NULL;",
     "hint": "`WHERE bonus IS NULL`.",
     "tags": [
@@ -813,12 +813,12 @@
     "solutions": [
       "CREATE INDEX ix_emp_no_bonus ON employee (salary) WHERE bonus IS NULL;"
     ],
-    "task": "`employee` jadvalining (salary) ustun(lar)i bo'yicha `ix_emp_no_bonus` nomli qisman (partial) indeks yarating (faqat `bonus` bo'sh (NULL) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `employee`",
+    "task": "`employee` jadvalining (salary) ustun(lar)i bo'yicha `ix_emp_no_bonus` nomli qisman (partial) indeks yarating (faqat `bonus` qiymati ko'rsatilmagan (bo'sh) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `employee`",
     "explanation": "`WHERE bonus IS NULL`.",
     "titleEn": "partial index: Bonus without employees",
     "titleRu": "частичный индекс: Bonus не получающие сотрудники",
-    "taskEn": "Create a partial index named `ix_emp_no_bonus` on table `employee` covering (salary) covering only rows where `bonus` is missing (NULL).\n\n📋 **Source Table(s):** `employee`",
-    "taskRu": "Создайте частичный индекс с именем `ix_emp_no_bonus` на таблице `employee` по (salary) только для строк, где `bonus` пусто (NULL).\n\n📋 **Исходные таблицы:** `employee`",
+    "taskEn": "Create a partial index named `ix_emp_no_bonus` on table `employee` covering (salary) covering only rows where `bonus` is empty (no value recorded).\n\n📋 **Source Table(s):** `employee`",
+    "taskRu": "Создайте частичный индекс с именем `ix_emp_no_bonus` на таблице `employee` по (salary) только для строк, где `bonus` не заполнено (пустое значение).\n\n📋 **Исходные таблицы:** `employee`",
     "hintEn": "`WHERE bonus IS NULL`.",
     "hintRu": "`WHERE bonus IS NULL`.",
     "difficultyEn": "Sector 10 • Hard",
@@ -831,7 +831,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Qisman Indeks: Saqlashdagi Samolyotlar (home_base IS NULL)",
     "story": "`STORED` holatdagi samolyotlarni kuzatish uchun `WHERE home_base IS NULL` qisman indeksi.",
-    "taskUz": "`aircraft` jadvalining (delivery_date) ustun(lar)i bo'yicha `ix_aircraft_stored` nomli qisman (partial) indeks yarating (faqat `home_base` bo'sh (NULL) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `aircraft`",
+    "taskUz": "`aircraft` jadvalining (delivery_date) ustun(lar)i bo'yicha `ix_aircraft_stored` nomli qisman (partial) indeks yarating (faqat `home_base` qiymati ko'rsatilmagan (bo'sh) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `aircraft`",
     "expectedSql": "CREATE INDEX ix_aircraft_stored ON aircraft (delivery_date) WHERE home_base IS NULL;",
     "hint": "`WHERE home_base IS NULL`.",
     "tags": [
@@ -841,12 +841,12 @@
     "solutions": [
       "CREATE INDEX ix_aircraft_stored ON aircraft (delivery_date) WHERE home_base IS NULL;"
     ],
-    "task": "`aircraft` jadvalining (delivery_date) ustun(lar)i bo'yicha `ix_aircraft_stored` nomli qisman (partial) indeks yarating (faqat `home_base` bo'sh (NULL) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `aircraft`",
+    "task": "`aircraft` jadvalining (delivery_date) ustun(lar)i bo'yicha `ix_aircraft_stored` nomli qisman (partial) indeks yarating (faqat `home_base` qiymati ko'rsatilmagan (bo'sh) qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `aircraft`",
     "explanation": "`WHERE home_base IS NULL`.",
     "titleEn": "partial index: Saqlashdagi aircraft (home_base IS NULL)",
     "titleRu": "частичный индекс: Saqlashdagi самолёты (home_base IS NULL)",
-    "taskEn": "Create a partial index named `ix_aircraft_stored` on table `aircraft` covering (delivery_date) covering only rows where `home_base` is missing (NULL).\n\n📋 **Source Table(s):** `aircraft`",
-    "taskRu": "Создайте частичный индекс с именем `ix_aircraft_stored` на таблице `aircraft` по (delivery_date) только для строк, где `home_base` пусто (NULL).\n\n📋 **Исходные таблицы:** `aircraft`",
+    "taskEn": "Create a partial index named `ix_aircraft_stored` on table `aircraft` covering (delivery_date) covering only rows where `home_base` is empty (no value recorded).\n\n📋 **Source Table(s):** `aircraft`",
+    "taskRu": "Создайте частичный индекс с именем `ix_aircraft_stored` на таблице `aircraft` по (delivery_date) только для строк, где `home_base` не заполнено (пустое значение).\n\n📋 **Исходные таблицы:** `aircraft`",
     "hintEn": "`WHERE home_base IS NULL`.",
     "hintRu": "`WHERE home_base IS NULL`.",
     "difficultyEn": "Sector 10 • Hard",
@@ -915,7 +915,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Qisman Indeks: Faqat Ichki Yo'nalishlar (is_international = FALSE)",
     "story": "`route` da ichki yo'nalishlar juda kam; ularni alohida qisman indeks bilan ajrating.",
-    "taskUz": "`route` jadvalining (origin_code) ustun(lar)i bo'yicha `ix_route_domestic` nomli qisman (partial) indeks yarating (faqat `is_international` = FALSE qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `route`",
+    "taskUz": "`route` jadvalining (origin_code) ustun(lar)i bo'yicha `ix_route_domestic` nomli qisman (partial) indeks yarating (faqat `is_international` qiymati FALSE ga teng qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `route`",
     "expectedSql": "CREATE INDEX ix_route_domestic ON route (origin_code) WHERE is_international = FALSE;",
     "hint": "`WHERE is_international = FALSE`.",
     "tags": [
@@ -925,12 +925,12 @@
     "solutions": [
       "CREATE INDEX ix_route_domestic ON route (origin_code) WHERE is_international = FALSE;"
     ],
-    "task": "`route` jadvalining (origin_code) ustun(lar)i bo'yicha `ix_route_domestic` nomli qisman (partial) indeks yarating (faqat `is_international` = FALSE qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `route`",
+    "task": "`route` jadvalining (origin_code) ustun(lar)i bo'yicha `ix_route_domestic` nomli qisman (partial) indeks yarating (faqat `is_international` qiymati FALSE ga teng qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `route`",
     "explanation": "`WHERE is_international = FALSE`.",
     "titleEn": "partial index: only inner routes (is_international = FALSE)",
     "titleRu": "частичный индекс: только внутренний маршруты (is_international = FALSE)",
-    "taskEn": "Create a partial index named `ix_route_domestic` on table `route` covering (origin_code) covering only rows where `is_international` = FALSE.\n\n📋 **Source Table(s):** `route`",
-    "taskRu": "Создайте частичный индекс с именем `ix_route_domestic` на таблице `route` по (origin_code) только для строк, где `is_international` = FALSE.\n\n📋 **Исходные таблицы:** `route`",
+    "taskEn": "Create a partial index named `ix_route_domestic` on table `route` covering (origin_code) covering only rows where `is_international` equals FALSE.\n\n📋 **Source Table(s):** `route`",
+    "taskRu": "Создайте частичный индекс с именем `ix_route_domestic` на таблице `route` по (origin_code) только для строк, где `is_international` равно FALSE.\n\n📋 **Исходные таблицы:** `route`",
     "hintEn": "`WHERE is_international = FALSE`.",
     "hintRu": "`WHERE is_international = FALSE`.",
     "difficultyEn": "Sector 10 • Hard",
@@ -971,7 +971,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Qisman Indeks: 1000+ Qimmat Chiptalar (price >= 1000)",
     "story": "Faqat qimmat chiptalarni (`WHERE price >= 1000`) tez qidirish uchun qisman indeks.",
-    "taskUz": "`ticket` jadvalining (flight_id) ustun(lar)i bo'yicha `ix_ticket_high_value` nomli qisman (partial) indeks yarating (faqat `price` >= 1000 qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `ticket`",
+    "taskUz": "`ticket` jadvalining (flight_id) ustun(lar)i bo'yicha `ix_ticket_high_value` nomli qisman (partial) indeks yarating (faqat `price` qiymati 1000 dan katta yoki teng qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `ticket`",
     "expectedSql": "CREATE INDEX ix_ticket_high_value ON ticket (flight_id) WHERE price >= 1000;",
     "hint": "`WHERE price >= 1000`.",
     "tags": [
@@ -981,12 +981,12 @@
     "solutions": [
       "CREATE INDEX ix_ticket_high_value ON ticket (flight_id) WHERE price >= 1000;"
     ],
-    "task": "`ticket` jadvalining (flight_id) ustun(lar)i bo'yicha `ix_ticket_high_value` nomli qisman (partial) indeks yarating (faqat `price` >= 1000 qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `ticket`",
+    "task": "`ticket` jadvalining (flight_id) ustun(lar)i bo'yicha `ix_ticket_high_value` nomli qisman (partial) indeks yarating (faqat `price` qiymati 1000 dan katta yoki teng qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `ticket`",
     "explanation": "`WHERE price >= 1000`.",
     "titleEn": "partial index: 1000+ expensive tickets (price >= 1000)",
     "titleRu": "частичный индекс: 1000+ дорогой билеты (price >= 1000)",
-    "taskEn": "Create a partial index named `ix_ticket_high_value` on table `ticket` covering (flight_id) covering only rows where `price` >= 1000.\n\n📋 **Source Table(s):** `ticket`",
-    "taskRu": "Создайте частичный индекс с именем `ix_ticket_high_value` на таблице `ticket` по (flight_id) только для строк, где `price` >= 1000.\n\n📋 **Исходные таблицы:** `ticket`",
+    "taskEn": "Create a partial index named `ix_ticket_high_value` on table `ticket` covering (flight_id) covering only rows where `price` is greater than or equal to 1000.\n\n📋 **Source Table(s):** `ticket`",
+    "taskRu": "Создайте частичный индекс с именем `ix_ticket_high_value` на таблице `ticket` по (flight_id) только для строк, где `price` больше или равно 1000.\n\n📋 **Исходные таблицы:** `ticket`",
     "hintEn": "`WHERE price >= 1000`.",
     "hintRu": "`WHERE price >= 1000`.",
     "difficultyEn": "Sector 10 • Hard",
@@ -999,7 +999,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Asosi: Mock Q1 So'rovi Rejasini Ko'rish",
     "story": "Mock Q10 da so'rovni real bajarmasdan rejasini ko'rish uchun `EXPLAIN` ishlatiladi.",
-    "taskUz": "`aircraft` jadvalidan `registration`, `delivery_date` ustunlarini (`delivery_date` >= `'2018-01-01'` shartida) olish so'rovining taxminiy bajarilish rejasini tekshiring. Natijani `delivery_date` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft`",
+    "taskUz": "`aircraft` jadvalidan `registration`, `delivery_date` ustunlarini (`delivery_date` qiymati `'2018-01-01'` dan katta yoki teng shartida) olish so'rovining taxminiy bajarilish rejasini tekshiring. Natijani `delivery_date` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft`",
     "expectedSql": "EXPLAIN SELECT registration, delivery_date FROM aircraft WHERE delivery_date >= DATE '2018-01-01' ORDER BY delivery_date;",
     "hint": "So'rov boshiga `EXPLAIN` qo'ying.",
     "tags": [
@@ -1010,12 +1010,12 @@
     "solutions": [
       "EXPLAIN SELECT registration, delivery_date FROM aircraft WHERE delivery_date >= DATE '2018-01-01' ORDER BY delivery_date;"
     ],
-    "task": "`aircraft` jadvalidan `registration`, `delivery_date` ustunlarini (`delivery_date` >= `'2018-01-01'` shartida) olish so'rovining taxminiy bajarilish rejasini tekshiring. Natijani `delivery_date` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft`",
+    "task": "`aircraft` jadvalidan `registration`, `delivery_date` ustunlarini (`delivery_date` qiymati `'2018-01-01'` dan katta yoki teng shartida) olish so'rovining taxminiy bajarilish rejasini tekshiring. Natijani `delivery_date` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft`",
     "explanation": "So'rov boshiga `EXPLAIN` qo'ying.",
     "titleEn": "basics: Mock Q1 query Rejasini inspect",
     "titleRu": "основы: Mock Q1 запрос Rejasini просмотреть",
-    "taskEn": "Inspect the estimated query execution plan for querying `registration`, `delivery_date` from `aircraft` where `delivery_date` >= `'2018-01-01'`. Sort results by `delivery_date` (ascending).\n\n📋 **Source Table(s):** `aircraft`",
-    "taskRu": "Проверьте оценочный план выполнения для запроса, выбирающего `registration`, `delivery_date` из `aircraft` при условии `delivery_date` >= `'2018-01-01'`. Отсортируйте результат по `delivery_date` (по возрастанию).\n\n📋 **Исходные таблицы:** `aircraft`",
+    "taskEn": "Inspect the estimated query execution plan for querying `registration`, `delivery_date` from `aircraft` where `delivery_date` is greater than or equal to `'2018-01-01'`. Sort results by `delivery_date` (ascending).\n\n📋 **Source Table(s):** `aircraft`",
+    "taskRu": "Проверьте оценочный план выполнения для запроса, выбирающего `registration`, `delivery_date` из `aircraft` при условии `delivery_date` больше или равно `'2018-01-01'`. Отсортируйте результат по `delivery_date` (по возрастанию).\n\n📋 **Исходные таблицы:** `aircraft`",
     "hintEn": "query start / head `EXPLAIN` place / put.",
     "hintRu": "запрос начало `EXPLAIN` поставьте.",
     "difficultyEn": "Sector 10 • Hard",
@@ -1028,7 +1028,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Haqiqiy Bajarilish Vaqti va Qatorlarni Tekshirish",
     "story": "`EXPLAIN ANALYZE` so'rovni haqiqatda ishga tushirib, taxminiy va haqiqiy (`actual rows`) qiymatlarni ko'rsatadi.",
-    "taskUz": "`employee` jadvalidan `last_name`, `salary` ustunlarini (`salary` > 75000 shartida) olish so'rovining haqiqiy bajarilish rejasi va vaqtini tekshiring. Natijani `salary` bo'yicha kamayish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee`",
+    "taskUz": "`employee` jadvalidan `last_name`, `salary` ustunlarini (`salary` qiymati 75000 dan katta shartida) olish so'rovining haqiqiy bajarilish rejasi va vaqtini tekshiring. Natijani `salary` bo'yicha kamayish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee`",
     "expectedSql": "EXPLAIN ANALYZE SELECT last_name, salary FROM employee WHERE salary > 75000 ORDER BY salary DESC;",
     "hint": "`EXPLAIN ANALYZE SELECT ...`.",
     "tags": [
@@ -1038,12 +1038,12 @@
     "solutions": [
       "EXPLAIN ANALYZE SELECT last_name, salary FROM employee WHERE salary > 75000 ORDER BY salary DESC;"
     ],
-    "task": "`employee` jadvalidan `last_name`, `salary` ustunlarini (`salary` > 75000 shartida) olish so'rovining haqiqiy bajarilish rejasi va vaqtini tekshiring. Natijani `salary` bo'yicha kamayish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee`",
+    "task": "`employee` jadvalidan `last_name`, `salary` ustunlarini (`salary` qiymati 75000 dan katta shartida) olish so'rovining haqiqiy bajarilish rejasi va vaqtini tekshiring. Natijani `salary` bo'yicha kamayish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee`",
     "explanation": "`EXPLAIN ANALYZE SELECT ...`.",
     "titleEn": "actual Bajarilish time and rows check",
     "titleRu": "фактический Bajarilish время и строки проверить",
-    "taskEn": "Inspect the actual execution plan and timing for querying `last_name`, `salary` from `employee` where `salary` > 75000. Sort results by `salary` (descending).\n\n📋 **Source Table(s):** `employee`",
-    "taskRu": "Проверьте фактический план выполнения и время для запроса, выбирающего `last_name`, `salary` из `employee` при условии `salary` > 75000. Отсортируйте результат по `salary` (по убыванию).\n\n📋 **Исходные таблицы:** `employee`",
+    "taskEn": "Inspect the actual execution plan and timing for querying `last_name`, `salary` from `employee` where `salary` is greater than 75000. Sort results by `salary` (descending).\n\n📋 **Source Table(s):** `employee`",
+    "taskRu": "Проверьте фактический план выполнения и время для запроса, выбирающего `last_name`, `salary` из `employee` при условии `salary` больше 75000. Отсортируйте результат по `salary` (по убыванию).\n\n📋 **Исходные таблицы:** `employee`",
     "hintEn": "`EXPLAIN ANALYZE SELECT ...`.",
     "hintRu": "`EXPLAIN ANALYZE SELECT ...`.",
     "difficultyEn": "Sector 10 • Hard",
@@ -1056,7 +1056,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Xotira Bloklarini (Buffers) O'lchash",
     "story": "Mock Q10 ning eng asosiy vositasi: `BUFFERS` opsiyasi `shared hit` va `read` bloklar sonini (I/O narxini) ko'rsatadi!",
-    "taskUz": "`flight` jadvalidan `flight_no`, `scheduled_departure` ustunlarini (`aircraft_id` = 28; `scheduled_departure` >= `'2025-04-01'`; `scheduled_departure` < DATE '2025-04-11'; shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring.\n\n📋 **Manba Jadval(lar):** `flight`",
+    "taskUz": "`flight` jadvalidan `flight_no`, `scheduled_departure` ustunlarini (`aircraft_id` qiymati 28 ga teng; `scheduled_departure` qiymati `'2025-04-01'` dan katta yoki teng; `scheduled_departure` qiymati DATE '2025-04-11'; dan kichik shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring.\n\n📋 **Manba Jadval(lar):** `flight`",
     "expectedSql": "EXPLAIN (ANALYZE, BUFFERS) SELECT flight_no, scheduled_departure FROM flight WHERE aircraft_id = 28 AND scheduled_departure >= DATE '2025-04-01' AND scheduled_departure < DATE '2025-04-11';",
     "hint": "`EXPLAIN (ANALYZE, BUFFERS) SELECT ...` sintaksisidan foydalaning.",
     "tags": [
@@ -1066,12 +1066,12 @@
     "solutions": [
       "EXPLAIN (ANALYZE, BUFFERS) SELECT flight_no, scheduled_departure FROM flight WHERE aircraft_id = 28 AND scheduled_departure >= DATE '2025-04-01' AND scheduled_departure < DATE '2025-04-11';"
     ],
-    "task": "`flight` jadvalidan `flight_no`, `scheduled_departure` ustunlarini (`aircraft_id` = 28; `scheduled_departure` >= `'2025-04-01'`; `scheduled_departure` < DATE '2025-04-11'; shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring.\n\n📋 **Manba Jadval(lar):** `flight`",
+    "task": "`flight` jadvalidan `flight_no`, `scheduled_departure` ustunlarini (`aircraft_id` qiymati 28 ga teng; `scheduled_departure` qiymati `'2025-04-01'` dan katta yoki teng; `scheduled_departure` qiymati DATE '2025-04-11'; dan kichik shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring.\n\n📋 **Manba Jadval(lar):** `flight`",
     "explanation": "`EXPLAIN (ANALYZE, BUFFERS) SELECT ...` sintaksisidan foydalaning.",
     "titleEn": "Xotira Bloklarini (Buffers) O'lchash",
     "titleRu": "Xotira Bloklarini (Buffers) O'lchash",
-    "taskEn": "Inspect the actual execution plan, runtime, and buffer usage for querying `flight_no`, `scheduled_departure` from `flight` where `aircraft_id` = 28; `scheduled_departure` >= `'2025-04-01'`; `scheduled_departure` < DATE '2025-04-11';.\n\n📋 **Source Table(s):** `flight`",
-    "taskRu": "Проверьте фактический план выполнения, время и статистику буферов для запроса, выбирающего `flight_no`, `scheduled_departure` из `flight` при условии `aircraft_id` = 28; `scheduled_departure` >= `'2025-04-01'`; `scheduled_departure` < DATE '2025-04-11';.\n\n📋 **Исходные таблицы:** `flight`",
+    "taskEn": "Inspect the actual execution plan, runtime, and buffer usage for querying `flight_no`, `scheduled_departure` from `flight` where `aircraft_id` equals 28; `scheduled_departure` is greater than or equal to `'2025-04-01'`; `scheduled_departure` is less than DATE '2025-04-11';.\n\n📋 **Source Table(s):** `flight`",
+    "taskRu": "Проверьте фактический план выполнения, время и статистику буферов для запроса, выбирающего `flight_no`, `scheduled_departure` из `flight` при условии `aircraft_id` равно 28; `scheduled_departure` больше или равно `'2025-04-01'`; `scheduled_departure` меньше DATE '2025-04-11';.\n\n📋 **Исходные таблицы:** `flight`",
     "hintEn": "`EXPLAIN (ANALYZE, BUFFERS) SELECT ...` sintaksisidan use.",
     "hintRu": "`EXPLAIN (ANALYZE, BUFFERS) SELECT ...` sintaksisidan использовать.",
     "difficultyEn": "Sector 10 • Hard",
@@ -1084,7 +1084,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Ta'mir Xarajatlari Bo'yicha So'rov Rejasi",
     "story": "`maintenance_event` da `event_type = 'AOG' AND cost > 55000` so'rovini `EXPLAIN (ANALYZE, BUFFERS)` bilan tekshiring.",
-    "taskUz": "`maintenance_event` jadvalidan `event_id`, `aircraft_id`, `cost` ustunlarini (`event_type` = 'AOG'; `cost` > 55000; shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring.\n\n📋 **Manba Jadval(lar):** `maintenance_event`",
+    "taskUz": "`maintenance_event` jadvalidan `event_id`, `aircraft_id`, `cost` ustunlarini (`event_type` qiymati 'AOG' ga teng; `cost` qiymati 55000; dan katta shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring.\n\n📋 **Manba Jadval(lar):** `maintenance_event`",
     "expectedSql": "EXPLAIN (ANALYZE, BUFFERS) SELECT event_id, aircraft_id, cost FROM maintenance_event WHERE event_type = 'AOG' AND cost > 55000;",
     "hint": "`EXPLAIN (ANALYZE, BUFFERS) SELECT ...`.",
     "tags": [
@@ -1094,12 +1094,12 @@
     "solutions": [
       "EXPLAIN (ANALYZE, BUFFERS) SELECT event_id, aircraft_id, cost FROM maintenance_event WHERE event_type = 'AOG' AND cost > 55000;"
     ],
-    "task": "`maintenance_event` jadvalidan `event_id`, `aircraft_id`, `cost` ustunlarini (`event_type` = 'AOG'; `cost` > 55000; shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring.\n\n📋 **Manba Jadval(lar):** `maintenance_event`",
+    "task": "`maintenance_event` jadvalidan `event_id`, `aircraft_id`, `cost` ustunlarini (`event_type` qiymati 'AOG' ga teng; `cost` qiymati 55000; dan katta shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring.\n\n📋 **Manba Jadval(lar):** `maintenance_event`",
     "explanation": "`EXPLAIN (ANALYZE, BUFFERS) SELECT ...`.",
     "titleEn": "maintenance cost by query Rejasi",
     "titleRu": "техобслуживание расходы по запрос Rejasi",
-    "taskEn": "Inspect the actual execution plan, runtime, and buffer usage for querying `event_id`, `aircraft_id`, `cost` from `maintenance_event` where `event_type` = 'AOG'; `cost` > 55000;.\n\n📋 **Source Table(s):** `maintenance_event`",
-    "taskRu": "Проверьте фактический план выполнения, время и статистику буферов для запроса, выбирающего `event_id`, `aircraft_id`, `cost` из `maintenance_event` при условии `event_type` = 'AOG'; `cost` > 55000;.\n\n📋 **Исходные таблицы:** `maintenance_event`",
+    "taskEn": "Inspect the actual execution plan, runtime, and buffer usage for querying `event_id`, `aircraft_id`, `cost` from `maintenance_event` where `event_type` equals 'AOG'; `cost` is greater than 55000;.\n\n📋 **Source Table(s):** `maintenance_event`",
+    "taskRu": "Проверьте фактический план выполнения, время и статистику буферов для запроса, выбирающего `event_id`, `aircraft_id`, `cost` из `maintenance_event` при условии `event_type` равно 'AOG'; `cost` больше 55000;.\n\n📋 **Исходные таблицы:** `maintenance_event`",
     "hintEn": "`EXPLAIN (ANALYZE, BUFFERS) SELECT ...`.",
     "hintRu": "`EXPLAIN (ANALYZE, BUFFERS) SELECT ...`.",
     "difficultyEn": "Sector 10 • Hard",
@@ -1112,7 +1112,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Low-Selectivity Anti-Pattern: on status = 'COMPLETED'",
     "story": "Mock Q10 (d) qismi: 8900 parvozdan 8508 tasi (`96%`) `'COMPLETED'`. Indeks bo'lsa ham Postgres uni ignor qilib `Seq Scan` tanlaydi!",
-    "taskUz": "`flight` jadvalidan `flight_no` ustunlarini (`status` = 'COMPLETED'; shartida) olish so'rovining haqiqiy bajarilish rejasi va vaqtini tekshiring.\n\n📋 **Manba Jadval(lar):** `flight`",
+    "taskUz": "`flight` jadvalidan `flight_no` ustunlarini (`status` qiymati 'COMPLETED'; ga teng shartida) olish so'rovining haqiqiy bajarilish rejasi va vaqtini tekshiring.\n\n📋 **Manba Jadval(lar):** `flight`",
     "expectedSql": "EXPLAIN (ANALYZE) SELECT flight_no FROM flight WHERE status = 'COMPLETED';",
     "hint": "`EXPLAIN (ANALYZE) SELECT flight_no FROM flight WHERE status = 'COMPLETED';`.",
     "tags": [
@@ -1123,12 +1123,12 @@
     "solutions": [
       "EXPLAIN (ANALYZE) SELECT flight_no FROM flight WHERE status = 'COMPLETED';"
     ],
-    "task": "`flight` jadvalidan `flight_no` ustunlarini (`status` = 'COMPLETED'; shartida) olish so'rovining haqiqiy bajarilish rejasi va vaqtini tekshiring.\n\n📋 **Manba Jadval(lar):** `flight`",
+    "task": "`flight` jadvalidan `flight_no` ustunlarini (`status` qiymati 'COMPLETED'; ga teng shartida) olish so'rovining haqiqiy bajarilish rejasi va vaqtini tekshiring.\n\n📋 **Manba Jadval(lar):** `flight`",
     "explanation": "`EXPLAIN (ANALYZE) SELECT flight_no FROM flight WHERE status = 'COMPLETED';`.",
     "titleEn": "Low-Selectivity Anti-Pattern: on status = 'COMPLETED'",
     "titleRu": "Low-Selectivity Anti-Pattern: on status = 'COMPLETED'",
-    "taskEn": "Inspect the actual execution plan and timing for querying `flight_no` from `flight` where `status` = 'COMPLETED';.\n\n📋 **Source Table(s):** `flight`",
-    "taskRu": "Проверьте фактический план выполнения и время для запроса, выбирающего `flight_no` из `flight` при условии `status` = 'COMPLETED';.\n\n📋 **Исходные таблицы:** `flight`",
+    "taskEn": "Inspect the actual execution plan and timing for querying `flight_no` from `flight` where `status` equals 'COMPLETED';.\n\n📋 **Source Table(s):** `flight`",
+    "taskRu": "Проверьте фактический план выполнения и время для запроса, выбирающего `flight_no` из `flight` при условии `status` равно 'COMPLETED';.\n\n📋 **Исходные таблицы:** `flight`",
     "hintEn": "`EXPLAIN (ANALYZE) SELECT flight_no FROM flight WHERE status = 'COMPLETED';`.",
     "hintRu": "`EXPLAIN (ANALYZE) SELECT flight_no FROM flight WHERE status = 'COMPLETED';`.",
     "difficultyEn": "Sector 10 • Hard",
@@ -1225,7 +1225,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Mock Q10 Tayyorgarlik #4: Mock Q4 To'liq So'rovida",
     "story": "Endi to'liq 6-jadvalli Mock Q4 so'rovini `EXPLAIN (ANALYZE, BUFFERS)` bilan tekshiring!",
-    "taskUz": "`flight, route, airport, aircraft, aircraft_type, employee` jadvalidan `flight_no`, `scheduled_departure` `'DD/MM/YYYY HH24:MI'` formatida (`departure`), `scheduled_departure` dan 35 minutes oldingi vaqt `'HH24:MI'` formatida (`check_in_closes`), `city` (`origin_city`), `city` (`destination_city`), `model`, to'liq ism (`ism familiya`) (`captain`), davomiyligi butun daqiqalarda (`block_minutes`) ustunlarini (`registration` = 'G-SKEB'; `status` = 'COMPLETED'; `scheduled_departure` >= `'2025-04-01'`; `scheduled_departure` < `'2025-04-11'` shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring. Natijani `scheduled_departure` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `flight, route, airport, aircraft, aircraft_type, employee`",
+    "taskUz": "`flight, route, airport, aircraft, aircraft_type, employee` jadvalidan `flight_no`, `scheduled_departure` `'DD/MM/YYYY HH24:MI'` formatida (`departure`), `scheduled_departure` dan 35 minutes oldingi vaqt `'HH24:MI'` formatida (`check_in_closes`), `city` (`origin_city`), `city` (`destination_city`), `model`, to'liq ism (`ism familiya`) (`captain`), davomiyligi butun daqiqalarda (`block_minutes`) ustunlarini (`registration` qiymati 'G-SKEB' ga teng; `status` qiymati 'COMPLETED' ga teng; `scheduled_departure` qiymati `'2025-04-01'` dan katta yoki teng; `scheduled_departure` qiymati `'2025-04-11'` dan kichik shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring. Natijani `scheduled_departure` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `flight, route, airport, aircraft, aircraft_type, employee`",
     "expectedSql": "EXPLAIN (ANALYZE, BUFFERS) SELECT f.flight_no, TO_CHAR(f.scheduled_departure, 'DD/MM/YYYY HH24:MI') AS departure, TO_CHAR(f.scheduled_departure - INTERVAL '35 minutes', 'HH24:MI') AS check_in_closes, o.city AS origin_city, d.city AS destination_city, t.model, c.first_name || ' ' || c.last_name AS captain, ROUND(EXTRACT(EPOCH FROM (f.scheduled_arrival - f.scheduled_departure)) / 60) AS block_minutes FROM flight f JOIN route r ON r.route_id = f.route_id JOIN airport o ON o.airport_code = r.origin_code JOIN airport d ON d.airport_code = r.destination_code JOIN aircraft a ON a.aircraft_id = f.aircraft_id JOIN aircraft_type t ON t.type_code = a.type_code JOIN employee c ON c.emp_id = f.captain_id WHERE a.registration = 'G-SKEB' AND f.status = 'COMPLETED' AND f.scheduled_departure >= DATE '2025-04-01' AND f.scheduled_departure < DATE '2025-04-11' ORDER BY f.scheduled_departure",
     "hint": "Mock Q4 so'rovi boshiga `EXPLAIN (ANALYZE, BUFFERS)` yozing.",
     "tags": [
@@ -1235,12 +1235,12 @@
     "solutions": [
       "EXPLAIN (ANALYZE, BUFFERS) SELECT f.flight_no, TO_CHAR(f.scheduled_departure, 'DD/MM/YYYY HH24:MI') AS departure, TO_CHAR(f.scheduled_departure - INTERVAL '35 minutes', 'HH24:MI') AS check_in_closes, o.city AS origin_city, d.city AS destination_city, t.model, c.first_name || ' ' || c.last_name AS captain, ROUND(EXTRACT(EPOCH FROM (f.scheduled_arrival - f.scheduled_departure)) / 60) AS block_minutes FROM flight f JOIN route r ON r.route_id = f.route_id JOIN airport o ON o.airport_code = r.origin_code JOIN airport d ON d.airport_code = r.destination_code JOIN aircraft a ON a.aircraft_id = f.aircraft_id JOIN aircraft_type t ON t.type_code = a.type_code JOIN employee c ON c.emp_id = f.captain_id WHERE a.registration = 'G-SKEB' AND f.status = 'COMPLETED' AND f.scheduled_departure >= DATE '2025-04-01' AND f.scheduled_departure < DATE '2025-04-11' ORDER BY f.scheduled_departure"
     ],
-    "task": "`flight, route, airport, aircraft, aircraft_type, employee` jadvalidan `flight_no`, `scheduled_departure` `'DD/MM/YYYY HH24:MI'` formatida (`departure`), `scheduled_departure` dan 35 minutes oldingi vaqt `'HH24:MI'` formatida (`check_in_closes`), `city` (`origin_city`), `city` (`destination_city`), `model`, to'liq ism (`ism familiya`) (`captain`), davomiyligi butun daqiqalarda (`block_minutes`) ustunlarini (`registration` = 'G-SKEB'; `status` = 'COMPLETED'; `scheduled_departure` >= `'2025-04-01'`; `scheduled_departure` < `'2025-04-11'` shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring. Natijani `scheduled_departure` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `flight, route, airport, aircraft, aircraft_type, employee`",
+    "task": "`flight, route, airport, aircraft, aircraft_type, employee` jadvalidan `flight_no`, `scheduled_departure` `'DD/MM/YYYY HH24:MI'` formatida (`departure`), `scheduled_departure` dan 35 minutes oldingi vaqt `'HH24:MI'` formatida (`check_in_closes`), `city` (`origin_city`), `city` (`destination_city`), `model`, to'liq ism (`ism familiya`) (`captain`), davomiyligi butun daqiqalarda (`block_minutes`) ustunlarini (`registration` qiymati 'G-SKEB' ga teng; `status` qiymati 'COMPLETED' ga teng; `scheduled_departure` qiymati `'2025-04-01'` dan katta yoki teng; `scheduled_departure` qiymati `'2025-04-11'` dan kichik shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring. Natijani `scheduled_departure` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `flight, route, airport, aircraft, aircraft_type, employee`",
     "explanation": "Mock Q4 so'rovi boshiga `EXPLAIN (ANALYZE, BUFFERS)` yozing.",
     "titleEn": "Mock Q10 Prep #4: Mock Q4 full query",
     "titleRu": "Mock Q10 Подготовка #4: Mock Q4 полный запрос",
-    "taskEn": "Inspect the actual execution plan, runtime, and buffer usage for querying `flight_no`, `scheduled_departure` formatted as `'DD/MM/YYYY HH24:MI'` (`departure`), `scheduled_departure` minus 35 minutes formatted as `'HH24:MI'` (`check_in_closes`), `city` (`origin_city`), `city` (`destination_city`), `model`, full name (`first_name last_name`) (`captain`), duration in whole minutes (`block_minutes`) from `flight, route, airport, aircraft, aircraft_type, employee` where `registration` = 'G-SKEB'; `status` = 'COMPLETED'; `scheduled_departure` >= `'2025-04-01'`; `scheduled_departure` < `'2025-04-11'`. Sort results by `scheduled_departure` (ascending).\n\n📋 **Source Table(s):** `flight, route, airport, aircraft, aircraft_type, employee`",
-    "taskRu": "Проверьте фактический план выполнения, время и статистику буферов для запроса, выбирающего `flight_no`, `scheduled_departure` в формате `'DD/MM/YYYY HH24:MI'` (`departure`), `scheduled_departure` минус 35 minutes в формате `'HH24:MI'` (`check_in_closes`), `city` (`origin_city`), `city` (`destination_city`), `model`, полное имя (`Имя Фамилия`) (`captain`), длительность в целых минутах (`block_minutes`) из `flight, route, airport, aircraft, aircraft_type, employee` при условии `registration` = 'G-SKEB'; `status` = 'COMPLETED'; `scheduled_departure` >= `'2025-04-01'`; `scheduled_departure` < `'2025-04-11'`. Отсортируйте результат по `scheduled_departure` (по возрастанию).\n\n📋 **Исходные таблицы:** `flight, route, airport, aircraft, aircraft_type, employee`",
+    "taskEn": "Inspect the actual execution plan, runtime, and buffer usage for querying `flight_no`, `scheduled_departure` formatted as `'DD/MM/YYYY HH24:MI'` (`departure`), `scheduled_departure` minus 35 minutes formatted as `'HH24:MI'` (`check_in_closes`), `city` (`origin_city`), `city` (`destination_city`), `model`, full name (`first_name last_name`) (`captain`), duration in whole minutes (`block_minutes`) from `flight, route, airport, aircraft, aircraft_type, employee` where `registration` equals 'G-SKEB'; `status` equals 'COMPLETED'; `scheduled_departure` is greater than or equal to `'2025-04-01'`; `scheduled_departure` is less than `'2025-04-11'`. Sort results by `scheduled_departure` (ascending).\n\n📋 **Source Table(s):** `flight, route, airport, aircraft, aircraft_type, employee`",
+    "taskRu": "Проверьте фактический план выполнения, время и статистику буферов для запроса, выбирающего `flight_no`, `scheduled_departure` в формате `'DD/MM/YYYY HH24:MI'` (`departure`), `scheduled_departure` минус 35 minutes в формате `'HH24:MI'` (`check_in_closes`), `city` (`origin_city`), `city` (`destination_city`), `model`, полное имя (`Имя Фамилия`) (`captain`), длительность в целых минутах (`block_minutes`) из `flight, route, airport, aircraft, aircraft_type, employee` при условии `registration` равно 'G-SKEB'; `status` равно 'COMPLETED'; `scheduled_departure` больше или равно `'2025-04-01'`; `scheduled_departure` меньше `'2025-04-11'`. Отсортируйте результат по `scheduled_departure` (по возрастанию).\n\n📋 **Исходные таблицы:** `flight, route, airport, aircraft, aircraft_type, employee`",
     "hintEn": "Mock Q4 query start / head `EXPLAIN (ANALYZE, BUFFERS)` write.",
     "hintRu": "Mock Q4 запрос начало `EXPLAIN (ANALYZE, BUFFERS)` написать.",
     "difficultyEn": "Sector 10 • Hard",
@@ -1253,7 +1253,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Mock Q10 Tayyorgarlik #5: Mock Q9 To'liq So'rovida",
     "story": "Endi Mock Q9 so'rovining rejasini `EXPLAIN (ANALYZE, BUFFERS)` orqali tahlil qilamiz.",
-    "taskUz": "`flight, route, aircraft` jadvalidan `flight_no`, `scheduled_departure`, `origin_code`, `destination_code`, `registration`, uchish kechikishi butun daqiqalarda (`delay_minutes`), har bir `destination_code` kesimida jami qatorlar soni (`flights_in_group`), har bir `destination_code` kesimida ketma-ket satrma-satr yig'indi (`running_delay`), har bir `destination_code` kesimida reytingi (teng qiymatlarda bo'sh o'rin bilan) (`delay_rank`), har bir `destination_code` kesimida keyingi qatorning `scheduled_departure` qiymati (`next_departure`) ustunlarini (`status` = 'COMPLETED'; `scheduled_departure` >= `'2025-01-01'`; `scheduled_departure` < `'2025-02-01'` shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring. Natijani `destination_code` bo'yicha o'sish, teng bo'lsa `scheduled_departure` bo'yicha o'sish, teng bo'lsa `flight_id` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `flight, route, aircraft`",
+    "taskUz": "`flight, route, aircraft` jadvalidan `flight_no`, `scheduled_departure`, `origin_code`, `destination_code`, `registration`, uchish kechikishi butun daqiqalarda (`delay_minutes`), har bir `destination_code` kesimida jami qatorlar soni (`flights_in_group`), har bir `destination_code` kesimida ketma-ket satrma-satr yig'indi (`running_delay`), har bir `destination_code` kesimida reytingi (teng qiymatlarda bo'sh o'rin bilan) (`delay_rank`), har bir `destination_code` kesimida keyingi qatorning `scheduled_departure` qiymati (`next_departure`) ustunlarini (`status` qiymati 'COMPLETED' ga teng; `scheduled_departure` qiymati `'2025-01-01'` dan katta yoki teng; `scheduled_departure` qiymati `'2025-02-01'` dan kichik shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring. Natijani `destination_code` bo'yicha o'sish, teng bo'lsa `scheduled_departure` bo'yicha o'sish, teng bo'lsa `flight_id` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `flight, route, aircraft`",
     "expectedSql": "EXPLAIN (ANALYZE, BUFFERS) SELECT f.flight_no, f.scheduled_departure, r.origin_code, r.destination_code, a.registration, ROUND(EXTRACT(EPOCH FROM (f.actual_departure - f.scheduled_departure)) / 60) AS delay_minutes, COUNT(*) OVER (PARTITION BY r.destination_code) AS flights_in_group, SUM(ROUND(EXTRACT(EPOCH FROM (f.actual_departure - f.scheduled_departure)) / 60)) OVER (PARTITION BY r.destination_code ORDER BY f.scheduled_departure, f.flight_id ROWS UNBOUNDED PRECEDING) AS running_delay, RANK() OVER (PARTITION BY r.destination_code ORDER BY (f.actual_departure - f.scheduled_departure) DESC) AS delay_rank, LEAD(f.scheduled_departure) OVER (PARTITION BY r.destination_code ORDER BY f.scheduled_departure, f.flight_id) AS next_departure FROM flight f JOIN route r ON r.route_id = f.route_id JOIN aircraft a ON a.aircraft_id = f.aircraft_id WHERE f.status = 'COMPLETED' AND f.scheduled_departure >= DATE '2025-01-01' AND f.scheduled_departure < DATE '2025-02-01' ORDER BY r.destination_code, f.scheduled_departure, f.flight_id",
     "hint": "Mock Q9 boshiga `EXPLAIN (ANALYZE, BUFFERS)` qo'shing.",
     "tags": [
@@ -1263,12 +1263,12 @@
     "solutions": [
       "EXPLAIN (ANALYZE, BUFFERS) SELECT f.flight_no, f.scheduled_departure, r.origin_code, r.destination_code, a.registration, ROUND(EXTRACT(EPOCH FROM (f.actual_departure - f.scheduled_departure)) / 60) AS delay_minutes, COUNT(*) OVER (PARTITION BY r.destination_code) AS flights_in_group, SUM(ROUND(EXTRACT(EPOCH FROM (f.actual_departure - f.scheduled_departure)) / 60)) OVER (PARTITION BY r.destination_code ORDER BY f.scheduled_departure, f.flight_id ROWS UNBOUNDED PRECEDING) AS running_delay, RANK() OVER (PARTITION BY r.destination_code ORDER BY (f.actual_departure - f.scheduled_departure) DESC) AS delay_rank, LEAD(f.scheduled_departure) OVER (PARTITION BY r.destination_code ORDER BY f.scheduled_departure, f.flight_id) AS next_departure FROM flight f JOIN route r ON r.route_id = f.route_id JOIN aircraft a ON a.aircraft_id = f.aircraft_id WHERE f.status = 'COMPLETED' AND f.scheduled_departure >= DATE '2025-01-01' AND f.scheduled_departure < DATE '2025-02-01' ORDER BY r.destination_code, f.scheduled_departure, f.flight_id"
     ],
-    "task": "`flight, route, aircraft` jadvalidan `flight_no`, `scheduled_departure`, `origin_code`, `destination_code`, `registration`, uchish kechikishi butun daqiqalarda (`delay_minutes`), har bir `destination_code` kesimida jami qatorlar soni (`flights_in_group`), har bir `destination_code` kesimida ketma-ket satrma-satr yig'indi (`running_delay`), har bir `destination_code` kesimida reytingi (teng qiymatlarda bo'sh o'rin bilan) (`delay_rank`), har bir `destination_code` kesimida keyingi qatorning `scheduled_departure` qiymati (`next_departure`) ustunlarini (`status` = 'COMPLETED'; `scheduled_departure` >= `'2025-01-01'`; `scheduled_departure` < `'2025-02-01'` shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring. Natijani `destination_code` bo'yicha o'sish, teng bo'lsa `scheduled_departure` bo'yicha o'sish, teng bo'lsa `flight_id` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `flight, route, aircraft`",
+    "task": "`flight, route, aircraft` jadvalidan `flight_no`, `scheduled_departure`, `origin_code`, `destination_code`, `registration`, uchish kechikishi butun daqiqalarda (`delay_minutes`), har bir `destination_code` kesimida jami qatorlar soni (`flights_in_group`), har bir `destination_code` kesimida ketma-ket satrma-satr yig'indi (`running_delay`), har bir `destination_code` kesimida reytingi (teng qiymatlarda bo'sh o'rin bilan) (`delay_rank`), har bir `destination_code` kesimida keyingi qatorning `scheduled_departure` qiymati (`next_departure`) ustunlarini (`status` qiymati 'COMPLETED' ga teng; `scheduled_departure` qiymati `'2025-01-01'` dan katta yoki teng; `scheduled_departure` qiymati `'2025-02-01'` dan kichik shartida) olish so'rovining haqiqiy bajarilish rejasi, vaqti va bufer kesh statistikasini tekshiring. Natijani `destination_code` bo'yicha o'sish, teng bo'lsa `scheduled_departure` bo'yicha o'sish, teng bo'lsa `flight_id` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `flight, route, aircraft`",
     "explanation": "Mock Q9 boshiga `EXPLAIN (ANALYZE, BUFFERS)` qo'shing.",
     "titleEn": "Mock Q10 Prep #5: Mock Q9 full query",
     "titleRu": "Mock Q10 Подготовка #5: Mock Q9 полный запрос",
-    "taskEn": "Inspect the actual execution plan, runtime, and buffer usage for querying `flight_no`, `scheduled_departure`, `origin_code`, `destination_code`, `registration`, departure delay in whole minutes (`delay_minutes`), row count per `destination_code` (`flights_in_group`), row-by-row running total per `destination_code` (`running_delay`), ranking per `destination_code` (with gaps on ties) (`delay_rank`), next row's `scheduled_departure` per `destination_code` (`next_departure`) from `flight, route, aircraft` where `status` = 'COMPLETED'; `scheduled_departure` >= `'2025-01-01'`; `scheduled_departure` < `'2025-02-01'`. Sort results by `destination_code` (ascending), then `scheduled_departure` (ascending), then `flight_id` (ascending).\n\n📋 **Source Table(s):** `flight, route, aircraft`",
-    "taskRu": "Проверьте фактический план выполнения, время и статистику буферов для запроса, выбирающего `flight_no`, `scheduled_departure`, `origin_code`, `destination_code`, `registration`, задержка вылета в целых минутах (`delay_minutes`), количество строк в группе `destination_code` (`flights_in_group`), построчный накопительный итог в группе `destination_code` (`running_delay`), рейтинг в группе `destination_code` (с пропусками при равенстве) (`delay_rank`), следующее значение (`scheduled_departure`) в группе `destination_code` (`next_departure`) из `flight, route, aircraft` при условии `status` = 'COMPLETED'; `scheduled_departure` >= `'2025-01-01'`; `scheduled_departure` < `'2025-02-01'`. Отсортируйте результат по `destination_code` (по возрастанию), затем по `scheduled_departure` (по возрастанию), затем по `flight_id` (по возрастанию).\n\n📋 **Исходные таблицы:** `flight, route, aircraft`",
+    "taskEn": "Inspect the actual execution plan, runtime, and buffer usage for querying `flight_no`, `scheduled_departure`, `origin_code`, `destination_code`, `registration`, departure delay in whole minutes (`delay_minutes`), row count per `destination_code` (`flights_in_group`), row-by-row running total per `destination_code` (`running_delay`), ranking per `destination_code` (with gaps on ties) (`delay_rank`), next row's `scheduled_departure` per `destination_code` (`next_departure`) from `flight, route, aircraft` where `status` equals 'COMPLETED'; `scheduled_departure` is greater than or equal to `'2025-01-01'`; `scheduled_departure` is less than `'2025-02-01'`. Sort results by `destination_code` (ascending), then `scheduled_departure` (ascending), then `flight_id` (ascending).\n\n📋 **Source Table(s):** `flight, route, aircraft`",
+    "taskRu": "Проверьте фактический план выполнения, время и статистику буферов для запроса, выбирающего `flight_no`, `scheduled_departure`, `origin_code`, `destination_code`, `registration`, задержка вылета в целых минутах (`delay_minutes`), количество строк в группе `destination_code` (`flights_in_group`), построчный накопительный итог в группе `destination_code` (`running_delay`), рейтинг в группе `destination_code` (с пропусками при равенстве) (`delay_rank`), следующее значение (`scheduled_departure`) в группе `destination_code` (`next_departure`) из `flight, route, aircraft` при условии `status` равно 'COMPLETED'; `scheduled_departure` больше или равно `'2025-01-01'`; `scheduled_departure` меньше `'2025-02-01'`. Отсортируйте результат по `destination_code` (по возрастанию), затем по `scheduled_departure` (по возрастанию), затем по `flight_id` (по возрастанию).\n\n📋 **Исходные таблицы:** `flight, route, aircraft`",
     "hintEn": "Mock Q9 start / head `EXPLAIN (ANALYZE, BUFFERS)` add.",
     "hintRu": "Mock Q9 начало `EXPLAIN (ANALYZE, BUFFERS)` добавить.",
     "difficultyEn": "Sector 10 • Hard",
@@ -1337,7 +1337,7 @@
     "source": "Mock Q10 Prep • W5–W8 Indexes & EXPLAIN",
     "title": "Mock Q10 Tayyorgarlik #8: Qisman Kompozit Indeks (COMPLETED + aircraft_id + scheduled_departure)",
     "story": "Mock Q4 dagi barcha 3 shartni (`aircraft_id`, `scheduled_departure` VA `status = 'COMPLETED'`) bitta qisman kompozit indeksga birlashtiring!",
-    "taskUz": "`flight` jadvalining (aircraft_id, scheduled_departure) ustun(lar)i bo'yicha `ix_flight_completed_lookup` nomli qisman (partial) indeks yarating (faqat `status` = 'COMPLETED' qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `flight`",
+    "taskUz": "`flight` jadvalining (aircraft_id, scheduled_departure) ustun(lar)i bo'yicha `ix_flight_completed_lookup` nomli qisman (partial) indeks yarating (faqat `status` qiymati 'COMPLETED' ga teng qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `flight`",
     "expectedSql": "CREATE INDEX ix_flight_completed_lookup ON flight (aircraft_id, scheduled_departure) WHERE status = 'COMPLETED';",
     "hint": "Kompozit + Partial index birgalikda!",
     "tags": [
@@ -1347,12 +1347,12 @@
     "solutions": [
       "CREATE INDEX ix_flight_completed_lookup ON flight (aircraft_id, scheduled_departure) WHERE status = 'COMPLETED';"
     ],
-    "task": "`flight` jadvalining (aircraft_id, scheduled_departure) ustun(lar)i bo'yicha `ix_flight_completed_lookup` nomli qisman (partial) indeks yarating (faqat `status` = 'COMPLETED' qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `flight`",
+    "task": "`flight` jadvalining (aircraft_id, scheduled_departure) ustun(lar)i bo'yicha `ix_flight_completed_lookup` nomli qisman (partial) indeks yarating (faqat `status` qiymati 'COMPLETED' ga teng qatorlari uchun).\n\n📋 **Manba Jadval(lar):** `flight`",
     "explanation": "Kompozit + Partial index birgalikda!",
     "titleEn": "Mock Q10 Prep #8: partial composite index (COMPLETED + aircraft_id + scheduled_departure)",
     "titleRu": "Mock Q10 Подготовка #8: частичный составной индекс (COMPLETED + aircraft_id + scheduled_departure)",
-    "taskEn": "Create a partial index named `ix_flight_completed_lookup` on table `flight` covering (aircraft_id, scheduled_departure) covering only rows where `status` = 'COMPLETED'.\n\n📋 **Source Table(s):** `flight`",
-    "taskRu": "Создайте частичный индекс с именем `ix_flight_completed_lookup` на таблице `flight` по (aircraft_id, scheduled_departure) только для строк, где `status` = 'COMPLETED'.\n\n📋 **Исходные таблицы:** `flight`",
+    "taskEn": "Create a partial index named `ix_flight_completed_lookup` on table `flight` covering (aircraft_id, scheduled_departure) covering only rows where `status` equals 'COMPLETED'.\n\n📋 **Source Table(s):** `flight`",
+    "taskRu": "Создайте частичный индекс с именем `ix_flight_completed_lookup` на таблице `flight` по (aircraft_id, scheduled_departure) только для строк, где `status` равно 'COMPLETED'.\n\n📋 **Исходные таблицы:** `flight`",
     "hintEn": "composite + Partial index together!",
     "hintRu": "составной + Partial index совместно!",
     "difficultyEn": "Sector 10 • Hard",
