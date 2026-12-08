@@ -3,255 +3,193 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Mock Test Tayyorgarlik (500 Savol • W4–W8) | SkyLink Airways | Database Systems Academy</title>
+  <title>SkyLink PostgreSQL Mock Test Exam &amp; Prep (500 Savol) | WIUT 5BUIS009C</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="../database_dictionary.css" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 
-  <!-- TOP EXECUTIVE HUD -->
-  <header class="top-hud">
-    <div class="brand-box">
-      <div class="brand-emblem">✈️</div>
-      <div>
-        <div class="brand-title">DATABASE SYSTEMS • MOCK TEST ACADEMY</div>
-        <div class="brand-sub">SkyLink Airways PostgreSQL • 10 Daraja × 50 Savol = 500 Tayyorgarlik + 10 Rasmiy Mock</div>
-      </div>
+  <!-- TOP EXAM HEADER -->
+  <header class="exam-header">
+    <div class="exam-brand">
+      <div class="exam-title">WIUT 5BUIS009C • SkyLink Airways PostgreSQL Exam &amp; Mock Prep</div>
+      <div class="exam-sub">10 ta Mock Darajasi (Q1–Q10) × 50 mashq = 500 Savol + 10 Rasmiy Imtihon Simulyatori</div>
     </div>
 
-    <div class="hud-stats">
-      <div class="stat-pill">
-        <span class="stat-label">Lavozim:</span>
-        <span class="stat-val gold" id="hudRankTitle">🛫 SkyLink Trainee</span>
-      </div>
-      <div class="stat-pill">
-        <span class="stat-label">Jami Ball:</span>
-        <span class="stat-val gold" id="hudCapital">0 Ball</span>
-      </div>
-      <div class="stat-pill">
-        <span class="stat-label" id="hudSolvedLabel">Tayyorgarlik:</span>
-        <span class="stat-val" id="hudSolved">0 / 500</span>
+    <div class="exam-status">
+      <div class="status-pill">
+        <span class="label" id="hudSolvedLabel">Yechilgan:</span>
+        <span class="val" id="hudSolved">0 / 500</span>
         <div class="progress-wrap">
           <div class="progress-fill" id="hudProgressFill"></div>
         </div>
       </div>
+      <div class="status-pill" id="hudScorePill" style="display:none;">
+        <span class="label">Mock Ball:</span>
+        <span class="val" id="hudScoreVal">0 / 100 Marks</span>
+      </div>
     </div>
 
-    <div class="hud-actions">
-      <button type="button" class="btn btn-back" id="btnNavBack" onclick="if(window.history.length > 1) { window.history.back(); } else { window.location.href = '../ds-hub.html'; }" title="Orqaga qaytish">← Orqaga</button>
-      <a href="../ds-hub.html" class="btn" style="text-decoration:none;" title="DS Hubga qaytish">🏛 DS Hub</a>
-      <button class="btn btn-mock-mode" id="btnToggleMockExam" title="10 ta Rasmiy Mock Imtihon savollariga o'tish / qaytish">🎯 Rasmiy 10 Mock</button>
-      <button id="btnOpenDictionary" class="btn btn-dictionary" title="Barcha komandalar lug'ati (Ctrl+K)"><span>🔍</span> <span>Lug'at</span></button>
-      <button class="btn btn-event" id="btnTriggerEvent" title="Professor Atlas & SkyLink jamoasi maslahatlari">
-        ☕ Voqea (<span id="eventBadgeCount">Yangi</span>)
-      </button>
-      <button class="btn" id="btnOpenMap">🗺 500 ta Savol Xaritasi</button>
-      <button class="btn" id="btnResetProgress" title="Barcha natijalarni noldan boshlash (Qayta shug'ullanish)">↺ Qayta Boshlash</button>
+    <div class="header-actions">
+      <button type="button" class="btn" id="btnNavBack" onclick="if(window.history.length > 1) { window.history.back(); } else { window.location.href = '../ds-hub.html'; }">← Orqaga</button>
+      <a href="../ds-hub.html" class="btn">🏛 DS Hub</a>
+      <button type="button" class="btn btn-mock-mode" id="btnToggleMockExam">🎯 Rasmiy 10 Mock</button>
+      <button type="button" class="btn" id="btnOpenDictionary" title="SQL Lug'at (Ctrl+K)">🔍 Lug'at</button>
+      <button type="button" class="btn" id="btnOpenMap">🗺 Xarita</button>
+      <button type="button" class="btn" id="btnResetProgress">↺ Qayta Boshlash</button>
     </div>
   </header>
 
-  <!-- 10 MOCK-LEVEL SECTORS NAVIGATION BAR -->
+  <!-- 10 SECTORS BAR -->
   <nav class="sector-bar" id="sectorNavList"></nav>
 
-  <!-- MAIN 2-COLUMN WORKSPACE -->
-  <main class="main-grid">
+  <!-- MAIN 2-COLUMN EXAM WORKSPACE -->
+  <main class="exam-workspace">
 
-    <!-- LEFT COLUMN: 2D SKYLINK STUDIO & LIVE DATABASE TABLES -->
-    <section class="left-col">
+    <!-- LEFT COLUMN: DATABASE SCHEMA (14 TABLES) & LIVE QUERY RESULT -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <div class="panel-title">🗂 SkyLink Airways Baza Sxemasi (14 Jadval) va Terminal Natijasi</div>
+      </div>
 
-      <!-- 2D SkyLink Operations Canvas -->
-      <div class="panel-card">
-        <div class="panel-header">
-          <div class="panel-title">
-            <span>🛫</span>
-            <span id="floorHeaderTitle">SkyLink Airways PostgreSQL Control Tower (W4–W8 Mock Prep)</span>
-          </div>
-          <div style="font-size: 11.5px; color: var(--text-muted);">
-            Xodim ustiga bosing yoki <b>WASD</b> bilan yuring
-          </div>
-        </div>
-
-        <div class="canvas-wrap">
-          <canvas id="gameCanvas" width="860" height="380"></canvas>
-        </div>
-
-        <div class="office-ticker">
-          <div class="ticker-text">
-            <span class="ticker-badge" id="tickerSpeaker">🏛 Prof. Atlas</span>
-            <span id="tickerMessage">SkyLink Airways (14 jadval) jonli SQL dvigateliga ulandi!</span>
-          </div>
-          <button class="btn" id="btnQuickEvent" style="padding: 4px 10px; font-size: 11.5px;">
-            💬 Maslahat / Voqea
-          </button>
+      <div class="panel-header" style="background:#12161c; padding:8px 12px;">
+        <div class="schema-tabs" id="schemaTabsList">
+          <button type="button" class="schema-tab active" data-table="aircraft">aircraft (30)</button>
+          <button type="button" class="schema-tab" data-table="aircraft_type">aircraft_type (9)</button>
+          <button type="button" class="schema-tab" data-table="employee">employee (46)</button>
+          <button type="button" class="schema-tab" data-table="salary_band">salary_band (5)</button>
+          <button type="button" class="schema-tab" data-table="job_applicant">job_applicant (14)</button>
+          <button type="button" class="schema-tab" data-table="airport">airport (24)</button>
+          <button type="button" class="schema-tab" data-table="country">country (16)</button>
+          <button type="button" class="schema-tab" data-table="route">route (91)</button>
+          <button type="button" class="schema-tab" data-table="flight">flight (283)</button>
+          <button type="button" class="schema-tab" data-table="maintenance_event">maintenance_event (260)</button>
+          <button type="button" class="schema-tab" data-table="crew_assignment">crew_assignment (350)</button>
+          <button type="button" class="schema-tab" data-table="booking">booking (216)</button>
+          <button type="button" class="schema-tab" data-table="ticket">ticket (220)</button>
+          <button type="button" class="schema-tab" data-table="passenger">passenger (214)</button>
+          <button type="button" class="schema-tab result-tab" data-table="result">📊 Natija</button>
         </div>
       </div>
 
-      <!-- SkyLink Airways Reference Tables -->
-      <div class="panel-card">
-        <div class="panel-header">
-          <div class="panel-title">
-            <span>🗂</span>
-            <span>SkyLink Airways Baza Jadvallari (14 Jadval) &amp; Natija</span>
-          </div>
-          <div class="schema-tabs" id="schemaTabsList">
-            <button class="schema-tab active" data-table="aircraft">aircraft (30)</button>
-            <button class="schema-tab" data-table="aircraft_type">aircraft_type (9)</button>
-            <button class="schema-tab" data-table="employee">employee (46)</button>
-            <button class="schema-tab" data-table="salary_band">salary_band (5)</button>
-            <button class="schema-tab" data-table="job_applicant">job_applicant (14)</button>
-            <button class="schema-tab" data-table="airport">airport (24)</button>
-            <button class="schema-tab" data-table="country">country (16)</button>
-            <button class="schema-tab" data-table="route">route (91)</button>
-            <button class="schema-tab" data-table="flight">flight (283)</button>
-            <button class="schema-tab" data-table="maintenance_event">maintenance (260)</button>
-            <button class="schema-tab" data-table="crew_assignment">crew (350)</button>
-            <button class="schema-tab" data-table="booking">booking (216)</button>
-            <button class="schema-tab" data-table="ticket">ticket (220)</button>
-            <button class="schema-tab" data-table="passenger">passenger (214)</button>
-            <button class="schema-tab" data-table="result">📊 Natija</button>
-          </div>
-        </div>
-        <div class="table-scroll" id="schemaTableDisplay"></div>
-      </div>
+      <!-- Column Structure & Keys (PK/FK) -->
+      <div class="table-meta-bar" id="tableMetaBar"></div>
 
+      <!-- Data Grid / Query Result Grid -->
+      <div class="table-scroll" id="schemaTableDisplay"></div>
     </section>
 
-    <!-- RIGHT COLUMN: MOCK QUESTION DOSSIER & POSTGRES SQL ENGINE -->
-    <section class="right-col">
-
-      <div class="panel-card">
-        <div class="panel-header">
-          <div class="panel-title">
-            <span>📋</span>
-            <span id="sectorSubTitle">Sektor Topshiriqlari (50 ta bosqich)</span>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="btn" id="btnPrevQ" style="padding:4px 10px;">◀ Prev</button>
-            <button class="btn" id="btnNextQ" style="padding:4px 10px;">Next ▶</button>
-          </div>
-        </div>
-
-        <!-- 50 Question Dots for current sector (or 10 dots in Official Mock Mode) -->
-        <div class="q-strip" id="floorQuestionStrip"></div>
-
-        <!-- Dossier Briefing -->
-        <div class="mission-body">
-          <div class="mock-banner-ref" id="mockRefBanner">
-            <span id="mockRefText">Mock Q1 Darajasi</span>
-            <span style="color:#dfc288; font-weight:600;" id="mockProgressText">Sektor: 0 / 50</span>
-          </div>
-
-          <div class="mission-meta">
-            <span class="badge-diff" id="qNumberBadge">Savol #1 / 500</span>
-            <span class="badge-diff" id="qDifficultyBadge">Sektor 1 • Oson</span>
-            <span class="badge-source" id="qSourceBadge">Mock Q1 Prep • W4</span>
-          </div>
-
-          <h2 class="mission-title" id="qTitle">Yuklanmoqda...</h2>
-
-          <div class="story-box" id="qStory"></div>
-
-          <div class="task-box">
-            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.5px; color:#38bdf8; font-weight:700; margin-bottom:4px;">
-              📌 Texnik Topshiriq (PostgreSQL / SkyLink SQL yozing):
-            </div>
-            <div id="qTask"></div>
-          </div>
-
-          <div class="q-tags" id="qTagsList" style="margin-bottom: 10px; display: flex; gap: 6px; flex-wrap: wrap;"></div>
-
-          <!-- SQL Editor + Quick Mock Snippets -->
-          <div class="editor-wrap">
-            <div class="snippet-bar" id="snippetBar">
-              <button type="button" class="chip-btn" onclick="insertToken(&quot;EXTRACT(YEAR FROM )&quot;)">EXTRACT(YEAR)</button>
-              <button type="button" class="chip-btn" onclick="insertToken(&quot;DATE '2026-01-01'&quot;)">DATE '...'</button>
-              <button type="button" class="chip-btn" onclick="insertToken(&quot;COALESCE(, 0)&quot;)">COALESCE(,0)</button>
-              <button type="button" class="chip-btn" onclick="insertToken(&quot;ROUND(, 1)&quot;)">ROUND(,1)</button>
-              <button type="button" class="chip-btn" onclick="insertToken(&quot;TO_CHAR(, 'DD/MM/YYYY HH24:MI')&quot;)">TO_CHAR</button>
-              <button type="button" class="chip-btn" onclick="insertToken(&quot;INTERVAL '35 minutes'&quot;)">INTERVAL</button>
-              <button type="button" class="chip-btn" onclick="insertToken(&quot;STRING_AGG(, ', ' ORDER BY )&quot;)">STRING_AGG</button>
-              <button type="button" class="chip-btn" onclick="insertToken(&quot;OVER (PARTITION BY  ORDER BY  ROWS UNBOUNDED PRECEDING)&quot;)">OVER ROWS</button>
-              <button type="button" class="chip-btn" onclick="insertToken(&quot;CREATE INDEX ix_ ON flight ()&quot;)">CREATE INDEX</button>
-              <button type="button" class="chip-btn" onclick="insertToken(&quot;EXPLAIN (ANALYZE, BUFFERS) &quot;)">EXPLAIN</button>
-            </div>
-            <textarea
-              id="sqlInput"
-              spellcheck="false"
-              placeholder="PostgreSQL so'rovingizni shu yerga yozing... (Masalan: SELECT registration, type_code FROM aircraft WHERE delivery_date >= DATE '2018-01-01')"
-            ></textarea>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="action-bar">
-            <div class="action-left">
-              <button class="btn btn-primary" id="btnRunSql">
-                ✓ Tekshirish (Ctrl+Enter)
-              </button>
-              <button class="btn" id="btnShowHint">💡 Maslahat</button>
-              <button class="btn" id="btnPreviewExpected">👁 Kutilgan Natija</button>
-            </div>
-            <div class="action-right">
-              <button class="btn" id="btnRevealAnswer" title="Rasmiy SQL yechimni ko'rish">
-                🔑 Namuna Yechim
-              </button>
-            </div>
-          </div>
-
-          <!-- Hint & Feedback Boxes -->
-          <div class="hint-box" id="hintBox"></div>
-          <div class="feedback-box" id="feedbackBox"></div>
+    <!-- RIGHT COLUMN: QUESTION + TERMINAL + 2 BOTTOM BUTTONS (ANSWER & DETAILED EXPLANATION) -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <div class="panel-title">📋 <span id="sectorSubTitle">Sektor Topshiriqlari</span></div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn" id="btnPrevQ" style="padding:4px 10px;">◀ Oldingi</button>
+          <button type="button" class="btn" id="btnNextQ" style="padding:4px 10px;">Keyingi ▶</button>
         </div>
       </div>
 
+      <!-- Question Strip (1..50 or Q1..Q10) -->
+      <div class="q-strip" id="floorQuestionStrip"></div>
+
+      <div class="question-section">
+        <!-- Level Reference -->
+        <div class="mock-banner-ref">
+          <span id="mockRefText">Mock Q1 Darajasi</span>
+          <span id="mockProgressText" style="font-family:var(--font-mono); font-weight:700;">Sektor: 0 / 50</span>
+        </div>
+
+        <!-- Question Meta & Title -->
+        <div class="q-meta">
+          <span class="badge-meta" id="qNumberBadge">Savol #1 / 500</span>
+          <span class="badge-meta" id="qDifficultyBadge">Sektor 1 • Oson</span>
+          <span class="badge-meta" id="qSourceBadge">Mock Q1 Prep</span>
+        </div>
+
+        <h1 class="q-title" id="qTitle">Yuklanmoqda...</h1>
+
+        <!-- Clear Exam Task Prompt -->
+        <div class="task-box" id="qTask"></div>
+
+        <!-- PostgreSQL Terminal -->
+        <div class="terminal-card">
+          <div class="terminal-topbar">
+            <span>psql &gt; skylink_airways (PostgreSQL 16)</span>
+            <span>Ctrl+Enter = Tekshirish</span>
+          </div>
+          <div class="snippet-bar">
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;EXTRACT(YEAR FROM )&quot;)">EXTRACT(YEAR)</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;DATE '2026-01-01'&quot;)">DATE '...'</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;COALESCE(, 0)&quot;)">COALESCE(,0)</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;ROUND(, 1)&quot;)">ROUND(,1)</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;TO_CHAR(, 'DD/MM/YYYY HH24:MI')&quot;)">TO_CHAR</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;INTERVAL '35 minutes'&quot;)">INTERVAL</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;STRING_AGG(, ', ' ORDER BY )&quot;)">STRING_AGG</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;OVER (PARTITION BY  ORDER BY  ROWS UNBOUNDED PRECEDING)&quot;)">OVER ROWS</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;CREATE INDEX ix_ ON flight ()&quot;)">CREATE INDEX</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;EXPLAIN (ANALYZE, BUFFERS) &quot;)">EXPLAIN</button>
+          </div>
+          <textarea
+            id="sqlInput"
+            spellcheck="false"
+            placeholder="PostgreSQL so'rovingizni shu yerga yozing..."
+          ></textarea>
+          <div class="terminal-actions">
+            <div class="terminal-actions-left">
+              <button type="button" class="btn btn-primary" id="btnRunSql">▶ Tekshirish (Ctrl+Enter)</button>
+              <button type="button" class="btn" id="btnPreviewExpected">👁 Kutilgan Natija</button>
+            </div>
+            <div class="terminal-actions-right">
+              <button type="button" class="btn" id="btnClearSql">🧹 Tozalash</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Execution Feedback -->
+        <div class="feedback-box" id="feedbackBox"></div>
+
+        <!-- DEDICATED 2 BOTTOM BUTTONS: 1) JAVOB  2) BATAFSIL TUSHUNTIRISH -->
+        <div class="bottom-two-buttons">
+          <button type="button" class="btn-study btn-answer-toggle" id="btnShowAnswer">
+            🔑 Javobni Ko'rish
+          </button>
+          <button type="button" class="btn-study btn-explain-toggle" id="btnShowExplanation">
+            📖 Batafsil Tushuntirish
+          </button>
+        </div>
+
+        <!-- Answer Box -->
+        <div class="answer-panel" id="answerPanel">
+          <div class="answer-panel-header">
+            <span>🔑 To'g'ri PostgreSQL Yechimi</span>
+            <button type="button" class="btn" id="btnCopyAnswerToEditor" style="padding:3px 9px; font-size:11px;">
+              📋 Terminalga Qo'yish
+            </button>
+          </div>
+          <pre class="answer-sql-pre" id="answerSqlText"></pre>
+        </div>
+
+        <!-- Detailed Clause-by-Clause Explanation Box -->
+        <div class="explain-panel" id="explainPanel"></div>
+      </div>
     </section>
 
   </main>
 
-  <!-- MODAL 1: SKYLINK STORY EVENT -->
-  <div class="modal-backdrop" id="eventModal">
+  <!-- QUESTIONS OVERVIEW MAP MODAL -->
+  <div class="modal-backdrop" id="mapModal">
     <div class="modal-card">
       <div class="panel-header">
-        <div class="panel-title">
-          <span>☕</span>
-          <span id="eventModalTitle">SkyLink Mock Test Voqeasi</span>
-        </div>
-        <button class="btn" id="btnCloseEventModal">✕ Yopish</button>
-      </div>
-      <div class="modal-body">
-        <div class="event-speaker-row">
-          <div class="event-avatar" id="eventAvatar">🏛️</div>
-          <div>
-            <div style="font-weight:700; color:var(--accent-gold-bright);" id="eventSpeakerName">PROFESSOR ATLAS</div>
-            <div style="font-size:12px; color:var(--text-muted);" id="eventSpeakerRole">WIUT Bosh Imtihonchisi</div>
-          </div>
-        </div>
-        <div class="story-box" id="eventNarrative" style="font-size:13.5px;"></div>
-        <div style="font-size:12px; color:var(--text-secondary); font-weight:600;">
-          To'g'ri texnik qarorni tanlang:
-        </div>
-        <div class="event-choices" id="eventChoicesContainer"></div>
-        <div class="feedback-box" id="eventOutcomeBox"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 2: 500 QUESTIONS OVERVIEW MAP -->
-  <div class="modal-backdrop" id="mapModal">
-    <div class="modal-card" style="max-width: 820px;">
-      <div class="panel-header">
-        <div class="panel-title">
-          <span>🗺</span>
-          <span id="mapModalTitle">Mock Test Tayyorgarlik — Barcha 500 Ta Savol Xaritasi (1–500)</span>
-        </div>
-        <button class="btn" id="btnCloseMapModal">✕ Yopish</button>
+        <div class="panel-title">🗺 <span id="mapModalTitle">Barcha 500 Ta Savol Xaritasi</span></div>
+        <button type="button" class="btn" id="btnCloseMapModal">✕ Yopish</button>
       </div>
       <div class="modal-body">
         <div style="font-size:12.5px; color:var(--text-secondary);">
-          Har bir Mock savoli darajasi uchun 50 tadan mashq joylangan. Istalgan raqamni bosib o'ting:
+          Istalgan savol raqamini bosib o'ting:
         </div>
         <div class="map-grid" id="fullQuestionMapGrid"></div>
       </div>
@@ -275,6 +213,7 @@
   <script src="../database_sql_diagnostics.js"></script>
   <script src="data/skylink_db.js"></script>
   <script src="data/skylink_sql_engine.js"></script>
+  <script src="data/sql_explainer.js"></script>
   <script src="data/questions_s1.js"></script>
   <script src="data/questions_s2.js"></script>
   <script src="data/questions_s3.js"></script>
@@ -285,7 +224,6 @@
   <script src="data/questions_s8.js"></script>
   <script src="data/questions_s9.js"></script>
   <script src="data/questions_s10.js"></script>
-  <script src="engine2d.js"></script>
   <script src="game.js"></script>
   <script src="../database_dictionary.js"></script>
 </body>

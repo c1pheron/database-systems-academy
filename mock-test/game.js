@@ -1,9 +1,9 @@
 /**
  * ============================================================================
- * DATABASE SYSTEMS ACADEMY — MOCK TEST PREP (W4–W8) • CONTROLLER (game.js)
+ * WIUT 5BUIS009C — SKYLINK POSTGRESQL EXAM & MOCK PREP CONTROLLER (game.js)
  * ============================================================================
- * 10 Mock darajasi x 50 tayyorgarlik savoli = 500 savol + 10 Rasmiy Mock Imtihon.
- * To'liq SkyLink Airways PostgreSQL (14 jadval) dvigatelida ishlaydi.
+ * Hayolni chalg'itmaydigan, nol animatsiyali imtihon interfeysi:
+ * Savol + PostgreSQL Terminal + Tagida 2 ta tugma (Javob & Batafsil Tushuntirish).
  */
 (function () {
   "use strict";
@@ -12,12 +12,28 @@
   const MOCK_EXAM_KEY = "wiut_ds_mock_exam_10_v1";
   const DS_MOCK_PROGRESS_KEY = "DS_MOCK_PROGRESS";
 
+  const TABLE_KEYS_META = {
+    aircraft: { pk: ["aircraft_id"], fk: ["type_code", "home_base"] },
+    aircraft_type: { pk: ["type_code"], fk: [] },
+    employee: { pk: ["employee_id"], fk: ["base_airport"] },
+    salary_band: { pk: ["band_code"], fk: [] },
+    job_applicant: { pk: ["applicant_id"], fk: [] },
+    airport: { pk: ["airport_code"], fk: ["country_code"] },
+    country: { pk: ["country_code"], fk: [] },
+    route: { pk: ["route_id"], fk: ["origin_code", "destination_code"] },
+    flight: { pk: ["flight_id"], fk: ["route_id", "aircraft_id"] },
+    maintenance_event: { pk: ["maint_id"], fk: ["aircraft_id"] },
+    crew_assignment: { pk: ["assignment_id"], fk: ["flight_id", "employee_id"] },
+    booking: { pk: ["booking_id"], fk: ["passenger_id"] },
+    ticket: { pk: ["ticket_id"], fk: ["booking_id", "flight_id"] },
+    passenger: { pk: ["passenger_id"], fk: [] }
+  };
+
   let DB = null;
   let SECTORS = [];
   let PREP_QUESTIONS = [];
   let OFFICIAL_MOCK_QUESTIONS = [];
   let ALL_TABLES = {};
-  let arena = null;
 
   const state = {
     mode: "prep", // "prep" (500 savol) | "mock" (10 rasmiy savol)
@@ -28,7 +44,6 @@
     lastResultSet: null,
 
     solvedIds: new Set(),
-    resolvedEventIds: new Set(),
     capital: 0,
     draftSqlByQ: {},
 
@@ -36,23 +51,9 @@
     mockDraftSqlByQ: {},
     mockScoreMarks: 0,
 
-    pendingEvent: null
+    answerOpen: false,
+    explainOpen: false
   };
-
-  function getActiveQuestions() {
-    return state.mode === "mock" ? OFFICIAL_MOCK_QUESTIONS : PREP_QUESTIONS;
-  }
-
-  function getActiveSolvedSet() {
-    return state.mode === "mock" ? state.mockSolvedIds : state.solvedIds;
-  }
-
-  function getCurrentQuestion() {
-    if (state.mode === "mock") {
-      return OFFICIAL_MOCK_QUESTIONS.find(q => q.id === state.activeMockQuestionId) || OFFICIAL_MOCK_QUESTIONS[0];
-    }
-    return PREP_QUESTIONS.find(q => q.id === state.activeQuestionId) || PREP_QUESTIONS[0];
-  }
 
   function $(id) {
     return document.getElementById(id);
@@ -67,13 +68,32 @@
       .replace(/"/g, "&quot;");
   }
 
+  function formatInlineBackticks(text) {
+    return escapeHtml(text).replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+
+  function formatSqlReadable(sql) {
+    if (!sql) return "";
+    return String(sql)
+      .trim()
+      .replace(/\s+(FROM|WHERE|GROUP\s+BY|HAVING|ORDER\s+BY|LIMIT|OFFSET|INTERSECT|EXCEPT|UNION\s+ALL|UNION)\b/gi, "\n$1")
+      .replace(/\s+((?:LEFT|RIGHT|INNER|CROSS)?\s*(?:OUTER\s+)?JOIN)\b/gi, "\n$1");
+  }
+
+  function getCurrentQuestion() {
+    if (state.mode === "mock") {
+      return OFFICIAL_MOCK_QUESTIONS.find(q => q.id === state.activeMockQuestionId) || OFFICIAL_MOCK_QUESTIONS[0];
+    }
+    return PREP_QUESTIONS.find(q => q.id === state.activeQuestionId) || PREP_QUESTIONS[0];
+  }
+
   function syncCloudStorage(solvedCount) {
     try {
       const tg = window.Telegram && window.Telegram.WebApp;
       if (tg && tg.CloudStorage) {
         tg.CloudStorage.setItem(DS_MOCK_PROGRESS_KEY, String(solvedCount), function () {});
       }
-    } catch (e) { /* ignore outside Telegram */ }
+    } catch (e) {}
   }
 
   function loadProgress() {
@@ -82,12 +102,11 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed.solvedIds)) state.solvedIds = new Set(parsed.solvedIds);
-        if (Array.isArray(parsed.resolvedEventIds)) state.resolvedEventIds = new Set(parsed.resolvedEventIds);
         if (typeof parsed.activeQuestionId === "number") state.activeQuestionId = parsed.activeQuestionId;
         if (typeof parsed.capital === "number") state.capital = parsed.capital;
         if (parsed.draftSqlByQ && typeof parsed.draftSqlByQ === "object") state.draftSqlByQ = parsed.draftSqlByQ;
       }
-    } catch (e) { /* ignore corrupted storage */ }
+    } catch (e) {}
 
     try {
       const rawMock = localStorage.getItem(MOCK_EXAM_KEY);
@@ -97,18 +116,15 @@
         if (typeof parsed.activeMockQuestionId === "number") state.activeMockQuestionId = parsed.activeMockQuestionId;
         if (parsed.draftSqlByQ && typeof parsed.draftSqlByQ === "object") state.mockDraftSqlByQ = parsed.draftSqlByQ;
       }
-    } catch (e) { /* ignore */ }
+    } catch (e) {}
 
-    // Recalculate mock marks
-    state.mockScoreMarks = 0;
-    OFFICIAL_MOCK_QUESTIONS.forEach(mq => {
-      if (state.mockSolvedIds.has(mq.id)) state.mockScoreMarks += (mq.marks || 10);
-    });
+    state.mockScoreMarks = OFFICIAL_MOCK_QUESTIONS
+      .filter(mq => state.mockSolvedIds.has(mq.id))
+      .reduce((acc, mq) => acc + (mq.marks || 10), 0);
 
     const cur = PREP_QUESTIONS.find(q => q.id === state.activeQuestionId);
     if (cur) state.activeSectorId = cur.sector;
 
-    // Ensure hub counter stays in sync
     try {
       localStorage.setItem(DS_MOCK_PROGRESS_KEY, String(state.solvedIds.size));
     } catch (e) {}
@@ -118,7 +134,6 @@
     try {
       const payload = {
         solvedIds: Array.from(state.solvedIds),
-        resolvedEventIds: Array.from(state.resolvedEventIds),
         activeQuestionId: state.activeQuestionId,
         capital: state.capital,
         draftSqlByQ: state.draftSqlByQ
@@ -126,7 +141,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       localStorage.setItem(DS_MOCK_PROGRESS_KEY, String(state.solvedIds.size));
       syncCloudStorage(state.solvedIds.size);
-    } catch (e) { /* quota fallback */ }
+    } catch (e) {}
 
     try {
       const mockPayload = {
@@ -148,10 +163,9 @@
       state.activeMockQuestionId = 1;
       saveProgress();
     } else {
-      const ok = window.confirm("Mock Test (500 ta savol) bo'yicha barcha progress va ballarni noldan boshlashni xohlaysizmi?");
+      const ok = window.confirm("Mock Test (500 ta savol) bo'yicha barcha progressni noldan boshlashni xohlaysizmi?");
       if (!ok) return;
       state.solvedIds.clear();
-      state.resolvedEventIds.clear();
       state.draftSqlByQ = {};
       state.capital = 0;
       state.activeSectorId = 1;
@@ -166,34 +180,17 @@
     }
     state.lastResultSet = null;
     state.activeTableTab = "aircraft";
+    state.answerOpen = false;
+    state.explainOpen = false;
     renderAll();
-    updateTicker("🏛 Prof. Atlas", "Progress noldan boshlandi. SkyLink PostgreSQL bilan qayta mashq qilishga tayyormisiz!");
   }
 
   function renderHUD() {
-    const solvedCount = state.solvedIds.size;
-    const ranks = (DB && DB.careerRanks) || [];
-    let currentRank = ranks[0] || { title: "🛫 SkyLink Trainee", badge: "🛫", salary: 0 };
-    for (let i = ranks.length - 1; i >= 0; i--) {
-      if (solvedCount >= ranks[i].minSolved) {
-        currentRank = ranks[i];
-        break;
-      }
-    }
-
-    const hudRankTitle = $("hudRankTitle");
-    if (hudRankTitle) hudRankTitle.textContent = currentRank.title;
-
-    const hudCapital = $("hudCapital");
-    if (hudCapital) {
-      hudCapital.textContent = state.mode === "mock"
-        ? `${state.mockScoreMarks} / 100 Marks`
-        : `${state.capital.toLocaleString("en-US")} Ball`;
-    }
-
     const hudSolvedLabel = $("hudSolvedLabel");
     const hudSolved = $("hudSolved");
     const hudProgressFill = $("hudProgressFill");
+    const hudScorePill = $("hudScorePill");
+    const hudScoreVal = $("hudScoreVal");
 
     if (state.mode === "mock") {
       const mCount = state.mockSolvedIds.size;
@@ -201,28 +198,26 @@
       if (hudSolvedLabel) hudSolvedLabel.textContent = "Rasmiy Mock:";
       if (hudSolved) hudSolved.textContent = `${mCount} / ${mTotal}`;
       if (hudProgressFill) hudProgressFill.style.width = `${Math.round((mCount / mTotal) * 100)}%`;
+      if (hudScorePill) hudScorePill.style.display = "flex";
+      if (hudScoreVal) hudScoreVal.textContent = `${state.mockScoreMarks} / 100 Marks`;
     } else {
       const total = PREP_QUESTIONS.length || 500;
-      if (hudSolvedLabel) hudSolvedLabel.textContent = "Tayyorgarlik:";
+      const solvedCount = state.solvedIds.size;
+      if (hudSolvedLabel) hudSolvedLabel.textContent = "Yechilgan:";
       if (hudSolved) hudSolved.textContent = `${solvedCount} / ${total}`;
       if (hudProgressFill) hudProgressFill.style.width = `${Math.round((solvedCount / total) * 100)}%`;
+      if (hudScorePill) hudScorePill.style.display = "none";
     }
 
     const btnMock = $("btnToggleMockExam");
     if (btnMock) {
       if (state.mode === "mock") {
         btnMock.classList.add("active");
-        btnMock.textContent = "📚 500 Prepga Qaytish";
+        btnMock.textContent = "📚 500 Tayyorgarlik";
       } else {
         btnMock.classList.remove("active");
         btnMock.textContent = `🎯 Rasmiy 10 Mock (${state.mockSolvedIds.size}/10)`;
       }
-    }
-
-    const unread = ((DB && DB.officeEvents) || []).filter(e => !state.resolvedEventIds.has(e.id));
-    const badge = $("eventBadgeCount");
-    if (badge) {
-      badge.textContent = unread.length > 0 ? `${unread.length} Yangi` : "0";
     }
   }
 
@@ -234,10 +229,11 @@
     if (state.mode === "mock") {
       OFFICIAL_MOCK_QUESTIONS.forEach(mq => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "sector-tab";
         if (mq.id === state.activeMockQuestionId) btn.classList.add("active");
         if (state.mockSolvedIds.has(mq.id)) btn.classList.add("completed");
-        btn.innerHTML = `<span>🎯 Mock Q${mq.id}</span><span class="sector-badge">${mq.marks} marks</span>`;
+        btn.innerHTML = `<span>Mock Q${mq.id}</span><span class="sector-badge">${mq.marks} marks</span>`;
         btn.onclick = () => selectMockQuestion(mq.id);
         nav.appendChild(btn);
       });
@@ -248,10 +244,11 @@
       const secQs = PREP_QUESTIONS.filter(q => q.sector === sec.id);
       const secSolved = secQs.filter(q => state.solvedIds.has(q.id)).length;
       const btn = document.createElement("button");
+      btn.type = "button";
       btn.className = "sector-tab";
       if (sec.id === state.activeSectorId) btn.classList.add("active");
       if (secQs.length > 0 && secSolved === secQs.length) btn.classList.add("completed");
-      btn.innerHTML = `<span>${sec.icon || "✈️"} S${sec.id} (${sec.mockRef || "Q" + sec.id})</span><span class="sector-badge">${secSolved}/${secQs.length}</span>`;
+      btn.innerHTML = `<span>S${sec.id} • Mock Q${sec.id}</span><span class="sector-badge">${secSolved}/${secQs.length}</span>`;
       btn.onclick = () => selectSector(sec.id);
       nav.appendChild(btn);
     });
@@ -265,6 +262,7 @@
     if (state.mode === "mock") {
       OFFICIAL_MOCK_QUESTIONS.forEach(mq => {
         const dot = document.createElement("button");
+        dot.type = "button";
         dot.className = "q-dot";
         if (mq.id === state.activeMockQuestionId) dot.classList.add("active");
         if (state.mockSolvedIds.has(mq.id)) dot.classList.add("solved");
@@ -279,6 +277,7 @@
     const secQs = PREP_QUESTIONS.filter(q => q.sector === state.activeSectorId);
     secQs.forEach((q, idx) => {
       const dot = document.createElement("button");
+      dot.type = "button";
       dot.className = "q-dot";
       if (q.id === state.activeQuestionId) dot.classList.add("active");
       if (state.solvedIds.has(q.id)) dot.classList.add("solved");
@@ -287,6 +286,41 @@
       dot.onclick = () => selectQuestion(q.id);
       strip.appendChild(dot);
     });
+  }
+
+  function renderAnswerAndExplanationPanels() {
+    const q = getCurrentQuestion();
+    const answerPanel = $("answerPanel");
+    const answerSqlText = $("answerSqlText");
+    const explainPanel = $("explainPanel");
+    const btnShowAnswer = $("btnShowAnswer");
+    const btnShowExplanation = $("btnShowExplanation");
+
+    if (!q) return;
+
+    if (answerPanel && answerSqlText) {
+      answerPanel.classList.toggle("open", state.answerOpen);
+      answerSqlText.textContent = formatSqlReadable(q.expectedSql);
+    }
+    if (btnShowAnswer) {
+      btnShowAnswer.classList.toggle("open", state.answerOpen);
+      btnShowAnswer.textContent = state.answerOpen ? "🔑 Javobni Yashirish" : "🔑 Javobni Ko'rish";
+    }
+
+    if (explainPanel) {
+      explainPanel.classList.toggle("open", state.explainOpen);
+      if (state.explainOpen) {
+        explainPanel.innerHTML = window.SKYLINK_SQL_EXPLAINER
+          ? window.SKYLINK_SQL_EXPLAINER.renderExplanationHTML(q)
+          : `<pre>${escapeHtml(q.explanation || q.hint || "")}</pre>`;
+      } else {
+        explainPanel.innerHTML = "";
+      }
+    }
+    if (btnShowExplanation) {
+      btnShowExplanation.classList.toggle("open", state.explainOpen);
+      btnShowExplanation.textContent = state.explainOpen ? "📖 Tushuntirishni Yopish" : "📖 Batafsil Tushuntirish";
+    }
   }
 
   function renderActiveQuestion() {
@@ -300,81 +334,62 @@
     const qDifficultyBadge = $("qDifficultyBadge");
     const qSourceBadge = $("qSourceBadge");
     const qTitle = $("qTitle");
-    const qStory = $("qStory");
     const qTask = $("qTask");
-    const qTagsList = $("qTagsList");
     const sqlInput = $("sqlInput");
-    const floorHeaderTitle = $("floorHeaderTitle");
 
     if (state.mode === "mock") {
       const tableList = Array.isArray(q.tables)
         ? q.tables
         : String(q.tables || "").split(",").map(s => s.trim()).filter(Boolean);
       if (subTitle) subTitle.textContent = `Rasmiy WIUT SkyLink Mock Imtihoni (10 ta savol • 100 Marks)`;
-      if (mockRefText) mockRefText.textContent = `🎯 Rasmiy Mock Imtihon — Q${q.id} (${q.marks} Marks) | Jadvallar: ${tableList.join(", ")}`;
-      if (mockProgressText) mockProgressText.textContent = `Ball: ${state.mockScoreMarks} / 100`;
+      if (mockRefText) mockRefText.textContent = `Rasmiy Mock Imtihon Q${q.id} (${q.marks} Marks) • Jadvallar: ${tableList.join(", ")}`;
+      if (mockProgressText) mockProgressText.textContent = `Jami ball: ${state.mockScoreMarks} / 100`;
       if (qNumberBadge) qNumberBadge.textContent = `Rasmiy Mock Q${q.id} / 10`;
-      if (qDifficultyBadge) qDifficultyBadge.textContent = `${q.marks} Marks`;
+      if (qDifficultyBadge) {
+        qDifficultyBadge.textContent = `${q.marks} Marks`;
+        qDifficultyBadge.style.color = "#d2b47c";
+      }
       if (qSourceBadge) qSourceBadge.textContent = "5BUIS009C SkyLink Lab Test";
       if (qTitle) qTitle.textContent = q.title;
-      if (qStory) qStory.textContent = `SkyLink Airways PostgreSQL imtihon vazifasi. Foydalaniladigan jadvallar: ${tableList.join(", ")}.`;
-      if (qTask) qTask.innerHTML = escapeHtml(q.taskUz || "").replace(/\n/g, "<br>");
-      if (qTagsList) {
-        qTagsList.innerHTML = tableList
-          .map(t => `<span style="background:rgba(200,169,110,0.12);border:1px solid rgba(200,169,110,0.28);color:#dfc288;padding:2px 8px;border-radius:4px;font-size:10.5px;font-family:'JetBrains Mono',monospace;">${escapeHtml(t)}</span>`)
-          .join("");
+      if (qTask) {
+        qTask.innerHTML = `<strong>Topshiriq:</strong> ${formatInlineBackticks(q.taskUz || "").replace(/\n/g, "<br>")}<br><span style="color:#7d8590;font-size:12px;">Foydalaniladigan jadvallar: <code>${escapeHtml(tableList.join(", "))}</code></span>`;
       }
       if (sqlInput) {
         sqlInput.value = state.mockDraftSqlByQ[q.id] !== undefined ? state.mockDraftSqlByQ[q.id] : "";
       }
-      if (floorHeaderTitle) {
-        floorHeaderTitle.textContent = `🎯 RASMIY MOCK IMTIHON — Q${q.id}: ${q.title} (${q.marks} Marks)`;
-      }
-      if (arena && typeof arena.setSector === "function") arena.setSector(q.id);
     } else {
       const sec = SECTORS.find(s => s.id === q.sector) || { name: `Sektor ${q.sector}`, mockRef: `Mock Q${q.sector}`, subtitle: "" };
       const secQs = PREP_QUESTIONS.filter(item => item.sector === q.sector);
       const secSolved = secQs.filter(item => state.solvedIds.has(item.id)).length;
-      const diffColors = { Easy: "#8fb896", Medium: "#dfc288", Hard: "#f87171" };
+      const diffColors = { Easy: "#3fb950", Medium: "#d2b47c", Hard: "#f85149" };
 
       if (subTitle) subTitle.textContent = `${sec.name} (${secQs.length} ta mashq)`;
-      if (mockRefText) mockRefText.textContent = `🏛 ${sec.mockRef || ("Mock Q" + q.sector)} — ${sec.subtitle || sec.name}`;
+      if (mockRefText) mockRefText.textContent = `${sec.mockRef || ("Mock Q" + q.sector)} — ${sec.subtitle || sec.name}`;
       if (mockProgressText) mockProgressText.textContent = `Sektor: ${secSolved} / ${secQs.length}`;
       if (qNumberBadge) qNumberBadge.textContent = `Savol #${q.id} / ${PREP_QUESTIONS.length}`;
       if (qDifficultyBadge) {
-        qDifficultyBadge.textContent = `Sektor ${q.sector} • ${q.difficulty || "Medium"}`;
-        qDifficultyBadge.style.color = diffColors[q.difficulty] || "#dfc288";
+        qDifficultyBadge.textContent = q.difficulty || `Sektor ${q.sector}`;
+        qDifficultyBadge.style.color = diffColors[q.difficulty] || "#d2b47c";
       }
       if (qSourceBadge) qSourceBadge.textContent = q.source || `Mock Q${q.sector} Prep`;
       if (qTitle) qTitle.textContent = q.title;
-      if (qStory) qStory.textContent = q.story || "";
-      if (qTask) qTask.innerHTML = escapeHtml(q.taskUz || q.task || "").replace(/\n/g, "<br>");
-      if (qTagsList) {
-        qTagsList.innerHTML = (q.tags || [])
-          .map(t => `<span style="background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.28);color:#bae6fd;padding:2px 8px;border-radius:4px;font-size:10.5px;font-family:'JetBrains Mono',monospace;">#${escapeHtml(t)}</span>`)
-          .join("");
+      if (qTask) {
+        const cleanTask = String(q.taskUz || q.task || "").replace(/\*\*/g, "");
+        qTask.innerHTML = formatInlineBackticks(cleanTask).replace(/\n/g, "<br>");
       }
       if (sqlInput) {
         sqlInput.value = state.draftSqlByQ[q.id] !== undefined ? state.draftSqlByQ[q.id] : "";
       }
-      if (floorHeaderTitle) {
-        floorHeaderTitle.textContent = `${sec.icon || "🛫"} ${sec.name} • ${sec.mockRef || ""}`;
-      }
-      if (arena && typeof arena.setSector === "function") arena.setSector(q.sector);
     }
 
-    const hintBox = $("hintBox");
-    if (hintBox) {
-      hintBox.className = "hint-box";
-      hintBox.style.display = "none";
-      hintBox.innerHTML = "";
-    }
     const feedbackBox = $("feedbackBox");
     if (feedbackBox) {
       feedbackBox.className = "feedback-box";
       feedbackBox.style.display = "none";
       feedbackBox.innerHTML = "";
     }
+
+    renderAnswerAndExplanationPanels();
   }
 
   function renderSchemaTable(tableKey) {
@@ -383,12 +398,18 @@
       tab.classList.toggle("active", tab.dataset.table === tableKey);
     });
 
+    const metaBar = $("tableMetaBar");
     const container = $("schemaTableDisplay");
     if (!container) return;
 
     if (tableKey === "result") {
+      if (metaBar) {
+        metaBar.innerHTML = state.lastResultSet && state.lastResultSet.success
+          ? `<span>📊 Terminal Natijasi — <strong>${(state.lastResultSet.rows || []).length} ta qator</strong> qaytarildi.</span>`
+          : `<span>📊 SQL Terminal Natijasi — so'rov bajarilganda natija shu yerda ko'rinadi.</span>`;
+      }
       if (!state.lastResultSet) {
-        container.innerHTML = `<div style="padding:20px; color:#8d8174; font-size:13px;">Hali so'rov bajarilmadi. O'ng tomonda SQL yozib <b>Tekshirish</b> tugmasini bosing.</div>`;
+        container.innerHTML = `<div style="padding:20px; color:#7d8590; font-size:13px;">Hali so'rov bajarilmadi. O'ng tomondagi terminalda SQL yozib <b>▶ Tekshirish</b> tugmasini bosing.</div>`;
         return;
       }
       renderResultTable(container, state.lastResultSet);
@@ -397,24 +418,40 @@
 
     const rows = ALL_TABLES[tableKey];
     if (!Array.isArray(rows) || rows.length === 0) {
-      container.innerHTML = `<div style="padding:18px; color:#8d8174;">Jadval bo'sh yoki topilmadi (${escapeHtml(tableKey)}).</div>`;
+      if (metaBar) metaBar.innerHTML = "";
+      container.innerHTML = `<div style="padding:18px; color:#7d8590;">Jadval bo'sh yoki topilmadi (${escapeHtml(tableKey)}).</div>`;
       return;
     }
 
     const cols = Object.keys(rows[0]);
+    const keyMeta = TABLE_KEYS_META[tableKey] || { pk: [], fk: [] };
+    const roleDesc = (window.SKYLINK_SQL_EXPLAINER && window.SKYLINK_SQL_EXPLAINER.TABLE_ROLES[tableKey]) || "";
+
+    if (metaBar) {
+      const colPills = cols.map(c => {
+        if (keyMeta.pk.includes(c)) return `<span class="col-pill pk">PK: ${escapeHtml(c)}</span>`;
+        if (keyMeta.fk.includes(c)) return `<span class="col-pill fk">FK: ${escapeHtml(c)}</span>`;
+        return `<span class="col-pill">${escapeHtml(c)}</span>`;
+      }).join("");
+      metaBar.innerHTML = `
+        <div><strong>${escapeHtml(tableKey)}</strong> (${rows.length} qator)${roleDesc ? ` — <span style="color:#8b949e;">${escapeHtml(roleDesc)}</span>` : ""}</div>
+        <div class="col-pills">${colPills}</div>
+      `;
+    }
+
     const MAX_PREVIEW = 100;
     const previewRows = rows.slice(0, MAX_PREVIEW);
 
     let html = "";
     if (rows.length > MAX_PREVIEW) {
-      html += `<div style="padding:6px 10px; font-size:11px; color:#dfc288; background:#1c1714; border-bottom:1px solid #352c24;">📋 <b>${escapeHtml(tableKey)}</b> — dastlabki ${MAX_PREVIEW} ta qator ko'rsatilmoqda (jami: ${rows.length} ta qator SQL dvigatelida mavjud).</div>`;
+      html += `<div style="padding:6px 10px; font-size:11px; color:#d2b47c; background:#161b22; border-bottom:1px solid #30363d;">Dastlabki ${MAX_PREVIEW} ta qator ko'rsatilmoqda (SQL dvigatelida jami ${rows.length} qator to'liq mavjud).</div>`;
     }
     html += `<table class="data-table"><thead><tr>${cols.map(c => `<th>${escapeHtml(c)}</th>`).join("")}</tr></thead><tbody>`;
     previewRows.forEach(r => {
       html += `<tr>${cols.map(c => {
         const val = r[c];
         return val === null || val === undefined
-          ? `<td style="color:#6c6258; font-style:italic;">NULL</td>`
+          ? `<td style="color:#6e7681; font-style:italic;">NULL</td>`
           : `<td>${escapeHtml(val)}</td>`;
       }).join("")}</tr>`;
     });
@@ -424,29 +461,29 @@
 
   function renderResultTable(container, res) {
     if (!res.success) {
-      container.innerHTML = `<div style="padding:16px; color:#fca5a5; font-family:'JetBrains Mono',monospace; font-size:12.5px;">✖ Xatolik: ${escapeHtml(res.error)}</div>`;
+      container.innerHTML = `<div style="padding:16px; color:#ffa198; font-family:var(--font-mono); font-size:12.5px;">✖ Xatolik: ${escapeHtml(res.error)}</div>`;
       return;
     }
 
     const rows = res.rows || [];
     const cols = res.columns || (rows[0] ? Object.keys(rows[0]) : []);
     if (rows.length === 0) {
-      container.innerHTML = `<div style="padding:18px; color:#dfc288; font-size:13px;">So'rov muvaffaqiyatli bajarildi, lekin <b>0 ta qator</b> qaytarildi.</div>`;
+      container.innerHTML = `<div style="padding:18px; color:#d2b47c; font-size:13px;">So'rov muvaffaqiyatli bajarildi, lekin <b>0 ta qator</b> qaytarildi.</div>`;
       return;
     }
 
     const banner = res.isExplain
-      ? `<div style="padding:6px 10px; font-size:11px; color:#bae6fd; background:rgba(56,189,248,0.1); border-bottom:1px solid rgba(56,189,248,0.25);">⚡ PostgreSQL EXPLAIN (ANALYZE, BUFFERS) Query Plan</div>`
+      ? `<div style="padding:6px 10px; font-size:11px; color:#79c0ff; background:rgba(88,166,255,0.08); border-bottom:1px solid #30363d;">PostgreSQL EXPLAIN (ANALYZE, BUFFERS) Query Plan</div>`
       : res.isDdl
-        ? `<div style="padding:6px 10px; font-size:11px; color:#a3d9ab; background:rgba(92,141,115,0.15); border-bottom:1px solid rgba(92,141,115,0.3);">🛠 DDL / Planner Catalog Yangilandi (${rows.length} qator)</div>`
-        : `<div style="padding:6px 10px; font-size:11px; color:#c8a96e; background:#1c1714; border-bottom:1px solid #352c24;">📊 Natija: ${rows.length} ta qator</div>`;
+        ? `<div style="padding:6px 10px; font-size:11px; color:#7ee787; background:rgba(46,160,67,0.1); border-bottom:1px solid #30363d;">DDL / Planner Catalog Yangilandi (${rows.length} qator)</div>`
+        : `<div style="padding:6px 10px; font-size:11px; color:#d2b47c; background:#161b22; border-bottom:1px solid #30363d;">Natija: ${rows.length} ta qator</div>`;
 
     let html = banner + `<table class="data-table"><thead><tr>${cols.map(c => `<th>${escapeHtml(c)}</th>`).join("")}</tr></thead><tbody>`;
     rows.slice(0, 200).forEach(r => {
       html += `<tr>${cols.map(c => {
         const val = r[c];
-        if (val === null || val === undefined) return `<td style="color:#6c6258;font-style:italic;">NULL</td>`;
-        return `<td style="${res.isExplain ? "font-family:'JetBrains Mono',monospace;white-space:pre;" : ""}">${escapeHtml(val)}</td>`;
+        if (val === null || val === undefined) return `<td style="color:#6e7681;font-style:italic;">NULL</td>`;
+        return `<td style="${res.isExplain ? "font-family:var(--font-mono);white-space:pre;" : ""}">${escapeHtml(val)}</td>`;
       }).join("")}</tr>`;
     });
     html += `</tbody></table>`;
@@ -468,7 +505,7 @@
 
     const rawSql = sqlInput.value.trim();
     if (!rawSql) {
-      showFeedback(false, "Iltimos, avval PostgreSQL so'rovini yozing!");
+      showFeedback(false, "Iltimos, avval terminalga PostgreSQL so'rovini yozing!");
       return;
     }
 
@@ -491,7 +528,6 @@
       }
     }
 
-    // Fresh planner state for deterministic comparison
     if (typeof window.SQL_GRADER.resetPlannerState === "function") {
       window.SQL_GRADER.resetPlannerState();
     }
@@ -523,9 +559,8 @@
         renderQuestionStrip();
         showFeedback(
           true,
-          `🎉 <b>To'g'ri! Rasmiy Mock Q${q.id} (${q.marks} Marks) bajarildi!</b>${isFirst ? ` Jami Mock balingiz: <b>${state.mockScoreMarks} / 100</b>.` : ""}<br><span style="font-size:12px;color:#b8d8be;">Natija <b>📊 Natija</b> oynasida (${(userRes.rows || []).length} qator) ko'rsatildi.</span>`
+          `✓ <b>To'g'ri! Rasmiy Mock Q${q.id} (${q.marks} Marks) muvaffaqiyatli bajarildi.</b>${isFirst ? ` Umumiy Mock balingiz: <b>${state.mockScoreMarks} / 100</b>.` : ""} Natija chapdagi <b>📊 Natija</b> oynasida (${(userRes.rows || []).length} qator) ko'rsatildi.`
         );
-        updateTicker("🏛 Prof. Atlas", `Ajoyib! Rasmiy Mock Q${q.id} (${q.marks} marks) to'liq tasdiqlandi!`);
       } else {
         const isFirst = !state.solvedIds.has(q.id);
         if (isFirst) {
@@ -539,14 +574,11 @@
         renderQuestionStrip();
         showFeedback(
           true,
-          `✓ <b>To'g'ri! Savol #${q.id} muvaffaqiyatli yechildi!</b> ${isFirst ? `(Jami yechilgan: <b>${state.solvedIds.size} / ${PREP_QUESTIONS.length}</b>)` : ""}<br><span style="font-size:12px;color:#b8d8be;">${escapeHtml(q.explanation || "")}</span>`
+          `✓ <b>To'g'ri! Savol #${q.id} muvaffaqiyatli yechildi.</b> (${state.solvedIds.size} / ${PREP_QUESTIONS.length})<br><span style="font-size:12px;">Har bir qismning vazifasini ko'rish uchun pastdagi <b>📖 Batafsil Tushuntirish</b> tugmasini bosishingiz mumkin.</span>`
         );
-        updateTicker("🏛 Prof. Atlas", `Barakalla! #${q.id} (${q.title}) muvaffaqiyatli tasdiqlandi!`);
-        checkTriggerEvent();
       }
     } else {
       showFeedback(false, `⚠ <b>Natija mos kelmadi:</b><br>${cmp.message}`);
-      updateTicker("🕵️ Tahlilchi", `#${q.id} natijasi kutilganidan farq qildi. Ustunlar, JOIN va WHERE shartlarini ko'ring.`);
     }
   }
 
@@ -562,38 +594,60 @@
     showFeedback(true, `👁 <b>Kutilgan Natija Jadvali</b> chap tarafdagi <b>📊 Natija</b> oynasida ko'rsatildi (${(expRes.rows || []).length} ta qator).`);
   }
 
-  function showHint() {
+  function clearEditor() {
     const q = getCurrentQuestion();
-    const hintBox = $("hintBox");
-    if (!q || !hintBox) return;
-    hintBox.style.display = "block";
-    hintBox.innerHTML = `💡 <b>Professor Atlas Maslahati:</b> ${escapeHtml(q.hint || "Jadval bog'lanishlari va PostgreSQL sintaksisini tekshiring.")}`;
+    const sqlInput = $("sqlInput");
+    if (!sqlInput) return;
+    sqlInput.value = "";
+    if (q) {
+      if (state.mode === "mock") state.mockDraftSqlByQ[q.id] = "";
+      else state.draftSqlByQ[q.id] = "";
+      saveProgress();
+    }
+    const feedbackBox = $("feedbackBox");
+    if (feedbackBox) {
+      feedbackBox.className = "feedback-box";
+      feedbackBox.style.display = "none";
+      feedbackBox.innerHTML = "";
+    }
+    sqlInput.focus();
   }
 
-  function revealAnswer() {
+  function toggleAnswerPanel() {
+    state.answerOpen = !state.answerOpen;
+    renderAnswerAndExplanationPanels();
+  }
+
+  function toggleExplanationPanel() {
+    state.explainOpen = !state.explainOpen;
+    renderAnswerAndExplanationPanels();
+  }
+
+  function copyAnswerToEditor() {
     const q = getCurrentQuestion();
     const sqlInput = $("sqlInput");
     if (!q || !sqlInput) return;
-    sqlInput.value = q.expectedSql;
+    sqlInput.value = formatSqlReadable(q.expectedSql);
     if (state.mode === "mock") {
-      state.mockDraftSqlByQ[q.id] = q.expectedSql;
+      state.mockDraftSqlByQ[q.id] = sqlInput.value;
     } else {
-      state.draftSqlByQ[q.id] = q.expectedSql;
+      state.draftSqlByQ[q.id] = sqlInput.value;
     }
     saveProgress();
-    showFeedback(true, `🔑 <b>Namuna Yechim</b> muharrirga yuklandi. Endi <b>Tekshirish</b> tugmasini bosib jonli natijani ko'ring!`);
+    sqlInput.focus();
+    showFeedback(true, `📋 To'g'ri yechim terminalga qo'yildi. Natijani ko'rish uchun <b>▶ Tekshirish</b> tugmasini bosing.`);
   }
 
   function selectSector(secId) {
-    if (state.mode === "mock") {
-      state.mode = "prep";
-    }
+    if (state.mode === "mock") state.mode = "prep";
     state.activeSectorId = secId;
     const secQs = PREP_QUESTIONS.filter(q => q.sector === secId);
     if (secQs.length > 0) {
       const nextUnsolved = secQs.find(q => !state.solvedIds.has(q.id));
       state.activeQuestionId = nextUnsolved ? nextUnsolved.id : secQs[0].id;
     }
+    state.answerOpen = false;
+    state.explainOpen = false;
     saveProgress();
     renderAll();
   }
@@ -604,6 +658,8 @@
     if (!found) return;
     state.activeQuestionId = qId;
     state.activeSectorId = found.sector;
+    state.answerOpen = false;
+    state.explainOpen = false;
     saveProgress();
     renderAll();
   }
@@ -613,19 +669,17 @@
     const found = OFFICIAL_MOCK_QUESTIONS.find(q => q.id === mockId);
     if (!found) return;
     state.activeMockQuestionId = mockId;
+    state.answerOpen = false;
+    state.explainOpen = false;
     saveProgress();
     renderAll();
   }
 
   function toggleMockMode() {
     state.mode = state.mode === "prep" ? "mock" : "prep";
+    state.answerOpen = false;
+    state.explainOpen = false;
     renderAll();
-    updateTicker(
-      "🏛 Prof. Atlas",
-      state.mode === "mock"
-        ? "🎯 Rasmiy 10 ta WIUT SkyLink Mock Imtihon savollariga o'tildi (100 Marks)!"
-        : "📚 500 ta tayyorgarlik savollari rejimiga qaytildi."
-    );
   }
 
   function navigatePrevNext(delta) {
@@ -649,6 +703,7 @@
       if (title) title.textContent = "Rasmiy Mock Imtihon — 10 ta Savol Xaritasi";
       OFFICIAL_MOCK_QUESTIONS.forEach(mq => {
         const cell = document.createElement("button");
+        cell.type = "button";
         cell.className = "map-cell";
         if (state.mockSolvedIds.has(mq.id)) cell.classList.add("solved");
         if (mq.id === state.activeMockQuestionId) cell.classList.add("current");
@@ -667,16 +722,17 @@
         hdr.className = "map-sector-header";
         const secQs = PREP_QUESTIONS.filter(q => q.sector === sec.id);
         const solvedInSec = secQs.filter(q => state.solvedIds.has(q.id)).length;
-        hdr.textContent = `${sec.icon || "✈️"} Sektor ${sec.id} (${sec.mockRef || "Q" + sec.id}): ${sec.name} — ${solvedInSec}/${secQs.length}`;
+        hdr.textContent = `Sektor ${sec.id} (Mock Q${sec.id}): ${sec.name} — ${solvedInSec}/${secQs.length}`;
         grid.appendChild(hdr);
 
         secQs.forEach(q => {
           const cell = document.createElement("button");
+          cell.type = "button";
           cell.className = "map-cell";
           if (state.solvedIds.has(q.id)) cell.classList.add("solved");
           if (q.id === state.activeQuestionId) cell.classList.add("current");
           cell.textContent = String(q.id);
-          cell.title = `#${q.id}: ${q.title} (${q.difficulty})`;
+          cell.title = `#${q.id}: ${q.title}`;
           cell.onclick = () => {
             modal.classList.remove("open");
             selectQuestion(q.id);
@@ -687,69 +743,6 @@
     }
 
     modal.classList.add("open");
-  }
-
-  function checkTriggerEvent() {
-    const events = (DB && DB.officeEvents) || [];
-    const solvedCount = state.solvedIds.size;
-    const evt = events.find(e => !state.resolvedEventIds.has(e.id) && solvedCount >= (e.triggerAfterQuestion || 0));
-    if (evt) openEventModal(evt);
-  }
-
-  function openNextOrRandomEvent() {
-    const events = (DB && DB.officeEvents) || [];
-    if (events.length === 0) return;
-    const evt = events.find(e => !state.resolvedEventIds.has(e.id)) || events[0];
-    openEventModal(evt);
-  }
-
-  function openEventModal(evt) {
-    if (!evt) return;
-    state.pendingEvent = evt;
-    const modal = $("eventModal");
-    if (!modal) return;
-
-    if ($("eventModalTitle")) $("eventModalTitle").textContent = evt.title || "SkyLink Voqeasi";
-    if ($("eventAvatar")) $("eventAvatar").textContent = evt.avatar || "🏛️";
-    if ($("eventSpeakerName")) $("eventSpeakerName").textContent = evt.speaker || "PROFESSOR ATLAS";
-    if ($("eventSpeakerRole")) $("eventSpeakerRole").textContent = evt.role || "WIUT Bosh Imtihonchisi";
-    if ($("eventNarrative")) $("eventNarrative").textContent = evt.narrative || "";
-
-    const choicesDiv = $("eventChoicesContainer");
-    const outcomeBox = $("eventOutcomeBox");
-    if (outcomeBox) {
-      outcomeBox.style.display = "none";
-      outcomeBox.className = "feedback-box";
-      outcomeBox.innerHTML = "";
-    }
-
-    if (choicesDiv) {
-      choicesDiv.innerHTML = "";
-      (evt.choices || []).forEach(ch => {
-        const btn = document.createElement("button");
-        btn.className = "event-choice-btn";
-        btn.textContent = ch.label;
-        btn.onclick = () => {
-          state.resolvedEventIds.add(evt.id);
-          if (ch.isCorrect) state.capital += (ch.bonus || 50);
-          saveProgress();
-          renderHUD();
-          if (outcomeBox) {
-            outcomeBox.style.display = "block";
-            outcomeBox.className = `feedback-box ${ch.isCorrect ? "success" : "error"}`;
-            outcomeBox.innerHTML = escapeHtml(ch.outcome || "");
-          }
-        };
-        choicesDiv.appendChild(btn);
-      });
-    }
-
-    modal.classList.add("open");
-  }
-
-  function updateTicker(speaker, message) {
-    if ($("tickerSpeaker")) $("tickerSpeaker").textContent = speaker;
-    if ($("tickerMessage")) $("tickerMessage").textContent = message;
   }
 
   function renderAll() {
@@ -796,24 +789,17 @@
 
     loadProgress();
 
-    if (window.CyberArena2D) {
-      arena = new window.CyberArena2D("gameCanvas");
-      arena.onTriggerEvent = openNextOrRandomEvent;
-    }
-
-    // Wire buttons
     if ($("btnRunSql")) $("btnRunSql").onclick = runUserQuery;
-    if ($("btnShowHint")) $("btnShowHint").onclick = showHint;
     if ($("btnPreviewExpected")) $("btnPreviewExpected").onclick = previewExpected;
-    if ($("btnRevealAnswer")) $("btnRevealAnswer").onclick = revealAnswer;
+    if ($("btnClearSql")) $("btnClearSql").onclick = clearEditor;
+    if ($("btnShowAnswer")) $("btnShowAnswer").onclick = toggleAnswerPanel;
+    if ($("btnShowExplanation")) $("btnShowExplanation").onclick = toggleExplanationPanel;
+    if ($("btnCopyAnswerToEditor")) $("btnCopyAnswerToEditor").onclick = copyAnswerToEditor;
     if ($("btnPrevQ")) $("btnPrevQ").onclick = () => navigatePrevNext(-1);
     if ($("btnNextQ")) $("btnNextQ").onclick = () => navigatePrevNext(1);
     if ($("btnToggleMockExam")) $("btnToggleMockExam").onclick = toggleMockMode;
     if ($("btnOpenMap")) $("btnOpenMap").onclick = openMapModal;
     if ($("btnCloseMapModal")) $("btnCloseMapModal").onclick = () => $("mapModal").classList.remove("open");
-    if ($("btnTriggerEvent")) $("btnTriggerEvent").onclick = openNextOrRandomEvent;
-    if ($("btnQuickEvent")) $("btnQuickEvent").onclick = openNextOrRandomEvent;
-    if ($("btnCloseEventModal")) $("btnCloseEventModal").onclick = () => $("eventModal").classList.remove("open");
     if ($("btnResetProgress")) $("btnResetProgress").onclick = resetAllProgress;
 
     document.querySelectorAll(".schema-tab").forEach(tab => {
@@ -839,7 +825,6 @@
       });
     }
 
-    // Telegram WebApp adaptation
     try {
       if (window.Telegram && window.Telegram.WebApp) {
         window.Telegram.WebApp.ready();
