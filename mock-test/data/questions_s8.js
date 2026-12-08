@@ -1,5 +1,6 @@
 /**
  * WIUT 5BUIS009C MOCK TEST PREP — SECTOR 8 (351–400)
+ * Trilingual (UZ / RU / EN)
  */
 (function (root) {
   const list = [
@@ -22,7 +23,15 @@
       "SELECT type_code FROM aircraft WHERE home_base = 'LHR' UNION SELECT type_code FROM aircraft WHERE home_base = 'MAN' ORDER BY type_code"
     ],
     "task": "`'LHR'` va `'MAN'` bazalarida mavjud bo'lgan barcha takrorlanmas `type_code` larni `UNION` bilan chiqaring.",
-    "explanation": "`SELECT type_code FROM aircraft WHERE home_base = 'LHR' UNION SELECT ...`."
+    "explanation": "`SELECT type_code FROM aircraft WHERE home_base = 'LHR' UNION SELECT ...`.",
+    "titleEn": "UNION basics: without duplicates combining (LHR and MAN type)",
+    "titleRu": "UNION основы: без дубликатов объединение (LHR и MAN тип)",
+    "taskEn": "`'LHR'` and `'MAN'` base existing with / matching all distinct `type_code` `UNION` with display. 📋 **Source Table(s):** `aircraft`",
+    "taskRu": "`'LHR'` и `'MAN'` база существующий с все уникальный `type_code` `UNION` с вывести. 📋 **Исходные таблицы:** `aircraft`",
+    "hintEn": "`SELECT type_code FROM aircraft WHERE home_base = 'LHR' UNION SELECT ...`.",
+    "hintRu": "`SELECT type_code FROM aircraft WHERE home_base = 'LHR' UNION SELECT ...`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 352,
@@ -43,7 +52,15 @@
       "SELECT DISTINCT type_code, 'LHR' AS base FROM aircraft WHERE home_base = 'LHR' UNION ALL SELECT DISTINCT type_code, 'MAN' AS base FROM aircraft WHERE home_base = 'MAN' ORDER BY base, type_code"
     ],
     "task": "`'LHR'` va `'MAN'` bazalaridagi barcha `type_code` va `'LHR'` / `'MAN'` yorliqlarini `UNION ALL` bilan chiqaring.",
-    "explanation": "`UNION ALL` ikkala tarmoqni barcha qatorlari bilan birga saqlaydi."
+    "explanation": "`UNION ALL` ikkala tarmoqni barcha qatorlari bilan birga saqlaydi.",
+    "titleEn": "UNION ALL: duplicates keep combining",
+    "titleRu": "UNION ALL: дубликаты сохранить объединение",
+    "taskEn": "`'LHR'` and `'MAN'` base all `type_code` and `'LHR'` / `'MAN'` yorliqlarini `UNION ALL` with display. 📋 **Source Table(s):** `aircraft`",
+    "taskRu": "`'LHR'` и `'MAN'` база все `type_code` и `'LHR'` / `'MAN'` yorliqlarini `UNION ALL` с вывести. 📋 **Исходные таблицы:** `aircraft`",
+    "hintEn": "`UNION ALL` both branch all rows with together saqlaydi.",
+    "hintRu": "`UNION ALL` оба ветка все строки с вместе saqlaydi.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 353,
@@ -64,7 +81,15 @@
       "SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN' ORDER BY type_code"
     ],
     "task": "`INTERSECT` yordamida ham `'LHR'`, ham `'MAN'` bazasida joylashgan `type_code` larni `type_code` bo'yicha chiqaring.",
-    "explanation": "`SELECT type_code ... WHERE home_base = 'LHR' INTERSECT SELECT type_code ... WHERE home_base = 'MAN'`."
+    "explanation": "`SELECT type_code ... WHERE home_base = 'LHR' INTERSECT SELECT type_code ... WHERE home_base = 'MAN'`.",
+    "titleEn": "INTERSECT basics: both base also present aircraft type",
+    "titleRu": "INTERSECT основы: оба база также есть самолёты тип",
+    "taskEn": "`INTERSECT` using also `'LHR'`, also `'MAN'` base joylashgan `type_code` `type_code` ordered by it. 📋 **Source Table(s):** `aircraft`",
+    "taskRu": "`INTERSECT` с помощью также `'LHR'`, также `'MAN'` база joylashgan `type_code` `type_code` и отсортируйте по нему. 📋 **Исходные таблицы:** `aircraft`",
+    "hintEn": "`SELECT type_code ... WHERE home_base = 'LHR' INTERSECT SELECT type_code ... WHERE home_base = 'MAN'`.",
+    "hintRu": "`SELECT type_code ... WHERE home_base = 'LHR' INTERSECT SELECT type_code ... WHERE home_base = 'MAN'`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 354,
@@ -85,7 +110,15 @@
       "SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN' ORDER BY type_code"
     ],
     "task": "`EXCEPT` yordamida `'LHR'` da mavjud, lekin `'MAN'` da mavjud bo'lmagan `type_code` larni `type_code` bo'yicha chiqaring.",
-    "explanation": "`LHR` so'rovidan `MAN` so'rovini `EXCEPT` qiling."
+    "explanation": "`LHR` so'rovidan `MAN` so'rovini `EXCEPT` qiling.",
+    "titleEn": "EXCEPT basics: only LHR in present, MAN in absent type",
+    "titleRu": "EXCEPT основы: только LHR в есть, MAN в нет тип",
+    "taskEn": "`EXCEPT` using in `'LHR'` existing, but in `'MAN'` existing without `type_code` `type_code` ordered by it. 📋 **Source Table(s):** `aircraft`",
+    "taskRu": "`EXCEPT` с помощью в `'LHR'` существующий, но в `'MAN'` существующий без `type_code` `type_code` и отсортируйте по нему. 📋 **Исходные таблицы:** `aircraft`",
+    "hintEn": "`LHR` query `MAN` query `EXCEPT` do / make.",
+    "hintRu": "`LHR` запрос `MAN` запрос `EXCEPT` сделайте.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 355,
@@ -105,7 +138,15 @@
       "SELECT type_code FROM aircraft WHERE home_base = 'MAN' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'LHR'"
     ],
     "task": "`'MAN'` da bor, lekin `'LHR'` da yo'q `type_code` larni `EXCEPT` bilan toping.",
-    "explanation": "Avval `'MAN'`, keyin `EXCEPT` `'LHR'`."
+    "explanation": "Avval `'MAN'`, keyin `EXCEPT` `'LHR'`.",
+    "titleEn": "EXCEPT reverse: only MAN in present, LHR in absent type",
+    "titleRu": "EXCEPT обратный: только MAN в есть, LHR в нет тип",
+    "taskEn": "in `'MAN'` present, but in `'LHR'` absent `type_code` `EXCEPT` with find. 📋 **Source Table(s):** `aircraft`",
+    "taskRu": "в `'MAN'` есть, но в `'LHR'` нет `type_code` `EXCEPT` с найти. 📋 **Исходные таблицы:** `aircraft`",
+    "hintEn": "first `'MAN'`, after `EXCEPT` `'LHR'`.",
+    "hintRu": "сначала `'MAN'`, после `EXCEPT` `'LHR'`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 356,
@@ -126,7 +167,15 @@
       "SELECT first_name, last_name FROM employee INTERSECT SELECT first_name, last_name FROM job_applicant ORDER BY last_name"
     ],
     "task": "`INTERSECT` yordamida har ikki jadvalda bor xodimlarning `first_name, last_name` ustunlarini `last_name` bo'yicha chiqaring.",
-    "explanation": "Ikkala `SELECT` dagi ustunlar soni va turi bir xil bo'lishi shart."
+    "explanation": "Ikkala `SELECT` dagi ustunlar soni va turi bir xil bo'lishi shart.",
+    "titleEn": "Employee vs Job Applicant: hiredlar (INTERSECT)",
+    "titleRu": "Employee vs Job Applicant: нанятыхlar (INTERSECT)",
+    "taskEn": "`INTERSECT` using every two table present employees `first_name, last_name` columns `last_name` ordered by it. 📋 **Source Table(s):** `employee, job_applicant`",
+    "taskRu": "`INTERSECT` с помощью каждый два таблица есть сотрудники `first_name, last_name` столбцы `last_name` и отсортируйте по нему. 📋 **Исходные таблицы:** `employee, job_applicant`",
+    "hintEn": "both in `SELECT` columns count and type a / one same must be condition.",
+    "hintRu": "оба в `SELECT` столбцы количество и тип один одинаковый должно быть условие.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 357,
@@ -146,7 +195,15 @@
       "SELECT first_name, last_name FROM job_applicant EXCEPT SELECT first_name, last_name FROM employee ORDER BY last_name"
     ],
     "task": "`SELECT first_name, last_name FROM job_applicant EXCEPT SELECT first_name, last_name FROM employee` so'rovini `last_name` bo'yicha saralab chiqaring.",
-    "explanation": "`job_applicant EXCEPT employee`."
+    "explanation": "`job_applicant EXCEPT employee`.",
+    "titleEn": "Employee vs Job Applicant: to work not included applicants (EXCEPT)",
+    "titleRu": "Employee vs Job Applicant: на работу не включённые кандидаты (EXCEPT)",
+    "taskEn": "`SELECT first_name, last_name FROM job_applicant EXCEPT SELECT first_name, last_name FROM employee` query `last_name` by sort display. 📋 **Source Table(s):** `job_applicant, employee`",
+    "taskRu": "`SELECT first_name, last_name FROM job_applicant EXCEPT SELECT first_name, last_name FROM employee` запрос `last_name` по сортировать вывести. 📋 **Исходные таблицы:** `job_applicant, employee`",
+    "hintEn": "`job_applicant EXCEPT employee`.",
+    "hintRu": "`job_applicant EXCEPT employee`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 358,
@@ -166,7 +223,15 @@
       "SELECT first_name, last_name FROM employee EXCEPT SELECT first_name, last_name FROM job_applicant ORDER BY last_name"
     ],
     "task": "`SELECT first_name, last_name FROM employee EXCEPT SELECT first_name, last_name FROM job_applicant` so'rovini `last_name` bo'yicha chiqaring.",
-    "explanation": "`employee EXCEPT job_applicant`."
+    "explanation": "`employee EXCEPT job_applicant`.",
+    "titleEn": "Employee vs Job Applicant: no Qachon application Topshirmagan employees (EXCEPT)",
+    "titleRu": "Employee vs Job Applicant: ни Qachon заявка Topshirmagan сотрудники (EXCEPT)",
+    "taskEn": "`SELECT first_name, last_name FROM employee EXCEPT SELECT first_name, last_name FROM job_applicant` query `last_name` ordered by it. 📋 **Source Table(s):** `employee, job_applicant`",
+    "taskRu": "`SELECT first_name, last_name FROM employee EXCEPT SELECT first_name, last_name FROM job_applicant` запрос `last_name` и отсортируйте по нему. 📋 **Исходные таблицы:** `employee, job_applicant`",
+    "hintEn": "`employee EXCEPT job_applicant`.",
+    "hintRu": "`employee EXCEPT job_applicant`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 359,
@@ -187,7 +252,15 @@
       "SELECT first_name, last_name, job_title FROM employee UNION SELECT first_name, last_name, job_title FROM job_applicant ORDER BY last_name, first_name"
     ],
     "task": "`SELECT first_name, last_name, job_title FROM employee UNION SELECT first_name, last_name, job_title FROM job_applicant` so'rovini `last_name, first_name` bo'yicha chiqaring.",
-    "explanation": "`UNION` dublikat shaxslarni bitta qilib beradi."
+    "explanation": "`UNION` dublikat shaxslarni bitta qilib beradi.",
+    "titleEn": "overall Talantlar list (UNION)",
+    "titleRu": "общий Talantlar список (UNION)",
+    "taskEn": "`SELECT first_name, last_name, job_title FROM employee UNION SELECT first_name, last_name, job_title FROM job_applicant` query `last_name, first_name` ordered by it. 📋 **Source Table(s):** `employee, job_applicant`",
+    "taskRu": "`SELECT first_name, last_name, job_title FROM employee UNION SELECT first_name, last_name, job_title FROM job_applicant` запрос `last_name, first_name` и отсортируйте по нему. 📋 **Исходные таблицы:** `employee, job_applicant`",
+    "hintEn": "`UNION` duplicates shaxslarni one do / make give.",
+    "hintRu": "`UNION` дубликаты shaxslarni один сделайте дать.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 360,
@@ -208,7 +281,15 @@
       "SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'TAS' ORDER BY type_code"
     ],
     "task": "`INTERSECT` yordamida `'LHR'` va `'TAS'` bazalaridagi umumiy `type_code` larni `type_code` bo'yicha chiqaring.",
-    "explanation": "`WHERE home_base = 'LHR' INTERSECT ... WHERE home_base = 'TAS'`."
+    "explanation": "`WHERE home_base = 'LHR' INTERSECT ... WHERE home_base = 'TAS'`.",
+    "titleEn": "LHR and TAS base intersection (INTERSECT)",
+    "titleRu": "LHR и TAS база пересечение (INTERSECT)",
+    "taskEn": "`INTERSECT` using `'LHR'` and `'TAS'` base overall `type_code` `type_code` ordered by it. 📋 **Source Table(s):** `aircraft`",
+    "taskRu": "`INTERSECT` с помощью `'LHR'` и `'TAS'` база общий `type_code` `type_code` и отсортируйте по нему. 📋 **Исходные таблицы:** `aircraft`",
+    "hintEn": "`WHERE home_base = 'LHR' INTERSECT ... WHERE home_base = 'TAS'`.",
+    "hintRu": "`WHERE home_base = 'LHR' INTERSECT ... WHERE home_base = 'TAS'`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 361,
@@ -229,7 +310,15 @@
       "SELECT type_code FROM aircraft WHERE home_base = 'TAS' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN' ORDER BY type_code"
     ],
     "task": "`EXCEPT` bilan `'TAS'` da bor, `'MAN'` da yo'q `type_code` larni `type_code` bo'yicha chiqaring.",
-    "explanation": "`TAS EXCEPT MAN`."
+    "explanation": "`TAS EXCEPT MAN`.",
+    "titleEn": "TAS in present, MAN in absent aircraft type (EXCEPT)",
+    "titleRu": "TAS в есть, MAN в нет самолёты тип (EXCEPT)",
+    "taskEn": "`EXCEPT` with in `'TAS'` present, in `'MAN'` absent `type_code` `type_code` ordered by it. 📋 **Source Table(s):** `aircraft`",
+    "taskRu": "`EXCEPT` с в `'TAS'` есть, в `'MAN'` нет `type_code` `type_code` и отсортируйте по нему. 📋 **Исходные таблицы:** `aircraft`",
+    "hintEn": "`TAS EXCEPT MAN`.",
+    "hintRu": "`TAS EXCEPT MAN`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 362,
@@ -249,7 +338,15 @@
       "SELECT type_code FROM aircraft_type EXCEPT SELECT type_code FROM aircraft"
     ],
     "task": "`SELECT type_code FROM aircraft_type EXCEPT SELECT type_code FROM aircraft` so'rovini bajaring.",
-    "explanation": "Ikkala jadvaldan `type_code` ni tanlab `EXCEPT` qiling."
+    "explanation": "Ikkala jadvaldan `type_code` ni tanlab `EXCEPT` qiling.",
+    "titleEn": "fleet Umuman absent aircraft type (EXCEPT with Anti-Join)",
+    "titleRu": "флот Umuman нет самолёты тип (EXCEPT с Anti-Join)",
+    "taskEn": "`SELECT type_code FROM aircraft_type EXCEPT SELECT type_code FROM aircraft` query execute. 📋 **Source Table(s):** `aircraft_type, aircraft`",
+    "taskRu": "`SELECT type_code FROM aircraft_type EXCEPT SELECT type_code FROM aircraft` запрос выполнить. 📋 **Исходные таблицы:** `aircraft_type, aircraft`",
+    "hintEn": "both table `type_code` tanlab `EXCEPT` do / make.",
+    "hintRu": "оба таблица `type_code` tanlab `EXCEPT` сделайте.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 363,
@@ -269,7 +366,15 @@
       "SELECT base_airport AS airport_code FROM employee INTERSECT SELECT home_base FROM aircraft WHERE home_base IS NOT NULL ORDER BY airport_code"
     ],
     "task": "`SELECT base_airport FROM employee INTERSECT SELECT home_base FROM aircraft WHERE home_base IS NOT NULL` so'rovini `1` bo'yicha saralab chiqaring.",
-    "explanation": "`ORDER BY` birinchi `SELECT` dagi ustun nomidan (`airport_code`) foydalanadi."
+    "explanation": "`ORDER BY` birinchi `SELECT` dagi ustun nomidan (`airport_code`) foydalanadi.",
+    "titleEn": "employees also, aircraft also present airports (INTERSECT)",
+    "titleRu": "сотрудники также, самолёты также есть аэропорты (INTERSECT)",
+    "taskEn": "`SELECT base_airport FROM employee INTERSECT SELECT home_base FROM aircraft WHERE home_base IS NOT NULL` query `1` by sort display. 📋 **Source Table(s):** `employee, aircraft`",
+    "taskRu": "`SELECT base_airport FROM employee INTERSECT SELECT home_base FROM aircraft WHERE home_base IS NOT NULL` запрос `1` по сортировать вывести. 📋 **Исходные таблицы:** `employee, aircraft`",
+    "hintEn": "`ORDER BY` first in `SELECT` columns nomidan (`airport_code`) use.",
+    "hintRu": "`ORDER BY` первый в `SELECT` столбцы nomidan (`airport_code`) использовать.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 364,
@@ -289,7 +394,15 @@
       "SELECT destination_code AS airport_code FROM route EXCEPT SELECT origin_code FROM route ORDER BY airport_code"
     ],
     "task": "`SELECT destination_code AS airport_code FROM route EXCEPT SELECT origin_code FROM route ORDER BY airport_code` so'rovini yozing.",
-    "explanation": "`destination_code EXCEPT origin_code`."
+    "explanation": "`destination_code EXCEPT origin_code`.",
+    "titleEn": "hub departed, only accepted do / make airports (EXCEPT)",
+    "titleRu": "хаб вылетел, только принят сделайте аэропорты (EXCEPT)",
+    "taskEn": "`SELECT destination_code AS airport_code FROM route EXCEPT SELECT origin_code FROM route ORDER BY airport_code` query write. 📋 **Source Table(s):** `route`",
+    "taskRu": "`SELECT destination_code AS airport_code FROM route EXCEPT SELECT origin_code FROM route ORDER BY airport_code` запрос написать. 📋 **Исходные таблицы:** `route`",
+    "hintEn": "`destination_code EXCEPT origin_code`.",
+    "hintRu": "`destination_code EXCEPT origin_code`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 365,
@@ -309,7 +422,15 @@
       "SELECT destination_code FROM route WHERE origin_code = 'LHR' INTERSECT SELECT destination_code FROM route WHERE origin_code = 'DXB' ORDER BY destination_code"
     ],
     "task": "`SELECT destination_code FROM route WHERE origin_code = 'LHR' INTERSECT SELECT destination_code FROM route WHERE origin_code = 'DXB' ORDER BY destination_code` so'rovini bajaring.",
-    "explanation": "`INTERSECT` umumiy manzillarni chiqaradi."
+    "explanation": "`INTERSECT` umumiy manzillarni chiqaradi.",
+    "titleEn": "LHR and DXB to departed overall destination (INTERSECT)",
+    "titleRu": "LHR и DXB в вылетел общий пункт назначения (INTERSECT)",
+    "taskEn": "`SELECT destination_code FROM route WHERE origin_code = 'LHR' INTERSECT SELECT destination_code FROM route WHERE origin_code = 'DXB' ORDER BY destination_code` query execute. 📋 **Source Table(s):** `route`",
+    "taskRu": "`SELECT destination_code FROM route WHERE origin_code = 'LHR' INTERSECT SELECT destination_code FROM route WHERE origin_code = 'DXB' ORDER BY destination_code` запрос выполнить. 📋 **Исходные таблицы:** `route`",
+    "hintEn": "`INTERSECT` overall destination display.",
+    "hintRu": "`INTERSECT` общий пункт назначения вывести.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 366,
@@ -330,7 +451,15 @@
       "SELECT t.type_code, t.model FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN') b JOIN aircraft_type t ON t.type_code = b.type_code ORDER BY t.type_code"
     ],
     "task": "`'LHR'` va `'MAN'` da ham bor turlarning `t.type_code` va `t.model` ustunlarini `t.type_code` bo'yicha chiqaring.",
-    "explanation": "`INTERSECT` ni qavsda `FROM (...) b` qilib yozing va `JOIN aircraft_type t` ulang."
+    "explanation": "`INTERSECT` ni qavsda `FROM (...) b` qilib yozing va `JOIN aircraft_type t` ulang.",
+    "titleEn": "INTERSECT result aircraft_type with JOIN do / make",
+    "titleRu": "INTERSECT результат aircraft_type с JOIN сделайте",
+    "taskEn": "`'LHR'` and in `'MAN'` also present type `t.type_code` and `t.model` columns `t.type_code` ordered by it. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "`'LHR'` и в `'MAN'` также есть тип `t.type_code` и `t.model` столбцы `t.type_code` и отсортируйте по нему. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "`INTERSECT` parentheses `FROM (...) b` do / make write and `JOIN aircraft_type t` join.",
+    "hintRu": "`INTERSECT` скобки `FROM (...) b` сделайте написать и `JOIN aircraft_type t` соединить.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 367,
@@ -351,7 +480,15 @@
       "SELECT t.type_code, t.manufacturer, t.model FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN') h JOIN aircraft_type t ON t.type_code = h.type_code ORDER BY t.type_code"
     ],
     "task": "`'LHR'` da bor, `'MAN'` da yo'q turlar uchun `t.type_code`, `t.manufacturer`, `t.model` ustunlarini `t.type_code` bo'yicha chiqaring.",
-    "explanation": "`FROM (... EXCEPT ...) h JOIN aircraft_type t ON t.type_code = h.type_code`."
+    "explanation": "`FROM (... EXCEPT ...) h JOIN aircraft_type t ON t.type_code = h.type_code`.",
+    "titleEn": "EXCEPT result aircraft_type with JOIN do / make",
+    "titleRu": "EXCEPT результат aircraft_type с JOIN сделайте",
+    "taskEn": "in `'LHR'` present, in `'MAN'` absent type for `t.type_code`, `t.manufacturer`, `t.model` columns `t.type_code` ordered by it. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "в `'LHR'` есть, в `'MAN'` нет тип для `t.type_code`, `t.manufacturer`, `t.model` столбцы `t.type_code` и отсортируйте по нему. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "`FROM (... EXCEPT ...) h JOIN aircraft_type t ON t.type_code = h.type_code`.",
+    "hintRu": "`FROM (... EXCEPT ...) h JOIN aircraft_type t ON t.type_code = h.type_code`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 368,
@@ -372,7 +509,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN') b JOIN aircraft_type t ON t.type_code = b.type_code ORDER BY t.type_code"
     ],
     "task": "`INTERSECT` (`'LHR'` & `'MAN'`) natijasiga `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `'BOTH BASES' AS basing` ustunlarini `t.type_code` bo'yicha chiqaring.",
-    "explanation": "`t.type_code || ' (' || t.model || ')' AS type_label`."
+    "explanation": "`t.type_code || ' (' || t.model || ')' AS type_label`.",
+    "titleEn": "Mock Q8 Labeli: 'A320 (A320-200)' in format type_label",
+    "titleRu": "Mock Q8 Labeli: 'A320 (A320-200)' в формате type_label",
+    "taskEn": "`INTERSECT` (`'LHR'` & `'MAN'`) result `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `'BOTH BASES' AS basing` columns `t.type_code` ordered by it. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "`INTERSECT` (`'LHR'` & `'MAN'`) результат `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `'BOTH BASES' AS basing` столбцы `t.type_code` и отсортируйте по нему. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "`t.type_code || ' (' || t.model || ')' AS type_label`.",
+    "hintRu": "`t.type_code || ' (' || t.model || ')' AS type_label`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 369,
@@ -393,7 +538,15 @@
       "SELECT ap.airport_code, ap.city, 'BOTH HUBS' AS label FROM (SELECT destination_code FROM route WHERE origin_code = 'TAS' INTERSECT SELECT destination_code FROM route WHERE origin_code = 'LHR') b JOIN airport ap ON ap.airport_code = b.destination_code UNION ALL SELECT ap.airport_code, ap.city, 'TAS ONLY' FROM (SELECT destination_code FROM route WHERE origin_code = 'TAS' EXCEPT SELECT destination_code FROM route WHERE origin_code = 'LHR') t JOIN airport ap ON ap.airport_code = t.destination_code ORDER BY label, airport_code"
     ],
     "task": "Ham `'TAS'`, ham `'LHR'` dan uchiladigan manzillarni `'BOTH HUBS'` deb, faqat `'TAS'` dan uchiladiganlarni `'TAS ONLY'` deb `UNION ALL` bilan `ap.airport_code`, `ap.city`, `label` ko'rinishida `label, ap.airport_code` saralab chiqaring.",
-    "explanation": "Mock Q8 naqshini `route` va `airport` ga qo'llang."
+    "explanation": "Mock Q8 naqshini `route` va `airport` ga qo'llang.",
+    "titleEn": "routes set Teglash: 'BOTH hub' vs 'TAS ONLY'",
+    "titleRu": "маршруты множество Teglash: 'BOTH хаб' vs 'TAS ONLY'",
+    "taskEn": "also `'TAS'`, also from `'LHR'` flown destination `'BOTH HUBS'` as, only from `'TAS'` uchiladiganlarni `'TAS ONLY'` as `UNION ALL` with `ap.airport_code`, `ap.city`, `label` formatted as `label, ap.airport_code` sort display. 📋 **Source Table(s):** `route, airport`",
+    "taskRu": "также `'TAS'`, также из `'LHR'` выполняемых пункт назначения `'BOTH HUBS'` как, только из `'TAS'` uchiladiganlarni `'TAS ONLY'` как `UNION ALL` с `ap.airport_code`, `ap.city`, `label` в виде `label, ap.airport_code` сортировать вывести. 📋 **Исходные таблицы:** `route, airport`",
+    "hintEn": "Mock Q8 naqshini `route` and to `airport` apply.",
+    "hintRu": "Mock Q8 naqshini `route` и к `airport` применить.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 370,
@@ -414,7 +567,15 @@
       "SELECT first_name, last_name, 'HIRED' AS status FROM (SELECT first_name, last_name FROM job_applicant INTERSECT SELECT first_name, last_name FROM employee) h UNION ALL SELECT first_name, last_name, 'NOT HIRED' FROM (SELECT first_name, last_name FROM job_applicant EXCEPT SELECT first_name, last_name FROM employee) n ORDER BY status, last_name"
     ],
     "task": "Ishga olingan nomzodlarni `'HIRED' AS status`, olinmaganlarni `'NOT HIRED'` teglari bilan `first_name`, `last_name`, `status` ustunlarida `status, last_name` chiqaring.",
-    "explanation": "`INTERSECT` va `EXCEPT` ni `UNION ALL` bilan birlashtiring."
+    "explanation": "`INTERSECT` va `EXCEPT` ni `UNION ALL` bilan birlashtiring.",
+    "titleEn": "applicants set: 'HIRED' (INTERSECT) vs 'NOT HIRED' (EXCEPT)",
+    "titleRu": "кандидаты множество: 'HIRED' (INTERSECT) vs 'NOT HIRED' (EXCEPT)",
+    "taskEn": "hired applicants `'HIRED' AS status`, not included `'NOT HIRED'` teglari with `first_name`, `last_name`, `status` on columns `status, last_name` display. 📋 **Source Table(s):** `job_applicant, employee`",
+    "taskRu": "нанятых кандидаты `'HIRED' AS status`, не включённые `'NOT HIRED'` teglari с `first_name`, `last_name`, `status` по столбцам `status, last_name` вывести. 📋 **Исходные таблицы:** `job_applicant, employee`",
+    "hintEn": "`INTERSECT` and `EXCEPT` `UNION ALL` with birlashtiring.",
+    "hintRu": "`INTERSECT` и `EXCEPT` `UNION ALL` с birlashtiring.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 371,
@@ -435,7 +596,15 @@
       "SELECT a.registration, t.model FROM (SELECT aircraft_id FROM flight WHERE status = 'COMPLETED' AND scheduled_departure >= DATE '2025-01-01' AND scheduled_departure < DATE '2025-02-01' INTERSECT SELECT aircraft_id FROM flight WHERE status = 'COMPLETED' AND scheduled_departure >= DATE '2025-04-01' AND scheduled_departure < DATE '2025-04-11') f JOIN aircraft a ON a.aircraft_id = f.aircraft_id JOIN aircraft_type t ON t.type_code = a.type_code ORDER BY a.registration"
     ],
     "task": "`INTERSECT` yordamida ikkala davrda ham uchgan samolyotlarning `a.registration`, `t.model` ustunlarini `a.registration` bo'yicha chiqaring.",
-    "explanation": "`FROM (... INTERSECT ...) f JOIN aircraft a ... JOIN aircraft_type t`."
+    "explanation": "`FROM (... INTERSECT ...) f JOIN aircraft a ... JOIN aircraft_type t`.",
+    "titleEn": "2025 January and April flights do / make aircraft (INTERSECT)",
+    "titleRu": "2025 январь и апрель рейсы сделайте самолёты (INTERSECT)",
+    "taskEn": "`INTERSECT` using both davrda also departed aircraft `a.registration`, `t.model` columns `a.registration` ordered by it. 📋 **Source Table(s):** `flight, aircraft, aircraft_type`",
+    "taskRu": "`INTERSECT` с помощью оба davrda также вылетел самолёты `a.registration`, `t.model` столбцы `a.registration` и отсортируйте по нему. 📋 **Исходные таблицы:** `flight, aircraft, aircraft_type`",
+    "hintEn": "`FROM (... INTERSECT ...) f JOIN aircraft a ... JOIN aircraft_type t`.",
+    "hintRu": "`FROM (... INTERSECT ...) f JOIN aircraft a ... JOIN aircraft_type t`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 372,
@@ -455,7 +624,15 @@
       "SELECT a.registration, a.type_code FROM (SELECT aircraft_id FROM maintenance_event WHERE event_type = 'A-CHECK' INTERSECT SELECT aircraft_id FROM maintenance_event WHERE event_type = 'C-CHECK') m JOIN aircraft a ON a.aircraft_id = m.aircraft_id ORDER BY a.registration"
     ],
     "task": "`INTERSECT` orqali ikkala tekshiruvdan ham o'tgan samolyotlarning `a.registration`, `a.type_code` ustunlarini `a.registration` bo'yicha chiqaring.",
-    "explanation": "`WHERE event_type = 'A-CHECK' INTERSECT ... WHERE event_type = 'C-CHECK'`."
+    "explanation": "`WHERE event_type = 'A-CHECK' INTERSECT ... WHERE event_type = 'C-CHECK'`.",
+    "titleEn": "A-CHECK also, C-CHECK also passed aircraft (INTERSECT)",
+    "titleRu": "A-CHECK также, C-CHECK также пройти самолёты (INTERSECT)",
+    "taskEn": "`INTERSECT` using both inspection / check also passed aircraft `a.registration`, `a.type_code` columns `a.registration` ordered by it. 📋 **Source Table(s):** `maintenance_event, aircraft`",
+    "taskRu": "`INTERSECT` через оба проверка также пройти самолёты `a.registration`, `a.type_code` столбцы `a.registration` и отсортируйте по нему. 📋 **Исходные таблицы:** `maintenance_event, aircraft`",
+    "hintEn": "`WHERE event_type = 'A-CHECK' INTERSECT ... WHERE event_type = 'C-CHECK'`.",
+    "hintRu": "`WHERE event_type = 'A-CHECK' INTERSECT ... WHERE event_type = 'C-CHECK'`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 373,
@@ -475,7 +652,15 @@
       "SELECT a.registration, a.home_base FROM (SELECT aircraft_id FROM maintenance_event WHERE event_type = 'AOG' EXCEPT SELECT aircraft_id FROM maintenance_event WHERE event_type = 'B-CHECK') m JOIN aircraft a ON a.aircraft_id = m.aircraft_id ORDER BY a.registration"
     ],
     "task": "`EXCEPT` yordamida `a.registration`, `a.home_base` ustunlarini `a.registration` bo'yicha chiqaring.",
-    "explanation": "`event_type = 'AOG' EXCEPT ... event_type = 'B-CHECK'`."
+    "explanation": "`event_type = 'AOG' EXCEPT ... event_type = 'B-CHECK'`.",
+    "titleEn": "AOG with / matching, but B-CHECK inspect aircraft (EXCEPT)",
+    "titleRu": "AOG с, но B-CHECK просмотреть самолёты (EXCEPT)",
+    "taskEn": "`EXCEPT` using `a.registration`, `a.home_base` columns `a.registration` ordered by it. 📋 **Source Table(s):** `maintenance_event, aircraft`",
+    "taskRu": "`EXCEPT` с помощью `a.registration`, `a.home_base` столбцы `a.registration` и отсортируйте по нему. 📋 **Исходные таблицы:** `maintenance_event, aircraft`",
+    "hintEn": "`event_type = 'AOG' EXCEPT ... event_type = 'B-CHECK'`.",
+    "hintRu": "`event_type = 'AOG' EXCEPT ... event_type = 'B-CHECK'`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 374,
@@ -495,7 +680,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN') b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN') h JOIN aircraft_type t ON t.type_code = h.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'MANCHESTER ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'MAN' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'LHR') m JOIN aircraft_type t ON t.type_code = m.type_code ORDER BY basing, type_code"
     ],
     "task": "`'BOTH BASES'`, `'HEATHROW ONLY'` va `'MANCHESTER ONLY'` toifalarini `UNION ALL` bilan `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` ko'rinishida `basing, type_code` chiqaring.",
-    "explanation": "3 ta tarmoq: `LHR INTERSECT MAN`, `LHR EXCEPT MAN`, `MAN EXCEPT LHR`."
+    "explanation": "3 ta tarmoq: `LHR INTERSECT MAN`, `LHR EXCEPT MAN`, `MAN EXCEPT LHR`.",
+    "titleEn": "departed Ta branch UNION ALL with combining (LHR vs MAN)",
+    "titleRu": "вылетел Ta ветка UNION ALL с объединение (LHR vs MAN)",
+    "taskEn": "`'BOTH BASES'`, `'HEATHROW ONLY'` and `'MANCHESTER ONLY'` toifalarini `UNION ALL` with `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` formatted as `basing, type_code` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "`'BOTH BASES'`, `'HEATHROW ONLY'` и `'MANCHESTER ONLY'` toifalarini `UNION ALL` с `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` в виде `basing, type_code` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "3 ta branch: `LHR INTERSECT MAN`, `LHR EXCEPT MAN`, `MAN EXCEPT LHR`.",
+    "hintRu": "3 ta ветка: `LHR INTERSECT MAN`, `LHR EXCEPT MAN`, `MAN EXCEPT LHR`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 375,
@@ -516,7 +709,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'BOTH LONDON' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'LGW') b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'LGW') h JOIN aircraft_type t ON t.type_code = h.type_code ORDER BY basing, type_code"
     ],
     "task": "`'BOTH LONDON'`, `'HEATHROW ONLY'` (`LHR EXCEPT LGW`) yorliqlari bilan `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` ustunlarini `basing, type_code` chiqaring.",
-    "explanation": "`MAN` o'rniga `LGW` qo'ying."
+    "explanation": "`MAN` o'rniga `LGW` qo'ying.",
+    "titleEn": "LHR and LGW base intersection and difference",
+    "titleRu": "LHR и LGW база пересечение и различие",
+    "taskEn": "`'BOTH LONDON'`, `'HEATHROW ONLY'` (`LHR EXCEPT LGW`) yorliqlari with `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` columns `basing, type_code` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "`'BOTH LONDON'`, `'HEATHROW ONLY'` (`LHR EXCEPT LGW`) yorliqlari с `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` столбцы `basing, type_code` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "`MAN` instead of `LGW` place / put.",
+    "hintRu": "`MAN` вместо `LGW` поставьте.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 376,
@@ -536,7 +737,15 @@
       "SELECT p.passenger_id, p.first_name, p.last_name FROM (SELECT passenger_id FROM booking WHERE channel = 'WEB' EXCEPT SELECT passenger_id FROM booking WHERE channel = 'AGENT') x JOIN passenger p ON p.passenger_id = x.passenger_id ORDER BY p.passenger_id LIMIT 15"
     ],
     "task": "`WEB` orqali bron qilgan, lekin `AGENT` orqali bron qilmagan yo'lovchilarni `EXCEPT` bilan `p.passenger_id`, `p.first_name`, `p.last_name` ko'rinishida `p.passenger_id LIMIT 15` chiqaring.",
-    "explanation": "`WHERE channel = 'WEB' EXCEPT ... WHERE channel = 'AGENT'`."
+    "explanation": "`WHERE channel = 'WEB' EXCEPT ... WHERE channel = 'AGENT'`.",
+    "titleEn": "WEB and MOBILE bookings do / make passengers (INTERSECT)",
+    "titleRu": "WEB и MOBILE бронирования сделайте пассажиры (INTERSECT)",
+    "taskEn": "`WEB` using bookings do / make, but `AGENT` using bookings do / make passengers `EXCEPT` with `p.passenger_id`, `p.first_name`, `p.last_name` formatted as `p.passenger_id LIMIT 15` display. 📋 **Source Table(s):** `booking, passenger`",
+    "taskRu": "`WEB` через бронирования сделайте, но `AGENT` через бронирования сделайте пассажиры `EXCEPT` с `p.passenger_id`, `p.first_name`, `p.last_name` в виде `p.passenger_id LIMIT 15` вывести. 📋 **Исходные таблицы:** `booking, passenger`",
+    "hintEn": "`WHERE channel = 'WEB' EXCEPT ... WHERE channel = 'AGENT'`.",
+    "hintRu": "`WHERE channel = 'WEB' EXCEPT ... WHERE channel = 'AGENT'`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 377,
@@ -556,7 +765,15 @@
       "SELECT manufacturer, COUNT(*) AS type_cnt FROM aircraft_type GROUP BY manufacturer UNION ALL SELECT 'TOTAL', COUNT(*) FROM aircraft_type"
     ],
     "task": "Har bir `manufacturer` uchun `manufacturer`, `COUNT(*) AS type_cnt`, va uning ostiga `UNION ALL SELECT 'TOTAL', COUNT(*) FROM aircraft_type` qatorini chiqaring.",
-    "explanation": "`UNION ALL` ostiga bitta umumiy agregat `SELECT` ulang."
+    "explanation": "`UNION ALL` ostiga bitta umumiy agregat `SELECT` ulang.",
+    "titleEn": "UNION ALL with year by overall statistics rows (Rollup uslubi)",
+    "titleRu": "UNION ALL с год по общий статистика строки (Rollup uslubi)",
+    "taskEn": "each `manufacturer` for `manufacturer`, `COUNT(*) AS type_cnt`, and its under `UNION ALL SELECT 'TOTAL', COUNT(*) FROM aircraft_type` rows display. 📋 **Source Table(s):** `aircraft_type`",
+    "taskRu": "для каждого `manufacturer` для `manufacturer`, `COUNT(*) AS type_cnt`, и его под `UNION ALL SELECT 'TOTAL', COUNT(*) FROM aircraft_type` строки вывести. 📋 **Исходные таблицы:** `aircraft_type`",
+    "hintEn": "`UNION ALL` under one overall agregat `SELECT` join.",
+    "hintRu": "`UNION ALL` под один общий agregat `SELECT` соединить.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 378,
@@ -577,7 +794,15 @@
       "(SELECT type_code FROM aircraft WHERE home_base = 'LHR' UNION SELECT type_code FROM aircraft WHERE home_base = 'LGW') INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'TAS' ORDER BY type_code"
     ],
     "task": "`(SELECT type_code FROM aircraft WHERE home_base = 'LHR' UNION SELECT type_code FROM aircraft WHERE home_base = 'LGW') INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'TAS'` so'rovini `type_code` bo'yicha chiqaring.",
-    "explanation": "Qavs ichidagi `UNION` dan keyin `TAS` bilan `INTERSECT` qiling."
+    "explanation": "Qavs ichidagi `UNION` dan keyin `TAS` bilan `INTERSECT` qiling.",
+    "titleEn": "set operations Ustuvorligi: INTERSECT first execute!",
+    "titleRu": "операции над множествами Ustuvorligi: INTERSECT сначала выполнить!",
+    "taskEn": "`(SELECT type_code FROM aircraft WHERE home_base = 'LHR' UNION SELECT type_code FROM aircraft WHERE home_base = 'LGW') INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'TAS'` query `type_code` ordered by it. 📋 **Source Table(s):** `aircraft`",
+    "taskRu": "`(SELECT type_code FROM aircraft WHERE home_base = 'LHR' UNION SELECT type_code FROM aircraft WHERE home_base = 'LGW') INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'TAS'` запрос `type_code` и отсортируйте по нему. 📋 **Исходные таблицы:** `aircraft`",
+    "hintEn": "parentheses inside from `UNION` after `TAS` with `INTERSECT` do / make.",
+    "hintRu": "скобки внутри из `UNION` после `TAS` с `INTERSECT` сделайте.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 379,
@@ -597,7 +822,15 @@
       "SELECT job_title, 'BOTH' AS presence FROM (SELECT job_title FROM employee WHERE base_airport = 'LHR' INTERSECT SELECT job_title FROM employee WHERE base_airport = 'TAS') b UNION ALL SELECT job_title, 'LHR ONLY' FROM (SELECT job_title FROM employee WHERE base_airport = 'LHR' EXCEPT SELECT job_title FROM employee WHERE base_airport = 'TAS') l ORDER BY presence, job_title"
     ],
     "task": "Ham `'LHR'`, ham `'TAS'` da bor lavozimlarni `'BOTH'`, faqat `'LHR'` da borlarini `'LHR ONLY'` tegida `job_title`, `presence` ko'rinishida `presence, job_title` chiqaring.",
-    "explanation": "`INTERSECT` + `UNION ALL` + `EXCEPT`."
+    "explanation": "`INTERSECT` + `UNION ALL` + `EXCEPT`.",
+    "titleEn": "4-Hubdan two (LHR vs TAS) existing job roles",
+    "titleRu": "4-Hubdan два (LHR vs TAS) существующий должности",
+    "taskEn": "also `'LHR'`, also in `'TAS'` present job roles `'BOTH'`, only in `'LHR'` present `'LHR ONLY'` tegida `job_title`, `presence` formatted as `presence, job_title` display. 📋 **Source Table(s):** `employee`",
+    "taskRu": "также `'LHR'`, также в `'TAS'` есть должности `'BOTH'`, только в `'LHR'` есть `'LHR ONLY'` tegida `job_title`, `presence` в виде `presence, job_title` вывести. 📋 **Исходные таблицы:** `employee`",
+    "hintEn": "`INTERSECT` + `UNION ALL` + `EXCEPT`.",
+    "hintRu": "`INTERSECT` + `UNION ALL` + `EXCEPT`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 380,
@@ -617,7 +850,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' AND status = 'ACTIVE' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN' AND status = 'ACTIVE') b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' AND status = 'ACTIVE' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN' AND status = 'ACTIVE') h JOIN aircraft_type t ON t.type_code = h.type_code ORDER BY basing, type_code"
     ],
     "task": "`status = 'ACTIVE'` bo'yicha `'LHR'` va `'MAN'` ni solishtirib, `'BOTH BASES'` va `'HEATHROW ONLY'` qatorlarini `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` ko'rinishida `basing, type_code` chiqaring.",
-    "explanation": "Ikkala bazadagi barcha 4 ta `SELECT` ga `AND status = 'ACTIVE'` qo'shing."
+    "explanation": "Ikkala bazadagi barcha 4 ta `SELECT` ga `AND status = 'ACTIVE'` qo'shing.",
+    "titleEn": "ACTIVE aircraft for LHR vs MAN comparison",
+    "titleRu": "ACTIVE самолёты для LHR vs MAN сравнение",
+    "taskEn": "`status = 'ACTIVE'` by `'LHR'` and `'MAN'` compare, `'BOTH BASES'` and `'HEATHROW ONLY'` rows `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` formatted as `basing, type_code` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "`status = 'ACTIVE'` по `'LHR'` и `'MAN'` сравнить, `'BOTH BASES'` и `'HEATHROW ONLY'` строки `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` в виде `basing, type_code` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "both base all 4 ta to `SELECT` `AND status = 'ACTIVE'` add.",
+    "hintRu": "оба база все 4 ta к `SELECT` `AND status = 'ACTIVE'` добавить.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 381,
@@ -637,7 +878,15 @@
       "SELECT ap.airport_code, ap.city, 'BOTH HUBS' AS hub_flag FROM (SELECT destination_code FROM route WHERE origin_code = 'LHR' INTERSECT SELECT destination_code FROM route WHERE origin_code = 'DXB') b JOIN airport ap ON ap.airport_code = b.destination_code UNION ALL SELECT ap.airport_code, ap.city, 'LHR ONLY' FROM (SELECT destination_code FROM route WHERE origin_code = 'LHR' EXCEPT SELECT destination_code FROM route WHERE origin_code = 'DXB') l JOIN airport ap ON ap.airport_code = l.destination_code ORDER BY hub_flag, airport_code"
     ],
     "task": "Ham `'LHR'`, ham `'DXB'` dan uchiladigan shaharlarni `'BOTH HUBS'` va faqat `'LHR'` dan uchiladiganlarni `'LHR ONLY'` deb `ap.airport_code`, `ap.city`, `hub_flag` ustunlarida `hub_flag, ap.airport_code` chiqaring.",
-    "explanation": "`route` da `INTERSECT` va `EXCEPT` + `JOIN airport`."
+    "explanation": "`route` da `INTERSECT` va `EXCEPT` + `JOIN airport`.",
+    "titleEn": "LHR and DXB routes: cities Nomi with compare",
+    "titleRu": "LHR и DXB маршруты: города Nomi с сравнить",
+    "taskEn": "also `'LHR'`, also from `'DXB'` flown cities `'BOTH HUBS'` and only from `'LHR'` uchiladiganlarni `'LHR ONLY'` as `ap.airport_code`, `ap.city`, `hub_flag` on columns `hub_flag, ap.airport_code` display. 📋 **Source Table(s):** `route, airport`",
+    "taskRu": "также `'LHR'`, также из `'DXB'` выполняемых города `'BOTH HUBS'` и только из `'LHR'` uchiladiganlarni `'LHR ONLY'` как `ap.airport_code`, `ap.city`, `hub_flag` по столбцам `hub_flag, ap.airport_code` вывести. 📋 **Исходные таблицы:** `route, airport`",
+    "hintEn": "in `route` `INTERSECT` and `EXCEPT` + `JOIN airport`.",
+    "hintRu": "в `route` `INTERSECT` и `EXCEPT` + `JOIN airport`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 382,
@@ -658,7 +907,15 @@
       "SELECT e.emp_id, e.last_name, 'BOTH MONTHS' AS period_flag FROM (SELECT captain_id FROM flight WHERE captain_id IS NOT NULL AND scheduled_departure >= DATE '2025-01-01' AND scheduled_departure < DATE '2025-02-01' INTERSECT SELECT captain_id FROM flight WHERE captain_id IS NOT NULL AND scheduled_departure >= DATE '2025-04-01' AND scheduled_departure < DATE '2025-04-15') b JOIN employee e ON e.emp_id = b.captain_id UNION ALL SELECT e.emp_id, e.last_name, 'JAN ONLY' FROM (SELECT captain_id FROM flight WHERE captain_id IS NOT NULL AND scheduled_departure >= DATE '2025-01-01' AND scheduled_departure < DATE '2025-02-01' EXCEPT SELECT captain_id FROM flight WHERE captain_id IS NOT NULL AND scheduled_departure >= DATE '2025-04-01' AND scheduled_departure < DATE '2025-04-15') j JOIN employee e ON e.emp_id = j.captain_id ORDER BY period_flag, last_name"
     ],
     "task": "`'BOTH MONTHS'` va `'JAN ONLY'` toifalari bilan kapitanlarning `e.emp_id`, `e.last_name`, `period_flag` ustunlarini `period_flag, e.last_name` chiqaring.",
-    "explanation": "`captain_id` lar ustida `INTERSECT` va `EXCEPT` bajaring."
+    "explanation": "`captain_id` lar ustida `INTERSECT` va `EXCEPT` bajaring.",
+    "titleEn": "Qishki (January) vs Bahorgi (April) captains Faolligi",
+    "titleRu": "Qishki (январь) vs Bahorgi (апрель) капитаны Faolligi",
+    "taskEn": "`'BOTH MONTHS'` and `'JAN ONLY'` toifalari with captains `e.emp_id`, `e.last_name`, `period_flag` columns `period_flag, e.last_name` display. 📋 **Source Table(s):** `flight, employee`",
+    "taskRu": "`'BOTH MONTHS'` и `'JAN ONLY'` toifalari с капитаны `e.emp_id`, `e.last_name`, `period_flag` столбцы `period_flag, e.last_name` вывести. 📋 **Исходные таблицы:** `flight, employee`",
+    "hintEn": "`captain_id` ustida `INTERSECT` and `EXCEPT` execute.",
+    "hintRu": "`captain_id` ustida `INTERSECT` и `EXCEPT` выполнить.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 383,
@@ -678,7 +935,15 @@
       "SELECT type_code FROM aircraft WHERE delivery_date < DATE '2018-01-01' INTERSECT SELECT type_code FROM aircraft WHERE delivery_date >= DATE '2018-01-01' ORDER BY type_code"
     ],
     "task": "`SELECT type_code FROM aircraft WHERE delivery_date < DATE '2018-01-01' INTERSECT SELECT type_code FROM aircraft WHERE delivery_date >= DATE '2018-01-01'` so'rovini `type_code` bo'yicha chiqaring.",
-    "explanation": "Ikki davr bo'yicha `INTERSECT`."
+    "explanation": "Ikki davr bo'yicha `INTERSECT`.",
+    "titleEn": "since 2018 previous and next Bazalardagi type (INTERSECT)",
+    "titleRu": "с 2018 г. предыдущий и следующий Bazalardagi тип (INTERSECT)",
+    "taskEn": "`SELECT type_code FROM aircraft WHERE delivery_date < DATE '2018-01-01' INTERSECT SELECT type_code FROM aircraft WHERE delivery_date >= DATE '2018-01-01'` query `type_code` ordered by it. 📋 **Source Table(s):** `aircraft`",
+    "taskRu": "`SELECT type_code FROM aircraft WHERE delivery_date < DATE '2018-01-01' INTERSECT SELECT type_code FROM aircraft WHERE delivery_date >= DATE '2018-01-01'` запрос `type_code` и отсортируйте по нему. 📋 **Исходные таблицы:** `aircraft`",
+    "hintEn": "two davr by `INTERSECT`.",
+    "hintRu": "два davr по `INTERSECT`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 384,
@@ -698,7 +963,15 @@
       "SELECT type_code, 'LHR' AS base FROM aircraft WHERE home_base = 'LHR' UNION ALL SELECT type_code, 'MAN' AS base FROM aircraft WHERE home_base = 'MAN' ORDER BY base, type_code"
     ],
     "task": "`'LHR'` dagi barcha samolyotlarning `type_code` va `'LHR'` belgisini, `'MAN'` dagi barcha samolyotlarning `type_code` va `'MAN'` belgisini `UNION ALL` bilan (`DISTINCT` siz!) `base, type_code` chiqaring.",
-    "explanation": "`UNION ALL` takrorlanishlarni ham saqlab qoladi."
+    "explanation": "`UNION ALL` takrorlanishlarni ham saqlab qoladi.",
+    "titleEn": "DISTINCT with UNION ALL difference inspect (Base + Type)",
+    "titleRu": "DISTINCT с UNION ALL различие просмотреть (Base + Type)",
+    "taskEn": "in `'LHR'` all aircraft `type_code` and `'LHR'` character, in `'MAN'` all aircraft `type_code` and `'MAN'` character `UNION ALL` with (`DISTINCT` you!) `base, type_code` display. 📋 **Source Table(s):** `aircraft`",
+    "taskRu": "в `'LHR'` все самолёты `type_code` и `'LHR'` символ, в `'MAN'` все самолёты `type_code` и `'MAN'` символ `UNION ALL` с (`DISTINCT` вы!) `base, type_code` вывести. 📋 **Исходные таблицы:** `aircraft`",
+    "hintEn": "`UNION ALL` takrorlanishlarni also keep remain.",
+    "hintRu": "`UNION ALL` takrorlanishlarni также сохранить остаться.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 385,
@@ -718,7 +991,15 @@
       "SELECT type_code FROM aircraft WHERE status = 'MAINTENANCE' EXCEPT SELECT type_code FROM aircraft WHERE status = 'STORED' ORDER BY type_code"
     ],
     "task": "`SELECT type_code FROM aircraft WHERE status = 'MAINTENANCE' EXCEPT SELECT type_code FROM aircraft WHERE status = 'STORED'` so'rovini `type_code` bo'yicha chiqaring.",
-    "explanation": "`status = 'MAINTENANCE' EXCEPT status = 'STORED'`."
+    "explanation": "`status = 'MAINTENANCE' EXCEPT status = 'STORED'`.",
+    "titleEn": "aircraft Statusi by EXCEPT (MAINTENANCE EXCEPT STORED type)",
+    "titleRu": "самолёты Statusi по EXCEPT (MAINTENANCE EXCEPT STORED тип)",
+    "taskEn": "`SELECT type_code FROM aircraft WHERE status = 'MAINTENANCE' EXCEPT SELECT type_code FROM aircraft WHERE status = 'STORED'` query `type_code` ordered by it. 📋 **Source Table(s):** `aircraft`",
+    "taskRu": "`SELECT type_code FROM aircraft WHERE status = 'MAINTENANCE' EXCEPT SELECT type_code FROM aircraft WHERE status = 'STORED'` запрос `type_code` и отсортируйте по нему. 📋 **Исходные таблицы:** `aircraft`",
+    "hintEn": "`status = 'MAINTENANCE' EXCEPT status = 'STORED'`.",
+    "hintRu": "`status = 'MAINTENANCE' EXCEPT status = 'STORED'`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 386,
@@ -738,7 +1019,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'TAS') b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'TAS') h JOIN aircraft_type t ON t.type_code = h.type_code ORDER BY basing, type_code"
     ],
     "task": "`'LHR'` va `'TAS'` uchun `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` (`'BOTH BASES'` / `'HEATHROW ONLY'`) ustunlarini `basing, type_code` chiqaring.",
-    "explanation": "`'MAN'` o'rniga `'TAS'` yozing."
+    "explanation": "`'MAN'` o'rniga `'TAS'` yozing.",
+    "titleEn": "Mock Q8 Prep #1: LHR vs TAS comparison",
+    "titleRu": "Mock Q8 Подготовка #1: LHR vs TAS сравнение",
+    "taskEn": "`'LHR'` and `'TAS'` for `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` (`'BOTH BASES'` / `'HEATHROW ONLY'`) columns `basing, type_code` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "`'LHR'` и `'TAS'` для `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` (`'BOTH BASES'` / `'HEATHROW ONLY'`) столбцы `basing, type_code` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "`'MAN'` instead of `'TAS'` write.",
+    "hintRu": "`'MAN'` вместо `'TAS'` написать.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 387,
@@ -758,7 +1047,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'EDI') b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'EDI') h JOIN aircraft_type t ON t.type_code = h.type_code ORDER BY basing, type_code"
     ],
     "task": "`'LHR'` va `'EDI'` uchun `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` (`'BOTH BASES'` / `'HEATHROW ONLY'`) ustunlarini `basing, type_code` chiqaring.",
-    "explanation": "`'EDI'` bilan `INTERSECT` va `EXCEPT`."
+    "explanation": "`'EDI'` bilan `INTERSECT` va `EXCEPT`.",
+    "titleEn": "Mock Q8 Prep #2: LHR vs EDI comparison",
+    "titleRu": "Mock Q8 Подготовка #2: LHR vs EDI сравнение",
+    "taskEn": "`'LHR'` and `'EDI'` for `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` (`'BOTH BASES'` / `'HEATHROW ONLY'`) columns `basing, type_code` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "`'LHR'` и `'EDI'` для `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` (`'BOTH BASES'` / `'HEATHROW ONLY'`) столбцы `basing, type_code` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "`'EDI'` with `INTERSECT` and `EXCEPT`.",
+    "hintRu": "`'EDI'` с `INTERSECT` и `EXCEPT`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 388,
@@ -778,7 +1075,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.manufacturer || ' ' || t.model || ')' AS type_label, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN') b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.manufacturer || ' ' || t.model || ')', 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN') h JOIN aircraft_type t ON t.type_code = h.type_code ORDER BY basing, type_code"
     ],
     "task": "Mock Q8 so'rovida `t.type_code || ' (' || t.manufacturer || ' ' || t.model || ')' AS type_label` ko'rinishida `'BOTH BASES'` va `'HEATHROW ONLY'` qatorlarini `basing, type_code` chiqaring.",
-    "explanation": "`t.manufacturer` ni matn ichiga ulang."
+    "explanation": "`t.manufacturer` ni matn ichiga ulang.",
+    "titleEn": "Mock Q8 Prep #3: manufacturer also Ko'rsatilsin",
+    "titleRu": "Mock Q8 Подготовка #3: производитель также Ko'rsatilsin",
+    "taskEn": "Mock Q8 query `t.type_code || ' (' || t.manufacturer || ' ' || t.model || ')' AS type_label` formatted as `'BOTH BASES'` and `'HEATHROW ONLY'` rows `basing, type_code` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "Mock Q8 запрос `t.type_code || ' (' || t.manufacturer || ' ' || t.model || ')' AS type_label` в виде `'BOTH BASES'` и `'HEATHROW ONLY'` строки `basing, type_code` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "`t.manufacturer` text into join.",
+    "hintRu": "`t.manufacturer` текст внутрь соединить.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 389,
@@ -798,7 +1103,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN') b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN') h JOIN aircraft_type t ON t.type_code = h.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'NEITHER BASE' FROM (SELECT type_code FROM aircraft_type EXCEPT (SELECT type_code FROM aircraft WHERE home_base = 'LHR' UNION SELECT type_code FROM aircraft WHERE home_base = 'MAN')) n JOIN aircraft_type t ON t.type_code = n.type_code ORDER BY basing, type_code"
     ],
     "task": "`'BOTH BASES'`, `'HEATHROW ONLY'` va `'NEITHER BASE'` (`aircraft_type EXCEPT (LHR UNION MAN)`) tarmoqlarini `UNION ALL` bilan `basing, type_code` chiqaring.",
-    "explanation": "Uchinchi tarmoqda `aircraft_type EXCEPT (LHR UNION MAN)` yozing."
+    "explanation": "Uchinchi tarmoqda `aircraft_type EXCEPT (LHR UNION MAN)` yozing.",
+    "titleEn": "Mock Q8 Prep #4: no Qaysi base without type also ('NO BASE / STORED ONLY')",
+    "titleRu": "Mock Q8 Подготовка #4: ни Qaysi база без тип также ('NO BASE / STORED ONLY')",
+    "taskEn": "`'BOTH BASES'`, `'HEATHROW ONLY'` and `'NEITHER BASE'` (`aircraft_type EXCEPT (LHR UNION MAN)`) branch `UNION ALL` with `basing, type_code` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "`'BOTH BASES'`, `'HEATHROW ONLY'` и `'NEITHER BASE'` (`aircraft_type EXCEPT (LHR UNION MAN)`) ветка `UNION ALL` с `basing, type_code` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "Uchinchi branch `aircraft_type EXCEPT (LHR UNION MAN)` write.",
+    "hintRu": "Uchinchi ветка `aircraft_type EXCEPT (LHR UNION MAN)` написать.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 390,
@@ -818,7 +1131,15 @@
       "WITH lhr AS (SELECT type_code FROM aircraft WHERE home_base = 'LHR'), man AS (SELECT type_code FROM aircraft WHERE home_base = 'MAN') SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'BOTH BASES' AS basing FROM (SELECT type_code FROM lhr INTERSECT SELECT type_code FROM man) b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'HEATHROW ONLY' FROM (SELECT type_code FROM lhr EXCEPT SELECT type_code FROM man) h JOIN aircraft_type t ON t.type_code = h.type_code ORDER BY basing, type_code"
     ],
     "task": "`WITH lhr AS (...), man AS (...)` yordamida Mock Q8 ning barcha 3 ta ustunini (`type_code`, `type_label`, `basing`) `basing, type_code` chiqaring.",
-    "explanation": "`WITH lhr AS (...), man AS (...)` kodingizni yanada toza qiladi!"
+    "explanation": "`WITH lhr AS (...), man AS (...)` kodingizni yanada toza qiladi!",
+    "titleEn": "Mock Q8 Prep #5: CTE (WITH) with LHR vs MAN",
+    "titleRu": "Mock Q8 Подготовка #5: CTE (WITH) с LHR vs MAN",
+    "taskEn": "`WITH lhr AS (...), man AS (...)` using Mock Q8 of all 3 ta column (`type_code`, `type_label`, `basing`) `basing, type_code` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "`WITH lhr AS (...), man AS (...)` с помощью Mock Q8 все 3 ta столбец (`type_code`, `type_label`, `basing`) `basing, type_code` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "`WITH lhr AS (...), man AS (...)` kodingizni yanada clean do / make!",
+    "hintRu": "`WITH lhr AS (...), man AS (...)` kodingizni yanada чистый сделайте!",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 391,
@@ -838,7 +1159,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN') b JOIN aircraft_type t ON t.type_code = b.type_code WHERE t.manufacturer = 'Boeing' UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN') h JOIN aircraft_type t ON t.type_code = h.type_code WHERE t.manufacturer = 'Boeing' ORDER BY basing, type_code"
     ],
     "task": "Faqat `Boeing` turlari uchun Mock Q8 natijasini (`type_code`, `type_label`, `basing`) `basing, type_code` chiqaring.",
-    "explanation": "Ikkala tarmoq `WHERE t.manufacturer = 'Boeing'` bilan cheklanadi."
+    "explanation": "Ikkala tarmoq `WHERE t.manufacturer = 'Boeing'` bilan cheklanadi.",
+    "titleEn": "Mock Q8 Prep #6: Boeing type for LHR vs MAN",
+    "titleRu": "Mock Q8 Подготовка #6: Boeing тип для LHR vs MAN",
+    "taskEn": "only `Boeing` type for Mock Q8 result (`type_code`, `type_label`, `basing`) `basing, type_code` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "только `Boeing` тип для Mock Q8 результат (`type_code`, `type_label`, `basing`) `basing, type_code` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "both branch `WHERE t.manufacturer = 'Boeing'` with cheklanadi.",
+    "hintRu": "оба ветка `WHERE t.manufacturer = 'Boeing'` с cheklanadi.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 392,
@@ -858,7 +1187,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' AND delivery_date >= DATE '2015-01-01' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN' AND delivery_date >= DATE '2015-01-01') b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' AND delivery_date >= DATE '2015-01-01' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN' AND delivery_date >= DATE '2015-01-01') h JOIN aircraft_type t ON t.type_code = h.type_code ORDER BY basing, type_code"
     ],
     "task": "2015-yildan keyingi samolyotlar bo'yicha Mock Q8 ustunlarini `basing, type_code` chiqaring.",
-    "explanation": "Sana shartini ichki `SELECT` larga qo'shing."
+    "explanation": "Sana shartini ichki `SELECT` larga qo'shing.",
+    "titleEn": "Mock Q8 Prep #7: 2015+ aircraft for LHR vs MAN",
+    "titleRu": "Mock Q8 Подготовка #7: 2015+ самолёты для LHR vs MAN",
+    "taskEn": "since 2015 next aircraft by Mock Q8 columns `basing, type_code` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "с 2015 г. следующий самолёты по Mock Q8 столбцы `basing, type_code` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "count condition inner `SELECT` add.",
+    "hintRu": "посчитать условие внутренний `SELECT` добавить.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 393,
@@ -878,7 +1215,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, t.seats_economy + t.seats_business AS seats, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN') b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', t.seats_economy + t.seats_business, 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN') h JOIN aircraft_type t ON t.type_code = h.type_code ORDER BY basing, seats DESC"
     ],
     "task": "`t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `t.seats_economy + t.seats_business AS seats`, `basing` ustunlarini `basing, seats DESC` chiqaring.",
-    "explanation": "Ikkala `UNION ALL` tarmog'ida ustunlar soni (4 ta) bir xil bo'lishi shart."
+    "explanation": "Ikkala `UNION ALL` tarmog'ida ustunlar soni (4 ta) bir xil bo'lishi shart.",
+    "titleEn": "Mock Q8 Prep #8: all type Sig'imi with display",
+    "titleRu": "Mock Q8 Подготовка #8: все тип Sig'imi с вывести",
+    "taskEn": "`t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `t.seats_economy + t.seats_business AS seats`, `basing` columns `basing, seats DESC` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "`t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `t.seats_economy + t.seats_business AS seats`, `basing` столбцы `basing, seats DESC` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "both `UNION ALL` tarmog'ida columns count (4 ta) a / one same must be condition.",
+    "hintRu": "оба `UNION ALL` tarmog'ida столбцы количество (4 ta) один одинаковый должно быть условие.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 394,
@@ -898,7 +1243,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, t.range_km, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN') b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', t.range_km, 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN') h JOIN aircraft_type t ON t.type_code = h.type_code ORDER BY basing, range_km DESC"
     ],
     "task": "`t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `t.range_km`, `basing` ustunlarini `basing, range_km DESC` chiqaring.",
-    "explanation": "Ikkala tarmoqda `t.range_km` ni 3-ustun qiling."
+    "explanation": "Ikkala tarmoqda `t.range_km` ni 3-ustun qiling.",
+    "titleEn": "Mock Q8 Prep #9: distance (`range_km`) columns with",
+    "titleRu": "Mock Q8 Подготовка #9: дистанция (`range_km`) столбцы с",
+    "taskEn": "`t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `t.range_km`, `basing` columns `basing, range_km DESC` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "`t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `t.range_km`, `basing` столбцы `basing, range_km DESC` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "both branch `t.range_km` 3-ustun do / make.",
+    "hintRu": "оба ветка `t.range_km` 3-ustun сделайте.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 395,
@@ -918,7 +1271,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN') b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN') h JOIN aircraft_type t ON t.type_code = h.type_code ORDER BY basing DESC, type_code ASC"
     ],
     "task": "Mock Q8 so'rovini yozing, faqat `ORDER BY basing DESC, type_code ASC` tartibida saralang.",
-    "explanation": "`ORDER BY basing DESC, type_code ASC`."
+    "explanation": "`ORDER BY basing DESC, type_code ASC`.",
+    "titleEn": "Mock Q8 Prep #10: reverse sort (basing DESC, type_code ASC)",
+    "titleRu": "Mock Q8 Подготовка #10: обратный сортировать (basing DESC, type_code ASC)",
+    "taskEn": "Mock Q8 query write, only `ORDER BY basing DESC, type_code ASC` order sort. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "Mock Q8 запрос написать, только `ORDER BY basing DESC, type_code ASC` порядок сортировать. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "`ORDER BY basing DESC, type_code ASC`.",
+    "hintRu": "`ORDER BY basing DESC, type_code ASC`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 396,
@@ -938,7 +1299,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'LHR AND OTHERS' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base IN ('MAN', 'LGW')) b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'LHR EXCLUSIVE' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base IN ('MAN', 'LGW')) h JOIN aircraft_type t ON t.type_code = h.type_code ORDER BY basing, type_code"
     ],
     "task": "`home_base = 'LHR'` ni `home_base IN ('MAN', 'LGW')` bilan `INTERSECT` (`'LHR AND OTHERS'`) va `EXCEPT` (`'LHR EXCLUSIVE'`) qilib `basing, type_code` chiqaring.",
-    "explanation": "Ikkinchi to'plamda `home_base IN ('MAN', 'LGW')` ishlating."
+    "explanation": "Ikkinchi to'plamda `home_base IN ('MAN', 'LGW')` ishlating.",
+    "titleEn": "Mock Q8 Prep #11: LHR vs LGW/MAN join / combine set",
+    "titleRu": "Mock Q8 Подготовка #11: LHR vs LGW/MAN объединить множество",
+    "taskEn": "`home_base = 'LHR'` `home_base IN ('MAN', 'LGW')` with `INTERSECT` (`'LHR AND OTHERS'`) and `EXCEPT` (`'LHR EXCLUSIVE'`) do / make `basing, type_code` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "`home_base = 'LHR'` `home_base IN ('MAN', 'LGW')` с `INTERSECT` (`'LHR AND OTHERS'`) и `EXCEPT` (`'LHR EXCLUSIVE'`) сделайте `basing, type_code` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "second set `home_base IN ('MAN', 'LGW')` use.",
+    "hintRu": "второй множество `home_base IN ('MAN', 'LGW')` использовать.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 397,
@@ -958,7 +1327,15 @@
       "SELECT job_title, 'BOTH HUBS' AS hub_status FROM (SELECT job_title FROM employee WHERE base_airport = 'LHR' INTERSECT SELECT job_title FROM employee WHERE base_airport = 'TAS') b UNION ALL SELECT job_title, 'HEATHROW ONLY' FROM (SELECT job_title FROM employee WHERE base_airport = 'LHR' EXCEPT SELECT job_title FROM employee WHERE base_airport = 'TAS') h ORDER BY hub_status, job_title"
     ],
     "task": "`job_title`, `'BOTH HUBS' AS hub_status` va `'HEATHROW ONLY'` tarmoqlarini `UNION ALL` orqali `hub_status, job_title` chiqaring.",
-    "explanation": "`employee` da `INTERSECT` + `UNION ALL` + `EXCEPT`."
+    "explanation": "`employee` da `INTERSECT` + `UNION ALL` + `EXCEPT`.",
+    "titleEn": "Mock Q8 Prep #12: job roles set (LHR vs TAS)",
+    "titleRu": "Mock Q8 Подготовка #12: должности множество (LHR vs TAS)",
+    "taskEn": "`job_title`, `'BOTH HUBS' AS hub_status` and `'HEATHROW ONLY'` branch `UNION ALL` using `hub_status, job_title` display. 📋 **Source Table(s):** `employee`",
+    "taskRu": "`job_title`, `'BOTH HUBS' AS hub_status` и `'HEATHROW ONLY'` ветка `UNION ALL` через `hub_status, job_title` вывести. 📋 **Исходные таблицы:** `employee`",
+    "hintEn": "in `employee` `INTERSECT` + `UNION ALL` + `EXCEPT`.",
+    "hintRu": "в `employee` `INTERSECT` + `UNION ALL` + `EXCEPT`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 398,
@@ -978,7 +1355,15 @@
       "SELECT p.passenger_id, p.last_name, 'BOTH' AS b_cat FROM (SELECT passenger_id FROM booking WHERE status = 'CONFIRMED' INTERSECT SELECT passenger_id FROM booking WHERE status = 'CANCELLED') b JOIN passenger p ON p.passenger_id = b.passenger_id UNION ALL SELECT p.passenger_id, p.last_name, 'CONFIRMED ONLY' FROM (SELECT passenger_id FROM booking WHERE status = 'CONFIRMED' EXCEPT SELECT passenger_id FROM booking WHERE status = 'CANCELLED') c JOIN passenger p ON p.passenger_id = c.passenger_id ORDER BY b_cat, passenger_id LIMIT 15"
     ],
     "task": "`booking` va `passenger` orqali `p.passenger_id`, `p.last_name`, `'BOTH' AS b_cat` va `'CONFIRMED ONLY'` qatorlarini `b_cat, p.passenger_id LIMIT 15` chiqaring.",
-    "explanation": "Ikkala tarmoqni `passenger` bilan JOIN qiling."
+    "explanation": "Ikkala tarmoqni `passenger` bilan JOIN qiling.",
+    "titleEn": "Mock Q8 Prep #13: bookings: also CONFIRMED also CANCELLED passengers vs only CONFIRMED",
+    "titleRu": "Mock Q8 Подготовка #13: бронирования: также CONFIRMED также CANCELLED пассажиры vs только CONFIRMED",
+    "taskEn": "`booking` and `passenger` using `p.passenger_id`, `p.last_name`, `'BOTH' AS b_cat` and `'CONFIRMED ONLY'` rows `b_cat, p.passenger_id LIMIT 15` display. 📋 **Source Table(s):** `booking, passenger`",
+    "taskRu": "`booking` и `passenger` через `p.passenger_id`, `p.last_name`, `'BOTH' AS b_cat` и `'CONFIRMED ONLY'` строки `b_cat, p.passenger_id LIMIT 15` вывести. 📋 **Исходные таблицы:** `booking, passenger`",
+    "hintEn": "both branch `passenger` with JOIN do / make.",
+    "hintRu": "оба ветка `passenger` с JOIN сделайте.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 399,
@@ -998,7 +1383,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN') b JOIN aircraft_type t ON t.type_code = b.type_code WHERE t.manufacturer = 'Airbus' UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN') h JOIN aircraft_type t ON t.type_code = h.type_code WHERE t.manufacturer = 'Airbus' ORDER BY basing, type_code"
     ],
     "task": "Faqat `Airbus` uchun `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` (`'BOTH BASES'` / `'HEATHROW ONLY'`) ustunlarini `basing, type_code` chiqaring.",
-    "explanation": "`WHERE t.manufacturer = 'Airbus'`."
+    "explanation": "`WHERE t.manufacturer = 'Airbus'`.",
+    "titleEn": "Mock Q8 Prep #14: Airbus type for LHR vs MAN",
+    "titleRu": "Mock Q8 Подготовка #14: Airbus тип для LHR vs MAN",
+    "taskEn": "only `Airbus` for `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` (`'BOTH BASES'` / `'HEATHROW ONLY'`) columns `basing, type_code` display. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "только `Airbus` для `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` (`'BOTH BASES'` / `'HEATHROW ONLY'`) столбцы `basing, type_code` вывести. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "`WHERE t.manufacturer = 'Airbus'`.",
+    "hintRu": "`WHERE t.manufacturer = 'Airbus'`.",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   },
   {
     "id": 400,
@@ -1018,7 +1411,15 @@
       "SELECT t.type_code, t.type_code || ' (' || t.model || ')' AS type_label, 'BOTH BASES' AS basing FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' INTERSECT SELECT type_code FROM aircraft WHERE home_base = 'MAN') b JOIN aircraft_type t ON t.type_code = b.type_code UNION ALL SELECT t.type_code, t.type_code || ' (' || t.model || ')', 'HEATHROW ONLY' FROM (SELECT type_code FROM aircraft WHERE home_base = 'LHR' EXCEPT SELECT type_code FROM aircraft WHERE home_base = 'MAN') h JOIN aircraft_type t ON t.type_code = h.type_code ORDER BY basing, type_code"
     ],
     "task": "To'plam operatorlari yordamida `'LHR'` va `'MAN'` bazalaridagi samolyot turlarini solishtiring: `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` (`'BOTH BASES'` va `'HEATHROW ONLY'`), tartiblash `basing, type_code`.",
-    "explanation": "Birinchi tarmoq `INTERSECT` (`'BOTH BASES'`), ikkinchi tarmoq `EXCEPT` (`'HEATHROW ONLY'`), o'rtada `UNION ALL`!"
+    "explanation": "Birinchi tarmoq `INTERSECT` (`'BOTH BASES'`), ikkinchi tarmoq `EXCEPT` (`'HEATHROW ONLY'`), o'rtada `UNION ALL`!",
+    "titleEn": "Mock Q8 final Boss #15: official Mock Q8 Rehearsal",
+    "titleRu": "Mock Q8 итоговый Boss #15: официальный Mock Q8 Rehearsal",
+    "taskEn": "set operator using `'LHR'` and `'MAN'` base aircraft type compare: `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` (`'BOTH BASES'` and `'HEATHROW ONLY'`), sort `basing, type_code`. 📋 **Source Table(s):** `aircraft, aircraft_type`",
+    "taskRu": "множество оператор с помощью `'LHR'` и `'MAN'` база самолёты тип сравнить: `t.type_code`, `t.type_code || ' (' || t.model || ')' AS type_label`, `basing` (`'BOTH BASES'` и `'HEATHROW ONLY'`), упорядочить `basing, type_code`. 📋 **Исходные таблицы:** `aircraft, aircraft_type`",
+    "hintEn": "first branch `INTERSECT` (`'BOTH BASES'`), second branch `EXCEPT` (`'HEATHROW ONLY'`), Medium `UNION ALL`!",
+    "hintRu": "первый ветка `INTERSECT` (`'BOTH BASES'`), второй ветка `EXCEPT` (`'HEATHROW ONLY'`), Средний `UNION ALL`!",
+    "difficultyEn": "Sector 8 • Hard",
+    "difficultyRu": "Сектор 8 • Сложный"
   }
 ];
   root.QUESTIONS_S8 = list;

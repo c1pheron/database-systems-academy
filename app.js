@@ -190,6 +190,33 @@
         mockValEl.textContent = `${completedText} ✓ (500/500)`;
       }
     }
+
+    // Trilingual Mock Test Card text
+    const lang = (window.I18N && window.I18N.getLang && window.I18N.getLang()) || localStorage.getItem("DS_ACADEMY_LANG") || "uz";
+    const mockI18n = {
+      uz: {
+        title: "SkyLink Mock Test Tayyorgarlik (W4–W8)",
+        desc: "Rasmiy 5BUIS009C SkyLink Airways (14 jadval) imtihonining 10 ta savoli asosida tuzilgan 10 daraja x 50 bosqich = 500 ta PostgreSQL amaliy mashqi + 10 ta rasmiy Mock simulyatori.",
+        btn: "Mock Testga Kirish →"
+      },
+      ru: {
+        title: "Подготовка к SkyLink Mock Test (W4–W8)",
+        desc: "500 практических PostgreSQL-задач (10 уровней × 50) + симулятор 10 официальных вопросов экзамена SkyLink Airways (14 таблиц) с подробным разбором каждого оператора.",
+        btn: "Перейти к Mock Test →"
+      },
+      en: {
+        title: "SkyLink Mock Test Exam & Prep (W4–W8)",
+        desc: "500 graduated PostgreSQL drills (10 levels × 50) + 10 Official SkyLink Airways Mock Exam simulator (14 tables) with detailed clause-by-clause explanations.",
+        btn: "Launch Mock Test →"
+      }
+    };
+    const mCopy = mockI18n[lang] || mockI18n.uz;
+    const mTitleEl = document.getElementById("mockCardTitle");
+    const mDescEl = document.getElementById("mockCardDesc");
+    const mBtnEl = document.getElementById("mockCardBtn");
+    if (mTitleEl) mTitleEl.textContent = mCopy.title;
+    if (mDescEl) mDescEl.textContent = mCopy.desc;
+    if (mBtnEl) mBtnEl.textContent = mCopy.btn;
   }
 
   function refresh() {

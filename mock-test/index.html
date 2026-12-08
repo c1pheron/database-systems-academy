@@ -6,12 +6,12 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>SkyLink PostgreSQL Mock Test Exam &amp; Prep (500 Savol) | WIUT 5BUIS009C</title>
+  <title>SkyLink PostgreSQL Mock Test Exam &amp; Prep (500 Qs) | WIUT 5BUIS009C</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026120904" />
-  <link rel="stylesheet" href="../database_dictionary.css?v=2026120904" />
+  <link rel="stylesheet" href="styles.css?v=2026120905" />
+  <link rel="stylesheet" href="../database_dictionary.css?v=2026120905" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -19,8 +19,8 @@
   <!-- TOP EXAM HEADER -->
   <header class="exam-header">
     <div class="exam-brand">
-      <div class="exam-title">WIUT 5BUIS009C • SkyLink Airways PostgreSQL Exam &amp; Mock Prep</div>
-      <div class="exam-sub">10 ta Mock Darajasi (Q1–Q10) × 50 mashq = 500 Savol + 10 Rasmiy Imtihon Simulyatori</div>
+      <div class="exam-title" id="headerTitleText">WIUT 5BUIS009C • SkyLink Airways PostgreSQL Exam &amp; Mock Prep</div>
+      <div class="exam-sub" id="headerSubText">10 ta Mock Darajasi (Q1–Q10) × 50 mashq = 500 Savol + 10 Rasmiy Imtihon Simulyatori</div>
     </div>
 
     <div class="exam-status">
@@ -32,16 +32,22 @@
         </div>
       </div>
       <div class="status-pill" id="hudScorePill" style="display:none;">
-        <span class="label">Mock Ball:</span>
+        <span class="label" id="hudScoreLabel">Mock Ball:</span>
         <span class="val" id="hudScoreVal">0 / 100 Marks</span>
       </div>
     </div>
 
     <div class="header-actions">
-      <button type="button" class="btn" id="btnNavBack" onclick="if(window.history.length > 1) { window.history.back(); } else { window.location.href = '../ds-hub.html'; }">← Orqaga</button>
-      <a href="../ds-hub.html" class="btn">🏛 DS Hub</a>
+      <!-- TRILINGUAL LANGUAGE SWITCHER (UZ / RU / EN) -->
+      <div class="lang-switch-box" id="langSwitchBox">
+        <button id="btnLangUz" class="btn-lang active" type="button" title="O'zbekcha">UZ</button>
+        <button id="btnLangRu" class="btn-lang" type="button" title="Русский">RU</button>
+        <button id="btnLangEn" class="btn-lang" type="button" title="English">EN</button>
+      </div>
+      <button type="button" class="btn" id="btnNavBack" onclick="if(window.history.length > 1) { window.history.back(); } else { window.location.href = '../ds-hub.html?v=2026120905'; }">← Orqaga</button>
+      <a href="../ds-hub.html?v=2026120905" class="btn" id="btnDsHubLink">🏛 DS Hub</a>
       <button type="button" class="btn btn-mock-mode" id="btnToggleMockExam">🎯 Rasmiy 10 Mock</button>
-      <button type="button" class="btn" id="btnOpenDictionary" title="SQL Lug'at (Ctrl+K)">🔍 Lug'at</button>
+      <button type="button" class="btn" id="btnOpenDictionary" title="SQL Lug'at (Ctrl+K)">🔍 <span id="dictBtnText">Lug'at</span></button>
       <button type="button" class="btn" id="btnOpenMap">🗺 Xarita</button>
       <button type="button" class="btn" id="btnResetProgress">↺ Qayta Boshlash</button>
     </div>
@@ -56,7 +62,7 @@
     <!-- LEFT COLUMN: DATABASE SCHEMA (14 TABLES) & LIVE QUERY RESULT -->
     <section class="panel-card">
       <div class="panel-header">
-        <div class="panel-title">🗂 SkyLink Airways Baza Sxemasi (14 Jadval) va Terminal Natijasi</div>
+        <div class="panel-title" id="schemaPanelTitle">🗂 SkyLink Airways Baza Sxemasi (14 Jadval) va Terminal Natijasi</div>
       </div>
 
       <div class="panel-header" style="background:#12161c; padding:8px 12px;">
@@ -75,7 +81,7 @@
           <button type="button" class="schema-tab" data-table="booking">booking (216)</button>
           <button type="button" class="schema-tab" data-table="ticket">ticket (220)</button>
           <button type="button" class="schema-tab" data-table="passenger">passenger (214)</button>
-          <button type="button" class="schema-tab result-tab" data-table="result">📊 Natija</button>
+          <button type="button" class="schema-tab result-tab" data-table="result" id="resultTabBtn">📊 Natija</button>
         </div>
       </div>
 
@@ -122,7 +128,7 @@
         <div class="terminal-card">
           <div class="terminal-topbar">
             <span>psql &gt; skylink_airways (PostgreSQL 16)</span>
-            <span>Ctrl+Enter = Tekshirish</span>
+            <span id="terminalShortcutText">Ctrl+Enter = Tekshirish</span>
           </div>
           <div class="snippet-bar">
             <button type="button" class="chip-btn" onclick="insertToken(&quot;EXTRACT(YEAR FROM )&quot;)">EXTRACT(YEAR)</button>
@@ -168,7 +174,7 @@
         <!-- Answer Box -->
         <div class="answer-panel" id="answerPanel">
           <div class="answer-panel-header">
-            <span>🔑 To'g'ri PostgreSQL Yechimi</span>
+            <span id="answerPanelTitle">🔑 To'g'ri PostgreSQL Yechimi</span>
             <button type="button" class="btn" id="btnCopyAnswerToEditor" style="padding:3px 9px; font-size:11px;">
               📋 Terminalga Qo'yish
             </button>
@@ -191,7 +197,7 @@
         <button type="button" class="btn" id="btnCloseMapModal">✕ Yopish</button>
       </div>
       <div class="modal-body">
-        <div style="font-size:12.5px; color:var(--text-secondary);">
+        <div id="mapModalSub" style="font-size:12.5px; color:var(--text-secondary);">
           Istalgan savol raqamini bosib o'ting:
         </div>
         <div class="map-grid" id="fullQuestionMapGrid"></div>
@@ -213,21 +219,22 @@
   </script>
 
   <!-- SCRIPTS -->
-  <script src="../database_sql_diagnostics.js?v=2026120903"></script>
-  <script src="data/skylink_db.js?v=2026120903"></script>
-  <script src="data/skylink_sql_engine.js?v=2026120903"></script>
-  <script src="data/sql_explainer.js?v=2026120903"></script>
-  <script src="data/questions_s1.js?v=2026120903"></script>
-  <script src="data/questions_s2.js?v=2026120903"></script>
-  <script src="data/questions_s3.js?v=2026120903"></script>
-  <script src="data/questions_s4.js?v=2026120903"></script>
-  <script src="data/questions_s5.js?v=2026120903"></script>
-  <script src="data/questions_s6.js?v=2026120903"></script>
-  <script src="data/questions_s7.js?v=2026120903"></script>
-  <script src="data/questions_s8.js?v=2026120903"></script>
-  <script src="data/questions_s9.js?v=2026120903"></script>
-  <script src="data/questions_s10.js?v=2026120903"></script>
-  <script src="game.js?v=2026120903"></script>
-  <script src="../database_dictionary.js?v=2026120903"></script>
+  <script src="../i18n.js?v=2026120905"></script>
+  <script src="../database_sql_diagnostics.js?v=2026120905"></script>
+  <script src="data/skylink_db.js?v=2026120905"></script>
+  <script src="data/skylink_sql_engine.js?v=2026120905"></script>
+  <script src="data/sql_explainer.js?v=2026120905"></script>
+  <script src="data/questions_s1.js?v=2026120905"></script>
+  <script src="data/questions_s2.js?v=2026120905"></script>
+  <script src="data/questions_s3.js?v=2026120905"></script>
+  <script src="data/questions_s4.js?v=2026120905"></script>
+  <script src="data/questions_s5.js?v=2026120905"></script>
+  <script src="data/questions_s6.js?v=2026120905"></script>
+  <script src="data/questions_s7.js?v=2026120905"></script>
+  <script src="data/questions_s8.js?v=2026120905"></script>
+  <script src="data/questions_s9.js?v=2026120905"></script>
+  <script src="data/questions_s10.js?v=2026120905"></script>
+  <script src="game.js?v=2026120905"></script>
+  <script src="../database_dictionary.js?v=2026120905"></script>
 </body>
 </html>
