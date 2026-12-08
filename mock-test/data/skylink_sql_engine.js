@@ -2113,6 +2113,19 @@
     if (expRes.ordered) {
       for (let i = 0; i < eSer.length; i++) {
         if (uSer[i] !== eSer[i]) {
+          // Check if rows themselves match when sorted (only ORDER BY differs)
+          const uSorted = [...uSer].sort();
+          const eSorted = [...eSer].sort();
+          let setMatch = true;
+          for (let j = 0; j < eSorted.length; j++) {
+            if (uSorted[j] !== eSorted[j]) { setMatch = false; break; }
+          }
+          if (setMatch) {
+            return {
+              match: false,
+              message: `Natija ma'lumotlari to'g'ri, lekin qatorlar saralash tartibi (<code>ORDER BY</code>) mos kelmadi. Iltimos, shartda so'ralgan tartibni (${i + 1}-qatordan boshlab farq bor) tekshiring.`
+            };
+          }
           return {
             match: false,
             message: `${i + 1}-qatorda qiymat yoki saralash tartibi farq qildi.<br>Kutilgan: <code>${eSer[i]}</code><br>Olingan: <code>${uSer[i]}</code>`
