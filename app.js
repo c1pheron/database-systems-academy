@@ -38,9 +38,10 @@
     userName: "Ma'lumotlar Me'mori",
     userHandle: "@explorer",
     totalSolved: 0,
-    totalChallenges: 1350,
+    totalChallenges: 1850,
     totalCapital: 0,
-    moduleProgress: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 }
+    moduleProgress: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
+    mockSolved: 0
   };
 
   // 1. Initialize Telegram Mini App SDK
@@ -108,6 +109,28 @@
       }
     }
 
+    // Mock Test (500 Questions)
+    let mockSolved = 0;
+    try {
+      const rawMock = localStorage.getItem("wiut_ds_mock_test_v1");
+      if (rawMock) {
+        const parsedMock = JSON.parse(rawMock);
+        if (parsedMock && Array.isArray(parsedMock.solvedIds)) {
+          mockSolved = parsedMock.solvedIds.length;
+          grandTotalSolved += mockSolved;
+          grandTotalCapital += (parsedMock.capital || mockSolved * 20);
+        }
+      } else {
+        const fallback = parseInt(localStorage.getItem("DS_MOCK_PROGRESS") || "0", 10);
+        if (fallback > 0) {
+          mockSolved = fallback;
+          grandTotalSolved += mockSolved;
+          grandTotalCapital += mockSolved * 20;
+        }
+      }
+    } catch (e) {}
+    state.mockSolved = mockSolved;
+
     state.totalSolved = grandTotalSolved;
     state.totalCapital = grandTotalCapital;
   }
@@ -136,6 +159,7 @@
 
     if (elName) elName.textContent = state.userName;
     if (elRank) elRank.textContent = currentRank.title;
+    if (elSolved) elSolved.textContent = `${state.totalSolved} / ${state.totalChallenges}`;
     const ballSuffix = (window.I18N && window.I18N.t('salary_suffix')) || ' Ball';
     if (elXp) elXp.textContent = `${state.totalCapital.toLocaleString()}${ballSuffix}`;
 
@@ -154,6 +178,16 @@
           valEl.style.color = "#84b89c";
           valEl.textContent = `${completedText} ✓ (150/150)`;
         }
+      }
+    }
+
+    const mockValEl = document.getElementById("mockProgressVal");
+    if (mockValEl) {
+      const mSolved = state.mockSolved || 0;
+      mockValEl.textContent = `${mSolved} / 500 (${Math.round((mSolved / 500) * 100)}%)`;
+      if (mSolved >= 500) {
+        mockValEl.style.color = "#84b89c";
+        mockValEl.textContent = `${completedText} ✓ (500/500)`;
       }
     }
   }

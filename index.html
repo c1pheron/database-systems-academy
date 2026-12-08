@@ -594,7 +594,11 @@
 
           <div class="gateway-stats-box">
             <span style="font-size:12px; color:var(--text-muted);" data-i18n="portal_mastery">O'zlashtirish:</span>
-            <span id="dsGrandStat" style="font-weight:700; color:var(--accent-gold-bright); font-family:'JetBrains Mono', monospace;">0 / 1350</span>
+            <span id="dsGrandStat" style="font-weight:700; color:var(--accent-gold-bright); font-family:'JetBrains Mono', monospace;">0 / 1850</span>
+          </div>
+          <div class="gateway-stats-box" style="margin-top:-12px; padding:7px 14px;">
+            <span style="font-size:11.5px; color:#bae6fd;">🎯 Mock Test (SkyLink 500):</span>
+            <span id="dsMockGrandStat" style="font-weight:700; color:#bae6fd; font-family:'JetBrains Mono', monospace; font-size:12px;">0 / 500</span>
           </div>
         </div>
 
@@ -806,6 +810,27 @@
           }
         }
 
+        // 1b. Database Systems Mock Test (500)
+        let dsMockTotal = 0;
+        try {
+          const rawMock = localStorage.getItem("wiut_ds_mock_test_v1");
+          if (rawMock) {
+            const p = JSON.parse(rawMock);
+            if (p && Array.isArray(p.solvedIds)) {
+              dsMockTotal = p.solvedIds.length;
+              dsTotal += dsMockTotal;
+              totalCapital += (p.capital || dsMockTotal * 20);
+            }
+          } else {
+            const fallback = parseInt(localStorage.getItem("DS_MOCK_PROGRESS") || "0", 10);
+            if (fallback > 0) {
+              dsMockTotal = fallback;
+              dsTotal += dsMockTotal;
+              totalCapital += dsMockTotal * 20;
+            }
+          }
+        } catch (e) {}
+
         // 2. OS (1-9)
         for (let w = 1; w <= 9; w++) {
           try {
@@ -853,9 +878,10 @@
 
         // Render
         const grandTotal = dsTotal + osTotal + oopTotal;
-        const grandTotalPossible = 3900; // 1350 DS + 1350 OS + 1200 OOP
+        const grandTotalPossible = 4400; // 1850 DS (1350 + 500 Mock) + 1350 OS + 1200 OOP
 
         const dsEl = document.getElementById("dsGrandStat");
+        const dsMockEl = document.getElementById("dsMockGrandStat");
         const osEl = document.getElementById("osGrandStat");
         const oopEl = document.getElementById("oopGrandStat");
         const practicalOopEl = document.getElementById("practicalOopGrandStat");
@@ -864,7 +890,8 @@
         const progressBar = document.getElementById("grandProgressBar");
         const progressPercent = document.getElementById("grandProgressPercent");
 
-        if (dsEl) dsEl.textContent = `${dsTotal} / 1350`;
+        if (dsEl) dsEl.textContent = `${dsTotal} / 1850`;
+        if (dsMockEl) dsMockEl.textContent = `${dsMockTotal} / 500`;
         if (osEl) osEl.textContent = `${osTotal} / 1350`;
         if (oopEl) oopEl.textContent = `${oopTotal} / 1200`;
         if (practicalOopEl) practicalOopEl.textContent = `${practicalOopTotal} / 40`;
