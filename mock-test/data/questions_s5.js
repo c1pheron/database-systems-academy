@@ -298,7 +298,7 @@
     "source": "Mock Q5 Prep • W5–W6 Outer Joins & STRING_AGG",
     "title": "Maosh Darajasi va Xodimlar Soni",
     "story": "Har bir `salary_band` ga nechta xodim tushadi?",
-    "taskUz": "`salary_band, employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `band_name`, `emp_id` bo'sh bo'lmaganlar soni (`emp_count`). Shart(lar): sb.high_salary. Qatorlarni `band_id`, `band_name` bo'yicha guruhlang. Mos yozuvi topilmagan qatorlar ham (0 yoki bo'sh qiymat bilan) natijada saqlanishi shart. Natijani `band_id` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `salary_band, employee`",
+    "taskUz": "`salary_band, employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `band_name`, `emp_id` bo'sh bo'lmaganlar soni (`emp_count`). Shart(lar): `salary` qiymati `low_salary` dan `high_salary` gacha. Qatorlarni `band_id`, `band_name` bo'yicha guruhlang. Mos yozuvi topilmagan qatorlar ham (0 yoki bo'sh qiymat bilan) natijada saqlanishi shart. Natijani `band_id` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `salary_band, employee`",
     "expectedSql": "SELECT sb.band_name, COUNT(e.emp_id) AS emp_count FROM salary_band sb LEFT JOIN employee e ON e.salary BETWEEN sb.low_salary AND sb.high_salary GROUP BY sb.band_id, sb.band_name ORDER BY sb.band_id",
     "hint": "`LEFT JOIN ... ON e.salary BETWEEN ...`.",
     "tags": [
@@ -308,12 +308,12 @@
     "solutions": [
       "SELECT sb.band_name, COUNT(e.emp_id) AS emp_count FROM salary_band sb LEFT JOIN employee e ON e.salary BETWEEN sb.low_salary AND sb.high_salary GROUP BY sb.band_id, sb.band_name ORDER BY sb.band_id"
     ],
-    "task": "`salary_band, employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `band_name`, `emp_id` bo'sh bo'lmaganlar soni (`emp_count`). Shart(lar): sb.high_salary. Qatorlarni `band_id`, `band_name` bo'yicha guruhlang. Mos yozuvi topilmagan qatorlar ham (0 yoki bo'sh qiymat bilan) natijada saqlanishi shart. Natijani `band_id` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `salary_band, employee`",
+    "task": "`salary_band, employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `band_name`, `emp_id` bo'sh bo'lmaganlar soni (`emp_count`). Shart(lar): `salary` qiymati `low_salary` dan `high_salary` gacha. Qatorlarni `band_id`, `band_name` bo'yicha guruhlang. Mos yozuvi topilmagan qatorlar ham (0 yoki bo'sh qiymat bilan) natijada saqlanishi shart. Natijani `band_id` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `salary_band, employee`",
     "explanation": "`LEFT JOIN ... ON e.salary BETWEEN ...`.",
     "titleEn": "salary level and employees count",
     "titleRu": "зарплата уровень и сотрудники количество",
-    "taskEn": "From `salary_band, employee`, output: `band_name`, count of non-NULL `emp_id` (`emp_count`). Filter conditions: sb.high_salary. Group rows by `band_id`, `band_name`. Include all rows from the primary table even if no matching record exists (returning 0 or empty where missing). Sort results by `band_id` (ascending).\n\n📋 **Source Table(s):** `salary_band, employee`",
-    "taskRu": "Из `salary_band, employee` выведите: `band_name`, число непустых `emp_id` (`emp_count`). Условия отбора: sb.high_salary. Сгруппируйте строки по `band_id`, `band_name`. Сохраните все строки основной таблицы, даже если совпадений нет (возвращая 0 или пустое значение). Отсортируйте результат по `band_id` (по возрастанию).\n\n📋 **Исходные таблицы:** `salary_band, employee`",
+    "taskEn": "From `salary_band, employee`, output: `band_name`, count of non-NULL `emp_id` (`emp_count`). Filter conditions: `salary` is from `low_salary` to `high_salary` inclusive. Group rows by `band_id`, `band_name`. Include all rows from the primary table even if no matching record exists (returning 0 or empty where missing). Sort results by `band_id` (ascending).\n\n📋 **Source Table(s):** `salary_band, employee`",
+    "taskRu": "Из `salary_band, employee` выведите: `band_name`, число непустых `emp_id` (`emp_count`). Условия отбора: `salary` в диапазоне от `low_salary` до `high_salary` включительно. Сгруппируйте строки по `band_id`, `band_name`. Сохраните все строки основной таблицы, даже если совпадений нет (возвращая 0 или пустое значение). Отсортируйте результат по `band_id` (по возрастанию).\n\n📋 **Исходные таблицы:** `salary_band, employee`",
     "hintEn": "`LEFT JOIN ... ON e.salary BETWEEN ...`.",
     "hintRu": "`LEFT JOIN ... ON e.salary BETWEEN ...`.",
     "difficultyEn": "Sector 5 • Medium",
@@ -783,7 +783,7 @@
     "source": "Mock Q5 Prep • W5–W6 Outer Joins & STRING_AGG",
     "title": "Maosh Darajasidagi Xodimlar Ro'yxati",
     "story": "Har bir `salary_band` ga tegishli xodimlar familiyasini `STRING_AGG` bilan ko'rsating.",
-    "taskUz": "`salary_band, employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `band_name`, `emp_id` bo'sh bo'lmaganlar soni (`emp_cnt`), alifbo tartibida vergul bilan ro'yxat (yo'q bo'lsa `''`) (`staff`). Shart(lar): sb.high_salary. Qatorlarni `band_id`, `band_name` bo'yicha guruhlang. Mos yozuvi topilmagan qatorlar ham (0 yoki bo'sh qiymat bilan) natijada saqlanishi shart. Natijani `band_id` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `salary_band, employee`",
+    "taskUz": "`salary_band, employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `band_name`, `emp_id` bo'sh bo'lmaganlar soni (`emp_cnt`), alifbo tartibida vergul bilan ro'yxat (yo'q bo'lsa `''`) (`staff`). Shart(lar): `salary` qiymati `low_salary` dan `high_salary` gacha. Qatorlarni `band_id`, `band_name` bo'yicha guruhlang. Mos yozuvi topilmagan qatorlar ham (0 yoki bo'sh qiymat bilan) natijada saqlanishi shart. Natijani `band_id` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `salary_band, employee`",
     "expectedSql": "SELECT sb.band_name, COUNT(e.emp_id) AS emp_cnt, COALESCE(STRING_AGG(e.last_name, ', ' ORDER BY e.last_name), '') AS staff FROM salary_band sb LEFT JOIN employee e ON e.salary BETWEEN sb.low_salary AND sb.high_salary GROUP BY sb.band_id, sb.band_name ORDER BY sb.band_id",
     "hint": "Range `LEFT JOIN` + `STRING_AGG`.",
     "tags": [
@@ -793,12 +793,12 @@
     "solutions": [
       "SELECT sb.band_name, COUNT(e.emp_id) AS emp_cnt, COALESCE(STRING_AGG(e.last_name, ', ' ORDER BY e.last_name), '') AS staff FROM salary_band sb LEFT JOIN employee e ON e.salary BETWEEN sb.low_salary AND sb.high_salary GROUP BY sb.band_id, sb.band_name ORDER BY sb.band_id"
     ],
-    "task": "`salary_band, employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `band_name`, `emp_id` bo'sh bo'lmaganlar soni (`emp_cnt`), alifbo tartibida vergul bilan ro'yxat (yo'q bo'lsa `''`) (`staff`). Shart(lar): sb.high_salary. Qatorlarni `band_id`, `band_name` bo'yicha guruhlang. Mos yozuvi topilmagan qatorlar ham (0 yoki bo'sh qiymat bilan) natijada saqlanishi shart. Natijani `band_id` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `salary_band, employee`",
+    "task": "`salary_band, employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `band_name`, `emp_id` bo'sh bo'lmaganlar soni (`emp_cnt`), alifbo tartibida vergul bilan ro'yxat (yo'q bo'lsa `''`) (`staff`). Shart(lar): `salary` qiymati `low_salary` dan `high_salary` gacha. Qatorlarni `band_id`, `band_name` bo'yicha guruhlang. Mos yozuvi topilmagan qatorlar ham (0 yoki bo'sh qiymat bilan) natijada saqlanishi shart. Natijani `band_id` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `salary_band, employee`",
     "explanation": "Range `LEFT JOIN` + `STRING_AGG`.",
     "titleEn": "salary level employees list",
     "titleRu": "зарплата уровень сотрудники список",
-    "taskEn": "From `salary_band, employee`, output: `band_name`, count of non-NULL `emp_id` (`emp_cnt`), alphabetical comma-separated list (or `''` if none) (`staff`). Filter conditions: sb.high_salary. Group rows by `band_id`, `band_name`. Include all rows from the primary table even if no matching record exists (returning 0 or empty where missing). Sort results by `band_id` (ascending).\n\n📋 **Source Table(s):** `salary_band, employee`",
-    "taskRu": "Из `salary_band, employee` выведите: `band_name`, число непустых `emp_id` (`emp_cnt`), список через запятую по алфавиту (или `''`) (`staff`). Условия отбора: sb.high_salary. Сгруппируйте строки по `band_id`, `band_name`. Сохраните все строки основной таблицы, даже если совпадений нет (возвращая 0 или пустое значение). Отсортируйте результат по `band_id` (по возрастанию).\n\n📋 **Исходные таблицы:** `salary_band, employee`",
+    "taskEn": "From `salary_band, employee`, output: `band_name`, count of non-NULL `emp_id` (`emp_cnt`), alphabetical comma-separated list (or `''` if none) (`staff`). Filter conditions: `salary` is from `low_salary` to `high_salary` inclusive. Group rows by `band_id`, `band_name`. Include all rows from the primary table even if no matching record exists (returning 0 or empty where missing). Sort results by `band_id` (ascending).\n\n📋 **Source Table(s):** `salary_band, employee`",
+    "taskRu": "Из `salary_band, employee` выведите: `band_name`, число непустых `emp_id` (`emp_cnt`), список через запятую по алфавиту (или `''`) (`staff`). Условия отбора: `salary` в диапазоне от `low_salary` до `high_salary` включительно. Сгруппируйте строки по `band_id`, `band_name`. Сохраните все строки основной таблицы, даже если совпадений нет (возвращая 0 или пустое значение). Отсортируйте результат по `band_id` (по возрастанию).\n\n📋 **Исходные таблицы:** `salary_band, employee`",
     "hintEn": "Range `LEFT JOIN` + `STRING_AGG`.",
     "hintRu": "Range `LEFT JOIN` + `STRING_AGG`.",
     "difficultyEn": "Sector 5 • Medium",

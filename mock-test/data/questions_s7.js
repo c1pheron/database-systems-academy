@@ -68,7 +68,7 @@
     "source": "Mock Q7 Prep • W6 Correlated Subqueries",
     "title": "Eng Oxirgi Parvoz Qilgan Samolyotlar",
     "story": "2025-yil aprel oyida parvoz bajargan samolyotlarni `IN (SELECT ...)` bilan topamiz.",
-    "taskUz": "`aircraft, flight` jadval(lar)idan quyidagi ustunlarni chiqaring: `registration`, `type_code`, `home_base`. Shart(lar): `aircraft_id` `flight` jadvalidagi natijada mavjud. Natijani `registration` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft, flight`",
+    "taskUz": "`aircraft, flight` jadval(lar)idan quyidagi ustunlarni chiqaring: `registration`, `type_code`, `home_base`. Shart(lar): `aircraft_id` `flight` jadvalidagi (`scheduled_departure` qiymati `'2025-04-01'` dan katta yoki teng; `scheduled_departure` qiymati `'2025-04-11'` dan kichik; `aircraft_id` qiymati kiritilgan (bo'sh emas) shartiga mos yozuvlarda) qiymatlar orasida mavjud. Natijani `registration` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft, flight`",
     "expectedSql": "SELECT registration, type_code, home_base FROM aircraft WHERE aircraft_id IN (SELECT DISTINCT aircraft_id FROM flight WHERE scheduled_departure >= DATE '2025-04-01' AND scheduled_departure < DATE '2025-04-11' AND aircraft_id IS NOT NULL) ORDER BY registration",
     "hint": "`IN (SELECT ...)` ichida `IS NOT NULL` qo'yish yaxshi odat.",
     "tags": [
@@ -78,12 +78,12 @@
     "solutions": [
       "SELECT registration, type_code, home_base FROM aircraft WHERE aircraft_id IN (SELECT DISTINCT aircraft_id FROM flight WHERE scheduled_departure >= DATE '2025-04-01' AND scheduled_departure < DATE '2025-04-11' AND aircraft_id IS NOT NULL) ORDER BY registration"
     ],
-    "task": "`aircraft, flight` jadval(lar)idan quyidagi ustunlarni chiqaring: `registration`, `type_code`, `home_base`. Shart(lar): `aircraft_id` `flight` jadvalidagi natijada mavjud. Natijani `registration` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft, flight`",
+    "task": "`aircraft, flight` jadval(lar)idan quyidagi ustunlarni chiqaring: `registration`, `type_code`, `home_base`. Shart(lar): `aircraft_id` `flight` jadvalidagi (`scheduled_departure` qiymati `'2025-04-01'` dan katta yoki teng; `scheduled_departure` qiymati `'2025-04-11'` dan kichik; `aircraft_id` qiymati kiritilgan (bo'sh emas) shartiga mos yozuvlarda) qiymatlar orasida mavjud. Natijani `registration` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft, flight`",
     "explanation": "`IN (SELECT ...)` ichida `IS NOT NULL` qo'yish yaxshi odat.",
     "titleEn": "most last flights do make aircraft",
     "titleRu": "самый последний рейсы сделайте самолёты",
-    "taskEn": "From `aircraft, flight`, output: `registration`, `type_code`, `home_base`. Filter conditions: `aircraft_id` is present in `flight`. Sort results by `registration` (ascending).\n\n📋 **Source Table(s):** `aircraft, flight`",
-    "taskRu": "Из `aircraft, flight` выведите: `registration`, `type_code`, `home_base`. Условия отбора: `aircraft_id` встречается в `flight`. Отсортируйте результат по `registration` (по возрастанию).\n\n📋 **Исходные таблицы:** `aircraft, flight`",
+    "taskEn": "From `aircraft, flight`, output: `registration`, `type_code`, `home_base`. Filter conditions: `aircraft_id` is among values from `flight` (`scheduled_departure` is greater than or equal to `'2025-04-01'`; `scheduled_departure` is less than `'2025-04-11'`; `aircraft_id` is filled in (not empty)). Sort results by `registration` (ascending).\n\n📋 **Source Table(s):** `aircraft, flight`",
+    "taskRu": "Из `aircraft, flight` выведите: `registration`, `type_code`, `home_base`. Условия отбора: `aircraft_id` входит в выборку из `flight` (`scheduled_departure` больше или равно `'2025-04-01'`; `scheduled_departure` меньше `'2025-04-11'`; `aircraft_id` заполнено (не пустое)). Отсортируйте результат по `registration` (по возрастанию).\n\n📋 **Исходные таблицы:** `aircraft, flight`",
     "hintEn": "`IN (SELECT ...)` inside `IS NOT NULL` place / put yaxshi odat.",
     "hintRu": "`IN (SELECT ...)` внутри `IS NOT NULL` поставьте yaxshi odat.",
     "difficultyEn": "Sector 7 • Medium",
@@ -96,7 +96,7 @@
     "source": "Mock Q7 Prep • W6 Correlated Subqueries",
     "title": "Tuzog'i: NULL Qiymatlar Sababli Bo'sh Chiqish!",
     "story": "Agar `NOT IN (SELECT engineer_id FROM maintenance_event)` desangiz va unda `NULL` bo'lsa, natija 0 ta chiqadi! `WHERE engineer_id IS NOT NULL` qo'shish shart.",
-    "taskUz": "`employee, maintenance_event` jadval(lar)idan quyidagi ustunlarni chiqaring: `first_name`, `last_name`, `job_title`. Shart(lar): `job_title` ('ENGINEER', 'MANAGER') lardan biri; `emp_id` `maintenance_event` jadvalidagi natijada mavjud emas. Natijani `last_name` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee, maintenance_event`",
+    "taskUz": "`employee, maintenance_event` jadval(lar)idan quyidagi ustunlarni chiqaring: `first_name`, `last_name`, `job_title`. Shart(lar): `job_title` ('ENGINEER', 'MANAGER') lardan biri; `emp_id` `maintenance_event` jadvalidagi (`engineer_id` qiymati kiritilgan (bo'sh emas) shartiga mos yozuvlarda) qiymatlar orasida mavjud emas. Natijani `last_name` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee, maintenance_event`",
     "expectedSql": "SELECT first_name, last_name, job_title FROM employee WHERE job_title IN ('ENGINEER', 'MANAGER') AND emp_id NOT IN (SELECT engineer_id FROM maintenance_event WHERE engineer_id IS NOT NULL) ORDER BY last_name",
     "hint": "Ichki so'rovda `WHERE engineer_id IS NOT NULL` ni unutmang!",
     "tags": [
@@ -107,12 +107,12 @@
     "solutions": [
       "SELECT first_name, last_name, job_title FROM employee WHERE job_title IN ('ENGINEER', 'MANAGER') AND emp_id NOT IN (SELECT engineer_id FROM maintenance_event WHERE engineer_id IS NOT NULL) ORDER BY last_name"
     ],
-    "task": "`employee, maintenance_event` jadval(lar)idan quyidagi ustunlarni chiqaring: `first_name`, `last_name`, `job_title`. Shart(lar): `job_title` ('ENGINEER', 'MANAGER') lardan biri; `emp_id` `maintenance_event` jadvalidagi natijada mavjud emas. Natijani `last_name` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee, maintenance_event`",
+    "task": "`employee, maintenance_event` jadval(lar)idan quyidagi ustunlarni chiqaring: `first_name`, `last_name`, `job_title`. Shart(lar): `job_title` ('ENGINEER', 'MANAGER') lardan biri; `emp_id` `maintenance_event` jadvalidagi (`engineer_id` qiymati kiritilgan (bo'sh emas) shartiga mos yozuvlarda) qiymatlar orasida mavjud emas. Natijani `last_name` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee, maintenance_event`",
     "explanation": "Ichki so'rovda `WHERE engineer_id IS NOT NULL` ni unutmang!",
     "titleEn": "trap: NULL value Sababli empty output!",
     "titleRu": "ловушка: NULL значение Sababli пустой выйти!",
-    "taskEn": "From `employee, maintenance_event`, output: `first_name`, `last_name`, `job_title`. Filter conditions: `job_title` is one of ('ENGINEER', 'MANAGER'); `emp_id` is not present in `maintenance_event`. Sort results by `last_name` (ascending).\n\n📋 **Source Table(s):** `employee, maintenance_event`",
-    "taskRu": "Из `employee, maintenance_event` выведите: `first_name`, `last_name`, `job_title`. Условия отбора: `job_title` входит в ('ENGINEER', 'MANAGER'); `emp_id` не встречается в `maintenance_event`. Отсортируйте результат по `last_name` (по возрастанию).\n\n📋 **Исходные таблицы:** `employee, maintenance_event`",
+    "taskEn": "From `employee, maintenance_event`, output: `first_name`, `last_name`, `job_title`. Filter conditions: `job_title` is one of ('ENGINEER', 'MANAGER'); `emp_id` is not among values from `maintenance_event` (`engineer_id` is filled in (not empty)). Sort results by `last_name` (ascending).\n\n📋 **Source Table(s):** `employee, maintenance_event`",
+    "taskRu": "Из `employee, maintenance_event` выведите: `first_name`, `last_name`, `job_title`. Условия отбора: `job_title` входит в ('ENGINEER', 'MANAGER'); `emp_id` не входит в выборку из `maintenance_event` (`engineer_id` заполнено (не пустое)). Отсортируйте результат по `last_name` (по возрастанию).\n\n📋 **Исходные таблицы:** `employee, maintenance_event`",
     "hintEn": "inner query `WHERE engineer_id IS NOT NULL` unutmang!",
     "hintRu": "внутренний запрос `WHERE engineer_id IS NOT NULL` unutmang!",
     "difficultyEn": "Sector 7 • Medium",
@@ -125,7 +125,7 @@
     "source": "Mock Q7 Prep • W6 Correlated Subqueries",
     "title": "Subquery: Samolyoti Bor Turlar",
     "story": "`EXISTS` har doim `NULL` tuzog'idan xoli va tezkor ishlaydi!",
-    "taskUz": "`aircraft_type, aircraft` jadval(lar)idan quyidagi ustunlarni chiqaring: `type_code`, `model`. Shart(lar): `aircraft` jadvalida bog'liq yozuvi mavjud bo'lgan. Natijani `type_code` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft_type, aircraft`",
+    "taskUz": "`aircraft_type, aircraft` jadval(lar)idan quyidagi ustunlarni chiqaring: `type_code`, `model`. Shart(lar): `aircraft` jadvalida (shu `type_code` bo'yicha) (`home_base` qiymati 'LHR' ga teng shartida) mos yozuv mavjud. Natijani `type_code` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft_type, aircraft`",
     "expectedSql": "SELECT t.type_code, t.model FROM aircraft_type t WHERE EXISTS (SELECT 1 FROM aircraft a WHERE a.type_code = t.type_code AND a.home_base = 'LHR') ORDER BY t.type_code",
     "hint": "`WHERE EXISTS (SELECT 1 FROM aircraft a WHERE a.type_code = t.type_code AND a.home_base = 'LHR')`.",
     "tags": [
@@ -136,12 +136,12 @@
     "solutions": [
       "SELECT t.type_code, t.model FROM aircraft_type t WHERE EXISTS (SELECT 1 FROM aircraft a WHERE a.type_code = t.type_code AND a.home_base = 'LHR') ORDER BY t.type_code"
     ],
-    "task": "`aircraft_type, aircraft` jadval(lar)idan quyidagi ustunlarni chiqaring: `type_code`, `model`. Shart(lar): `aircraft` jadvalida bog'liq yozuvi mavjud bo'lgan. Natijani `type_code` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft_type, aircraft`",
+    "task": "`aircraft_type, aircraft` jadval(lar)idan quyidagi ustunlarni chiqaring: `type_code`, `model`. Shart(lar): `aircraft` jadvalida (shu `type_code` bo'yicha) (`home_base` qiymati 'LHR' ga teng shartida) mos yozuv mavjud. Natijani `type_code` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft_type, aircraft`",
     "explanation": "`WHERE EXISTS (SELECT 1 FROM aircraft a WHERE a.type_code = t.type_code AND a.home_base = 'LHR')`.",
     "titleEn": "Aircraft Types: Cohort & Benchmark Comparison (#305)",
     "titleRu": "Типы самолётов: Сравнение с групповыми показателями (#305)",
-    "taskEn": "From `aircraft_type, aircraft`, output: `type_code`, `model`. Filter conditions: a matching record exists in `aircraft`. Sort results by `type_code` (ascending).\n\n📋 **Source Table(s):** `aircraft_type, aircraft`",
-    "taskRu": "Из `aircraft_type, aircraft` выведите: `type_code`, `model`. Условия отбора: есть хотя бы одна связанная запись в `aircraft`. Отсортируйте результат по `type_code` (по возрастанию).\n\n📋 **Исходные таблицы:** `aircraft_type, aircraft`",
+    "taskEn": "From `aircraft_type, aircraft`, output: `type_code`, `model`. Filter conditions: at least one record exists in `aircraft` matching by `type_code` where `home_base` equals 'LHR'. Sort results by `type_code` (ascending).\n\n📋 **Source Table(s):** `aircraft_type, aircraft`",
+    "taskRu": "Из `aircraft_type, aircraft` выведите: `type_code`, `model`. Условия отбора: в `aircraft` существует запись по `type_code`, где `home_base` равно 'LHR'. Отсортируйте результат по `type_code` (по возрастанию).\n\n📋 **Исходные таблицы:** `aircraft_type, aircraft`",
     "hintEn": "`WHERE EXISTS (SELECT 1 FROM aircraft a WHERE a.type_code = t.type_code AND a.home_base = 'LHR')`.",
     "hintRu": "`WHERE EXISTS (SELECT 1 FROM aircraft a WHERE a.type_code = t.type_code AND a.home_base = 'LHR')`.",
     "difficultyEn": "Sector 7 • Medium",
@@ -154,7 +154,7 @@
     "source": "Mock Q7 Prep • W6 Correlated Subqueries",
     "title": "Flotda Mavjud Bo'lmagan Samolyot Turi",
     "story": "Birorta ham samolyotga ega bo'lmagan (`NOT EXISTS`) `aircraft_type` ni aniqlang.",
-    "taskUz": "`aircraft_type, aircraft` jadval(lar)idan quyidagi ustunlarni chiqaring: `type_code`, `manufacturer`, `model`. Shart(lar): `aircraft` jadvalida birorta ham bog'liq yozuvi mavjud bo'lmagan.\n\n📋 **Manba Jadval(lar):** `aircraft_type, aircraft`",
+    "taskUz": "`aircraft_type, aircraft` jadval(lar)idan quyidagi ustunlarni chiqaring: `type_code`, `manufacturer`, `model`. Shart(lar): `aircraft` jadvalida (shu `type_code` bo'yicha) birorta ham mos yozuv mavjud emas.\n\n📋 **Manba Jadval(lar):** `aircraft_type, aircraft`",
     "expectedSql": "SELECT t.type_code, t.manufacturer, t.model FROM aircraft_type t WHERE NOT EXISTS (SELECT 1 FROM aircraft a WHERE a.type_code = t.type_code)",
     "hint": "`WHERE NOT EXISTS (SELECT 1 FROM aircraft a WHERE a.type_code = t.type_code)`.",
     "tags": [
@@ -164,12 +164,12 @@
     "solutions": [
       "SELECT t.type_code, t.manufacturer, t.model FROM aircraft_type t WHERE NOT EXISTS (SELECT 1 FROM aircraft a WHERE a.type_code = t.type_code)"
     ],
-    "task": "`aircraft_type, aircraft` jadval(lar)idan quyidagi ustunlarni chiqaring: `type_code`, `manufacturer`, `model`. Shart(lar): `aircraft` jadvalida birorta ham bog'liq yozuvi mavjud bo'lmagan.\n\n📋 **Manba Jadval(lar):** `aircraft_type, aircraft`",
+    "task": "`aircraft_type, aircraft` jadval(lar)idan quyidagi ustunlarni chiqaring: `type_code`, `manufacturer`, `model`. Shart(lar): `aircraft` jadvalida (shu `type_code` bo'yicha) birorta ham mos yozuv mavjud emas.\n\n📋 **Manba Jadval(lar):** `aircraft_type, aircraft`",
     "explanation": "`WHERE NOT EXISTS (SELECT 1 FROM aircraft a WHERE a.type_code = t.type_code)`.",
     "titleEn": "fleet existing without aircraft type",
     "titleRu": "флот существующий без самолёты тип",
-    "taskEn": "From `aircraft_type, aircraft`, output: `type_code`, `manufacturer`, `model`. Filter conditions: no matching record exists in `aircraft`.\n\n📋 **Source Table(s):** `aircraft_type, aircraft`",
-    "taskRu": "Из `aircraft_type, aircraft` выведите: `type_code`, `manufacturer`, `model`. Условия отбора: нет ни одной связанной записи в `aircraft`.\n\n📋 **Исходные таблицы:** `aircraft_type, aircraft`",
+    "taskEn": "From `aircraft_type, aircraft`, output: `type_code`, `manufacturer`, `model`. Filter conditions: no record exists in `aircraft` matching by `type_code`.\n\n📋 **Source Table(s):** `aircraft_type, aircraft`",
+    "taskRu": "Из `aircraft_type, aircraft` выведите: `type_code`, `manufacturer`, `model`. Условия отбора: в `aircraft` отсутствует запись по `type_code`.\n\n📋 **Исходные таблицы:** `aircraft_type, aircraft`",
     "hintEn": "`WHERE NOT EXISTS (SELECT 1 FROM aircraft a WHERE a.type_code = t.type_code)`.",
     "hintRu": "`WHERE NOT EXISTS (SELECT 1 FROM aircraft a WHERE a.type_code = t.type_code)`.",
     "difficultyEn": "Sector 7 • Medium",
@@ -182,7 +182,7 @@
     "source": "Mock Q7 Prep • W6 Correlated Subqueries",
     "title": "C-CHECK Ko'rmagan Faol Samolyotlar",
     "story": "Faol (`ACTIVE`) samolyotlardan qaysi birlari hali `'C-CHECK'` texnik ko'rigidan o'tmagan?",
-    "taskUz": "`aircraft, maintenance_event` jadval(lar)idan quyidagi ustunlarni chiqaring: `registration`, `type_code`, `home_base`. Shart(lar): `status` qiymati 'ACTIVE' ga teng; `maintenance_event` jadvalida birorta ham bog'liq yozuvi mavjud bo'lmagan. Natijani `registration` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft, maintenance_event`",
+    "taskUz": "`aircraft, maintenance_event` jadval(lar)idan quyidagi ustunlarni chiqaring: `registration`, `type_code`, `home_base`. Shart(lar): `status` qiymati 'ACTIVE' ga teng; `maintenance_event` jadvalida (shu `aircraft_id` bo'yicha) (`event_type` qiymati 'C-CHECK' ga teng shartida) birorta ham mos yozuv mavjud emas. Natijani `registration` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft, maintenance_event`",
     "expectedSql": "SELECT a.registration, a.type_code, a.home_base FROM aircraft a WHERE a.status = 'ACTIVE' AND NOT EXISTS (SELECT 1 FROM maintenance_event m WHERE m.aircraft_id = a.aircraft_id AND m.event_type = 'C-CHECK') ORDER BY a.registration",
     "hint": "`NOT EXISTS` ichida `m.aircraft_id = a.aircraft_id AND m.event_type = 'C-CHECK'`.",
     "tags": [
@@ -192,12 +192,12 @@
     "solutions": [
       "SELECT a.registration, a.type_code, a.home_base FROM aircraft a WHERE a.status = 'ACTIVE' AND NOT EXISTS (SELECT 1 FROM maintenance_event m WHERE m.aircraft_id = a.aircraft_id AND m.event_type = 'C-CHECK') ORDER BY a.registration"
     ],
-    "task": "`aircraft, maintenance_event` jadval(lar)idan quyidagi ustunlarni chiqaring: `registration`, `type_code`, `home_base`. Shart(lar): `status` qiymati 'ACTIVE' ga teng; `maintenance_event` jadvalida birorta ham bog'liq yozuvi mavjud bo'lmagan. Natijani `registration` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft, maintenance_event`",
+    "task": "`aircraft, maintenance_event` jadval(lar)idan quyidagi ustunlarni chiqaring: `registration`, `type_code`, `home_base`. Shart(lar): `status` qiymati 'ACTIVE' ga teng; `maintenance_event` jadvalida (shu `aircraft_id` bo'yicha) (`event_type` qiymati 'C-CHECK' ga teng shartida) birorta ham mos yozuv mavjud emas. Natijani `registration` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `aircraft, maintenance_event`",
     "explanation": "`NOT EXISTS` ichida `m.aircraft_id = a.aircraft_id AND m.event_type = 'C-CHECK'`.",
     "titleEn": "C-CHECK inspect active aircraft",
     "titleRu": "C-CHECK просмотреть активный самолёты",
-    "taskEn": "From `aircraft, maintenance_event`, output: `registration`, `type_code`, `home_base`. Filter conditions: `status` equals 'ACTIVE'; no matching record exists in `maintenance_event`. Sort results by `registration` (ascending).\n\n📋 **Source Table(s):** `aircraft, maintenance_event`",
-    "taskRu": "Из `aircraft, maintenance_event` выведите: `registration`, `type_code`, `home_base`. Условия отбора: `status` равно 'ACTIVE'; нет ни одной связанной записи в `maintenance_event`. Отсортируйте результат по `registration` (по возрастанию).\n\n📋 **Исходные таблицы:** `aircraft, maintenance_event`",
+    "taskEn": "From `aircraft, maintenance_event`, output: `registration`, `type_code`, `home_base`. Filter conditions: `status` equals 'ACTIVE'; no record exists in `maintenance_event` matching by `aircraft_id` where `event_type` equals 'C-CHECK'. Sort results by `registration` (ascending).\n\n📋 **Source Table(s):** `aircraft, maintenance_event`",
+    "taskRu": "Из `aircraft, maintenance_event` выведите: `registration`, `type_code`, `home_base`. Условия отбора: `status` равно 'ACTIVE'; в `maintenance_event` отсутствует запись по `aircraft_id`, где `event_type` равно 'C-CHECK'. Отсортируйте результат по `registration` (по возрастанию).\n\n📋 **Исходные таблицы:** `aircraft, maintenance_event`",
     "hintEn": "`NOT EXISTS` inside `m.aircraft_id = a.aircraft_id AND m.event_type = 'C-CHECK'`.",
     "hintRu": "`NOT EXISTS` внутри `m.aircraft_id = a.aircraft_id AND m.event_type = 'C-CHECK'`.",
     "difficultyEn": "Sector 7 • Medium",
@@ -296,7 +296,7 @@
     "source": "Mock Q7 Prep • W6 Correlated Subqueries",
     "title": "Xodim Bo'lgan Nomzodlar",
     "story": "`job_applicant` jadvalidan haqiqatan ham ishga qabul qilingan (`employee` da ismi-familiyasi bor) nomzodlarni toping.",
-    "taskUz": "`job_applicant, employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `first_name`, `last_name`, `job_title`. Shart(lar): `employee` jadvalida bog'liq yozuvi mavjud bo'lgan. Natijani `last_name` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `job_applicant, employee`",
+    "taskUz": "`job_applicant, employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `first_name`, `last_name`, `job_title`. Shart(lar): `employee` jadvalida (shu `first_name`, `last_name` bo'yicha) mos yozuv mavjud. Natijani `last_name` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `job_applicant, employee`",
     "expectedSql": "SELECT ja.first_name, ja.last_name, ja.job_title FROM job_applicant ja WHERE EXISTS (SELECT 1 FROM employee e WHERE e.first_name = ja.first_name AND e.last_name = ja.last_name) ORDER BY ja.last_name",
     "hint": "`WHERE EXISTS (...)` orqali `first_name` va `last_name` ni solishtiring.",
     "tags": [
@@ -306,12 +306,12 @@
     "solutions": [
       "SELECT ja.first_name, ja.last_name, ja.job_title FROM job_applicant ja WHERE EXISTS (SELECT 1 FROM employee e WHERE e.first_name = ja.first_name AND e.last_name = ja.last_name) ORDER BY ja.last_name"
     ],
-    "task": "`job_applicant, employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `first_name`, `last_name`, `job_title`. Shart(lar): `employee` jadvalida bog'liq yozuvi mavjud bo'lgan. Natijani `last_name` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `job_applicant, employee`",
+    "task": "`job_applicant, employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `first_name`, `last_name`, `job_title`. Shart(lar): `employee` jadvalida (shu `first_name`, `last_name` bo'yicha) mos yozuv mavjud. Natijani `last_name` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `job_applicant, employee`",
     "explanation": "`WHERE EXISTS (...)` orqali `first_name` va `last_name` ni solishtiring.",
     "titleEn": "employees with matching applicants",
     "titleRu": "сотрудники с кандидаты",
-    "taskEn": "From `job_applicant, employee`, output: `first_name`, `last_name`, `job_title`. Filter conditions: a matching record exists in `employee`. Sort results by `last_name` (ascending).\n\n📋 **Source Table(s):** `job_applicant, employee`",
-    "taskRu": "Из `job_applicant, employee` выведите: `first_name`, `last_name`, `job_title`. Условия отбора: есть хотя бы одна связанная запись в `employee`. Отсортируйте результат по `last_name` (по возрастанию).\n\n📋 **Исходные таблицы:** `job_applicant, employee`",
+    "taskEn": "From `job_applicant, employee`, output: `first_name`, `last_name`, `job_title`. Filter conditions: at least one record exists in `employee` matching by `first_name`, `last_name`. Sort results by `last_name` (ascending).\n\n📋 **Source Table(s):** `job_applicant, employee`",
+    "taskRu": "Из `job_applicant, employee` выведите: `first_name`, `last_name`, `job_title`. Условия отбора: в `employee` существует запись по `first_name`, `last_name`. Отсортируйте результат по `last_name` (по возрастанию).\n\n📋 **Исходные таблицы:** `job_applicant, employee`",
     "hintEn": "`WHERE EXISTS (...)` using `first_name` and `last_name` compare.",
     "hintRu": "`WHERE EXISTS (...)` через `first_name` и `last_name` сравнить.",
     "difficultyEn": "Sector 7 • Medium",
@@ -946,7 +946,7 @@
     "source": "Mock Q7 Prep • W6 Correlated Subqueries",
     "title": "Xuddi Shu Lavozimda Undan Katta Maosh Yo'q (Eng Katta)",
     "story": "`NOT EXISTS` yordamida har bir `job_title` dagi eng ko'p maosh oluvchi xodimni (yoki tenglarni) toping!",
-    "taskUz": "`employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `job_title`, `first_name`, `last_name`, `salary`. Shart(lar): `employee` jadvalida birorta ham bog'liq yozuvi mavjud bo'lmagan. Natijani `salary` bo'yicha kamayish, teng bo'lsa `last_name` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee`",
+    "taskUz": "`employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `job_title`, `first_name`, `last_name`, `salary`. Shart(lar): `employee` jadvalida (shu `job_title` bo'yicha) (undan kattaroq `salary` qiymatiga ega boshqa qator shartida) birorta ham mos yozuv mavjud emas. Natijani `salary` bo'yicha kamayish, teng bo'lsa `last_name` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee`",
     "expectedSql": "SELECT e.job_title, e.first_name, e.last_name, e.salary FROM employee e WHERE NOT EXISTS (SELECT 1 FROM employee e2 WHERE e2.job_title = e.job_title AND e2.salary > e.salary) ORDER BY e.salary DESC, e.last_name",
     "hint": "O'z lavozimida undan katta maosh (`e2.salary > e.salary`) mavjud bo'lmasa — demak u maksimum!",
     "tags": [
@@ -956,12 +956,12 @@
     "solutions": [
       "SELECT e.job_title, e.first_name, e.last_name, e.salary FROM employee e WHERE NOT EXISTS (SELECT 1 FROM employee e2 WHERE e2.job_title = e.job_title AND e2.salary > e.salary) ORDER BY e.salary DESC, e.last_name"
     ],
-    "task": "`employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `job_title`, `first_name`, `last_name`, `salary`. Shart(lar): `employee` jadvalida birorta ham bog'liq yozuvi mavjud bo'lmagan. Natijani `salary` bo'yicha kamayish, teng bo'lsa `last_name` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee`",
+    "task": "`employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `job_title`, `first_name`, `last_name`, `salary`. Shart(lar): `employee` jadvalida (shu `job_title` bo'yicha) (undan kattaroq `salary` qiymatiga ega boshqa qator shartida) birorta ham mos yozuv mavjud emas. Natijani `salary` bo'yicha kamayish, teng bo'lsa `last_name` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee`",
     "explanation": "O'z lavozimida undan katta maosh (`e2.salary > e.salary`) mavjud bo'lmasa — demak u maksimum!",
     "titleEn": "Employees: Cohort & Benchmark Comparison (#334)",
     "titleRu": "Сотрудники: Сравнение с групповыми показателями (#334)",
-    "taskEn": "From `employee`, output: `job_title`, `first_name`, `last_name`, `salary`. Filter conditions: no matching record exists in `employee`. Sort results by `salary` (descending), then `last_name` (ascending).\n\n📋 **Source Table(s):** `employee`",
-    "taskRu": "Из `employee` выведите: `job_title`, `first_name`, `last_name`, `salary`. Условия отбора: нет ни одной связанной записи в `employee`. Отсортируйте результат по `salary` (по убыванию), затем по `last_name` (по возрастанию).\n\n📋 **Исходные таблицы:** `employee`",
+    "taskEn": "From `employee`, output: `job_title`, `first_name`, `last_name`, `salary`. Filter conditions: no record exists in `employee` matching by `job_title` where another row with a higher `salary`. Sort results by `salary` (descending), then `last_name` (ascending).\n\n📋 **Source Table(s):** `employee`",
+    "taskRu": "Из `employee` выведите: `job_title`, `first_name`, `last_name`, `salary`. Условия отбора: в `employee` отсутствует запись по `job_title`, где другая запись с большим `salary`. Отсортируйте результат по `salary` (по убыванию), затем по `last_name` (по возрастанию).\n\n📋 **Исходные таблицы:** `employee`",
     "hintEn": "own job roles than it greater salary (`e2.salary > e.salary`) existing bo'lmasa — demak u maksimum!",
     "hintRu": "свой должности чем он больше зарплата (`e2.salary > e.salary`) существующий bo'lmasa — demak u maksimum!",
     "difficultyEn": "Sector 7 • Medium",
@@ -974,7 +974,7 @@
     "source": "Mock Q7 Prep • W6 Correlated Subqueries",
     "title": "Xuddi Shu Bazadagi Eng Eski Xodim",
     "story": "`NOT EXISTS` orqali har bir `base_airport` da undan oldinroq (`e2.hire_date < e.hire_date`) yollangan odam yo'q bo'lgan xodimni toping.",
-    "taskUz": "`employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `base_airport`, `first_name`, `last_name`, `hire_date`. Shart(lar): `employee` jadvalida birorta ham bog'liq yozuvi mavjud bo'lmagan. Natijani `base_airport` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee`",
+    "taskUz": "`employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `base_airport`, `first_name`, `last_name`, `hire_date`. Shart(lar): `employee` jadvalida (shu `base_airport` bo'yicha) (undan kichikroq `hire_date` qiymatiga ega boshqa qator shartida) birorta ham mos yozuv mavjud emas. Natijani `base_airport` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee`",
     "expectedSql": "SELECT e.base_airport, e.first_name, e.last_name, e.hire_date FROM employee e WHERE NOT EXISTS (SELECT 1 FROM employee e2 WHERE e2.base_airport = e.base_airport AND e2.hire_date < e.hire_date) ORDER BY e.base_airport",
     "hint": "`e2.hire_date < e.hire_date`.",
     "tags": [
@@ -984,12 +984,12 @@
     "solutions": [
       "SELECT e.base_airport, e.first_name, e.last_name, e.hire_date FROM employee e WHERE NOT EXISTS (SELECT 1 FROM employee e2 WHERE e2.base_airport = e.base_airport AND e2.hire_date < e.hire_date) ORDER BY e.base_airport"
     ],
-    "task": "`employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `base_airport`, `first_name`, `last_name`, `hire_date`. Shart(lar): `employee` jadvalida birorta ham bog'liq yozuvi mavjud bo'lmagan. Natijani `base_airport` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee`",
+    "task": "`employee` jadval(lar)idan quyidagi ustunlarni chiqaring: `base_airport`, `first_name`, `last_name`, `hire_date`. Shart(lar): `employee` jadvalida (shu `base_airport` bo'yicha) (undan kichikroq `hire_date` qiymatiga ega boshqa qator shartida) birorta ham mos yozuv mavjud emas. Natijani `base_airport` bo'yicha o'sish tartibida saralang.\n\n📋 **Manba Jadval(lar):** `employee`",
     "explanation": "`e2.hire_date < e.hire_date`.",
     "titleEn": "Employees: Cohort & Benchmark Comparison (#335)",
     "titleRu": "Сотрудники: Сравнение с групповыми показателями (#335)",
-    "taskEn": "From `employee`, output: `base_airport`, `first_name`, `last_name`, `hire_date`. Filter conditions: no matching record exists in `employee`. Sort results by `base_airport` (ascending).\n\n📋 **Source Table(s):** `employee`",
-    "taskRu": "Из `employee` выведите: `base_airport`, `first_name`, `last_name`, `hire_date`. Условия отбора: нет ни одной связанной записи в `employee`. Отсортируйте результат по `base_airport` (по возрастанию).\n\n📋 **Исходные таблицы:** `employee`",
+    "taskEn": "From `employee`, output: `base_airport`, `first_name`, `last_name`, `hire_date`. Filter conditions: no record exists in `employee` matching by `base_airport` where another row with a lower `hire_date`. Sort results by `base_airport` (ascending).\n\n📋 **Source Table(s):** `employee`",
+    "taskRu": "Из `employee` выведите: `base_airport`, `first_name`, `last_name`, `hire_date`. Условия отбора: в `employee` отсутствует запись по `base_airport`, где другая запись с меньшим `hire_date`. Отсортируйте результат по `base_airport` (по возрастанию).\n\n📋 **Исходные таблицы:** `employee`",
     "hintEn": "`e2.hire_date < e.hire_date`.",
     "hintRu": "`e2.hire_date < e.hire_date`.",
     "difficultyEn": "Sector 7 • Medium",

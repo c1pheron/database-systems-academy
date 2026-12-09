@@ -620,7 +620,7 @@
     "source": "Mock Q2 Prep • W4 SQL Strings/Logic",
     "title": "Kodi 'SK10' Bilan Boshlanib, Oxiri '0' Tugaydigan Parvozlar",
     "story": "Raqami `'0'` bilan tugaydigan barcha `COMPLETED` parvozlarning namunasini ko'ramiz.",
-    "taskUz": "`flight` jadval(lar)idan quyidagi ustunlarni chiqaring: `flight_no`, `scheduled_departure`. Shart(lar): `flight_no` matni `'SK10' ... '0'` ketma-ketligiga mos; `status` qiymati 'COMPLETED' ga teng. Natijani `scheduled_departure` bo'yicha o'sish tartibida saralang. Faqat dastlabki 15 ta qatorni chiqaring.\n\n📋 **Manba Jadval(lar):** `flight`",
+    "taskUz": "`flight` jadval(lar)idan quyidagi ustunlarni chiqaring: `flight_no`, `scheduled_departure`. Shart(lar): `flight_no` `'SK10'` bilan boshlanib, `'0'` bilan tugaydigan; `status` qiymati 'COMPLETED' ga teng. Natijani `scheduled_departure` bo'yicha o'sish tartibida saralang. Faqat dastlabki 15 ta qatorni chiqaring.\n\n📋 **Manba Jadval(lar):** `flight`",
     "expectedSql": "SELECT flight_no, scheduled_departure FROM flight WHERE flight_no LIKE 'SK10%0' AND status = 'COMPLETED' ORDER BY scheduled_departure LIMIT 15",
     "hint": "`'SK10%0'` boshlanishi va oxirini birga tekshiradi.",
     "tags": [
@@ -631,12 +631,12 @@
     "solutions": [
       "SELECT flight_no, scheduled_departure FROM flight WHERE flight_no LIKE 'SK10%0' AND status = 'COMPLETED' ORDER BY scheduled_departure LIMIT 15"
     ],
-    "task": "`flight` jadval(lar)idan quyidagi ustunlarni chiqaring: `flight_no`, `scheduled_departure`. Shart(lar): `flight_no` matni `'SK10' ... '0'` ketma-ketligiga mos; `status` qiymati 'COMPLETED' ga teng. Natijani `scheduled_departure` bo'yicha o'sish tartibida saralang. Faqat dastlabki 15 ta qatorni chiqaring.\n\n📋 **Manba Jadval(lar):** `flight`",
+    "task": "`flight` jadval(lar)idan quyidagi ustunlarni chiqaring: `flight_no`, `scheduled_departure`. Shart(lar): `flight_no` `'SK10'` bilan boshlanib, `'0'` bilan tugaydigan; `status` qiymati 'COMPLETED' ga teng. Natijani `scheduled_departure` bo'yicha o'sish tartibida saralang. Faqat dastlabki 15 ta qatorni chiqaring.\n\n📋 **Manba Jadval(lar):** `flight`",
     "explanation": "`'SK10%0'` boshlanishi va oxirini birga tekshiradi.",
     "titleEn": "code 'SK10' with Boshlanib, Oxiri '0' ending flights",
     "titleRu": "код 'SK10' с Boshlanib, Oxiri '0' заканчиваться рейсы",
-    "taskEn": "From `flight`, output: `flight_no`, `scheduled_departure`. Filter conditions: `flight_no` matches sequence `'SK10' ... '0'`; `status` equals 'COMPLETED'. Sort results by `scheduled_departure` (ascending). Return only the top 15 rows.\n\n📋 **Source Table(s):** `flight`",
-    "taskRu": "Из `flight` выведите: `flight_no`, `scheduled_departure`. Условия отбора: `flight_no` соответствует шаблону `'SK10' ... '0'`; `status` равно 'COMPLETED'. Отсортируйте результат по `scheduled_departure` (по возрастанию). Выведите только первые 15 строк.\n\n📋 **Исходные таблицы:** `flight`",
+    "taskEn": "From `flight`, output: `flight_no`, `scheduled_departure`. Filter conditions: `flight_no` starts with `'SK10'` and ends with `'0'`; `status` equals 'COMPLETED'. Sort results by `scheduled_departure` (ascending). Return only the top 15 rows.\n\n📋 **Source Table(s):** `flight`",
+    "taskRu": "Из `flight` выведите: `flight_no`, `scheduled_departure`. Условия отбора: `flight_no` начинается с `'SK10'` и оканчивается на `'0'`; `status` равно 'COMPLETED'. Отсортируйте результат по `scheduled_departure` (по возрастанию). Выведите только первые 15 строк.\n\n📋 **Исходные таблицы:** `flight`",
     "hintEn": "`'SK10%0'` boshlanishi and oxirini together check.",
     "hintRu": "`'SK10%0'` boshlanishi и oxirini вместе проверить.",
     "difficultyEn": "Sector 2 • Easy",
