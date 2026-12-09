@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>SkyLink PostgreSQL Mock Test 2.0 Hard Exam &amp; Prep (500 Qs) | WIUT 5BUIS009C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../mock-test/styles.css?v=2026120911" />
+  <link rel="stylesheet" href="../database_dictionary.css?v=2026120911" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+  <!-- TOP EXAM HEADER -->
+  <header class="exam-header">
+    <div class="exam-brand">
+      <div class="exam-title" id="headerTitleText">WIUT 5BUIS009C • SkyLink Airways PostgreSQL Mock 2.0 (Hard Edition)</div>
+      <div class="exam-sub" id="headerSubText">10 ta Mock 2.0 Darajasi (Q1–Q10) × 50 qiyin mashq = 500 Savol + 10 Rasmiy Mock 2.0 Simulyatori</div>
+    </div>
+
+    <div class="exam-status">
+      <div class="status-pill">
+        <span class="label" id="hudSolvedLabel">Yechilgan:</span>
+        <span class="val" id="hudSolved">0 / 500</span>
+        <div class="progress-wrap">
+          <div class="progress-fill" id="hudProgressFill"></div>
+        </div>
+      </div>
+      <div class="status-pill" id="hudScorePill" style="display:none;">
+        <span class="label" id="hudScoreLabel">Mock Ball:</span>
+        <span class="val" id="hudScoreVal">0 / 100 Marks</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <!-- TRILINGUAL LANGUAGE SWITCHER (UZ / RU / EN) -->
+      <div class="lang-switch-box" id="langSwitchBox">
+        <button id="btnLangUz" class="btn-lang active" type="button" title="O'zbekcha">UZ</button>
+        <button id="btnLangRu" class="btn-lang" type="button" title="Русский">RU</button>
+        <button id="btnLangEn" class="btn-lang" type="button" title="English">EN</button>
+      </div>
+      <button type="button" class="btn" id="btnNavBack" onclick="if(window.history.length > 1) { window.history.back(); } else { window.location.href = '../ds-hub.html?v=2026120911'; }">← Orqaga</button>
+      <a href="../ds-hub.html?v=2026120911" class="btn" id="btnDsHubLink">🏛 DS Hub</a>
+      <button type="button" class="btn btn-mock-mode" id="btnToggleMockExam">🎯 Rasmiy 10 Mock</button>
+      <button type="button" class="btn" id="btnOpenDictionary" title="SQL Lug'at (Ctrl+K)">🔍 <span id="dictBtnText">Lug'at</span></button>
+      <button type="button" class="btn" id="btnOpenMap">🗺 Xarita</button>
+      <button type="button" class="btn" id="btnResetProgress">↺ Qayta Boshlash</button>
+    </div>
+  </header>
+
+  <!-- 10 SECTORS BAR -->
+  <nav class="sector-bar" id="sectorNavList"></nav>
+
+  <!-- MAIN 2-COLUMN EXAM WORKSPACE -->
+  <main class="exam-workspace">
+
+    <!-- LEFT COLUMN: DATABASE SCHEMA (14 TABLES) & LIVE QUERY RESULT -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <div class="panel-title" id="schemaPanelTitle">🗂 SkyLink Airways Baza Sxemasi (14 Jadval) va Terminal Natijasi</div>
+      </div>
+
+      <div class="panel-header" style="background:#12161c; padding:8px 12px;">
+        <div class="schema-tabs" id="schemaTabsList">
+          <button type="button" class="schema-tab active" data-table="aircraft">aircraft (30)</button>
+          <button type="button" class="schema-tab" data-table="aircraft_type">aircraft_type (9)</button>
+          <button type="button" class="schema-tab" data-table="employee">employee (46)</button>
+          <button type="button" class="schema-tab" data-table="salary_band">salary_band (5)</button>
+          <button type="button" class="schema-tab" data-table="job_applicant">job_applicant (14)</button>
+          <button type="button" class="schema-tab" data-table="airport">airport (24)</button>
+          <button type="button" class="schema-tab" data-table="country">country (16)</button>
+          <button type="button" class="schema-tab" data-table="route">route (91)</button>
+          <button type="button" class="schema-tab" data-table="flight">flight (283)</button>
+          <button type="button" class="schema-tab" data-table="maintenance_event">maintenance_event (260)</button>
+          <button type="button" class="schema-tab" data-table="crew_assignment">crew_assignment (350)</button>
+          <button type="button" class="schema-tab" data-table="booking">booking (216)</button>
+          <button type="button" class="schema-tab" data-table="ticket">ticket (220)</button>
+          <button type="button" class="schema-tab" data-table="passenger">passenger (214)</button>
+          <button type="button" class="schema-tab result-tab" data-table="result" id="resultTabBtn">📊 Natija</button>
+        </div>
+      </div>
+
+      <!-- Column Structure & Keys (PK/FK) -->
+      <div class="table-meta-bar" id="tableMetaBar"></div>
+
+      <!-- Data Grid / Query Result Grid -->
+      <div class="table-scroll" id="schemaTableDisplay"></div>
+    </section>
+
+    <!-- RIGHT COLUMN: QUESTION + TERMINAL + 2 BOTTOM BUTTONS (ANSWER & DETAILED EXPLANATION) -->
+    <section class="panel-card">
+      <div class="panel-header">
+        <div class="panel-title">📋 <span id="sectorSubTitle">Sektor Topshiriqlari</span></div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn" id="btnPrevQ" style="padding:4px 10px;">◀ Oldingi</button>
+          <button type="button" class="btn" id="btnNextQ" style="padding:4px 10px;">Keyingi ▶</button>
+        </div>
+      </div>
+
+      <!-- Question Strip (1..50 or Q1..Q10) -->
+      <div class="q-strip" id="floorQuestionStrip"></div>
+
+      <div class="question-section">
+        <!-- Level Reference -->
+        <div class="mock-banner-ref">
+          <span id="mockRefText">Mock Q1 Darajasi</span>
+          <span id="mockProgressText" style="font-family:var(--font-mono); font-weight:700;">Sektor: 0 / 50</span>
+        </div>
+
+        <!-- Question Meta & Title -->
+        <div class="q-meta">
+          <span class="badge-meta" id="qNumberBadge">Savol #1 / 500</span>
+          <span class="badge-meta" id="qDifficultyBadge">Sektor 1 • Qiyin</span>
+          <span class="badge-meta" id="qSourceBadge">Mock 2.0 Q1 Prep</span>
+        </div>
+
+        <h1 class="q-title" id="qTitle">Yuklanmoqda...</h1>
+
+        <!-- Clear Exam Task Prompt -->
+        <div class="task-box" id="qTask"></div>
+
+        <!-- PostgreSQL Terminal -->
+        <div class="terminal-card">
+          <div class="terminal-topbar">
+            <span>psql &gt; skylink_airways (PostgreSQL 16)</span>
+            <span id="terminalShortcutText">Ctrl+Enter = Tekshirish</span>
+          </div>
+          <div class="snippet-bar">
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;EXTRACT(YEAR FROM )&quot;)">EXTRACT(YEAR)</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;DATE '2026-01-01'&quot;)">DATE '...'</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;COALESCE(, 0)&quot;)">COALESCE(,0)</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;ROUND(, 1)&quot;)">ROUND(,1)</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;TO_CHAR(, 'DD/MM/YYYY HH24:MI')&quot;)">TO_CHAR</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;INTERVAL '35 minutes'&quot;)">INTERVAL</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;STRING_AGG(, ', ' ORDER BY )&quot;)">STRING_AGG</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;OVER (PARTITION BY  ORDER BY  ROWS UNBOUNDED PRECEDING)&quot;)">OVER ROWS</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;CREATE INDEX ix_ ON flight ()&quot;)">CREATE INDEX</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;EXPLAIN (ANALYZE, BUFFERS) &quot;)">EXPLAIN</button>
+          </div>
+          <textarea
+            id="sqlInput"
+            spellcheck="false"
+            placeholder="PostgreSQL so'rovingizni shu yerga yozing..."
+          ></textarea>
+          <div class="terminal-actions">
+            <div class="terminal-actions-left">
+              <button type="button" class="btn btn-primary" id="btnRunSql">▶ Tekshirish (Ctrl+Enter)</button>
+              <button type="button" class="btn" id="btnPreviewExpected">👁 Kutilgan Natija</button>
+            </div>
+            <div class="terminal-actions-right">
+              <button type="button" class="btn" id="btnClearSql">🧹 Tozalash</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Execution Feedback -->
+        <div class="feedback-box" id="feedbackBox"></div>
+
+        <!-- DEDICATED 2 BOTTOM BUTTONS: 1) JAVOB  2) BATAFSIL TUSHUNTIRISH -->
+        <div class="bottom-two-buttons">
+          <button type="button" class="btn-study btn-answer-toggle" id="btnShowAnswer">
+            🔑 Javobni Ko'rish
+          </button>
+          <button type="button" class="btn-study btn-explain-toggle" id="btnShowExplanation">
+            📖 Batafsil Tushuntirish
+          </button>
+        </div>
+
+        <!-- Answer Box -->
+        <div class="answer-panel" id="answerPanel">
+          <div class="answer-panel-header">
+            <span id="answerPanelTitle">🔑 To'g'ri PostgreSQL Yechimi</span>
+            <button type="button" class="btn" id="btnCopyAnswerToEditor" style="padding:3px 9px; font-size:11px;">
+              📋 Terminalga Qo'yish
+            </button>
+          </div>
+          <pre class="answer-sql-pre" id="answerSqlText"></pre>
+        </div>
+
+        <!-- Detailed Clause-by-Clause Explanation Box -->
+        <div class="explain-panel" id="explainPanel"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- QUESTIONS OVERVIEW MAP MODAL -->
+  <div class="modal-backdrop" id="mapModal">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div class="panel-title">🗺 <span id="mapModalTitle">Barcha 500 Ta Savol Xaritasi</span></div>
+        <button type="button" class="btn" id="btnCloseMapModal">✕ Yopish</button>
+      </div>
+      <div class="modal-body">
+        <div id="mapModalSub" style="font-size:12.5px; color:var(--text-secondary);">
+          Istalgan savol raqamini bosib o'ting:
+        </div>
+        <div class="map-grid" id="fullQuestionMapGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function insertToken(token) {
+      const textarea = document.getElementById("sqlInput");
+      if (!textarea) return;
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const val = textarea.value;
+      textarea.value = val.substring(0, start) + token + val.substring(end);
+      textarea.selectionStart = textarea.selectionEnd = start + token.length;
+      textarea.focus();
+    }
+
+    window.MOCK_TEST_CONFIG = {
+      storageKey: "wiut_ds_mock2_test_v1",
+      mockExamKey: "wiut_ds_mock2_exam_10_v1",
+      progressKey: "DS_MOCK2_PROGRESS",
+      uiOverrides: {
+        uz: {
+          headerTitle: "WIUT 5BUIS009C • SkyLink Airways PostgreSQL Mock 2.0 (Hard Edition)",
+          headerSub: "10 ta Mock 2.0 Darajasi (Q1–Q10) × 50 qiyin mashq = 500 Savol + 10 Rasmiy Mock 2.0 Simulyatori",
+          mockSubTitle: "Rasmiy WIUT SkyLink Mock 2.0 Imtihoni (10 ta qiyin savol • 100 Marks)",
+          mapTitleMock: "Rasmiy Mock 2.0 Imtihon — 10 ta Savol Xaritasi",
+          mapTitlePrep: (n) => `Mock 2.0 (Hard) Tayyorgarlik — Barcha ${n} Ta Savol Xaritasi`
+        },
+        ru: {
+          headerTitle: "WIUT 5BUIS009C • SkyLink Airways PostgreSQL Mock 2.0 (Усложнённый)",
+          headerSub: "10 уровней Mock 2.0 (Q1–Q10) × 50 сложных заданий = 500 вопросов + 10 задач Mock 2.0",
+          mockSubTitle: "Официальный симулятор WIUT SkyLink Mock 2.0 (10 сложных задач • 100 баллов)",
+          mapTitleMock: "Официальный Mock 2.0 Экзамен — Карта 10 заданий",
+          mapTitlePrep: (n) => `Подготовка Mock 2.0 (Hard) — Карта всех ${n} вопросов`
+        },
+        en: {
+          headerTitle: "WIUT 5BUIS009C • SkyLink Airways PostgreSQL Mock 2.0 (Hard Edition)",
+          headerSub: "10 Mock 2.0 Tiers (Q1–Q10) × 50 hard drills = 500 Questions + 10 Official Mock 2.0 Simulator",
+          mockSubTitle: "Official WIUT SkyLink Mock 2.0 Exam (10 Hard Questions • 100 Marks)",
+          mapTitleMock: "Official Mock 2.0 Exam — 10 Questions Map",
+          mapTitlePrep: (n) => `Mock 2.0 (Hard Edition) — All ${n} Questions Map`
+        }
+      }
+    };
+  </script>
+
+  <!-- SCRIPTS -->
+  <script src="../i18n.js?v=2026120911"></script>
+  <script src="../database_sql_diagnostics.js?v=2026120911"></script>
+  <script src="../mock-test/data/skylink_db.js?v=2026120911"></script>
+  <script src="data/mock2_db_override.js?v=2026120911"></script>
+  <script src="../mock-test/data/skylink_sql_engine.js?v=2026120911"></script>
+  <script src="../mock-test/data/sql_explainer.js?v=2026120911"></script>
+  <script src="data/questions_s1.js?v=2026120911"></script>
+  <script src="data/questions_s2.js?v=2026120911"></script>
+  <script src="data/questions_s3.js?v=2026120911"></script>
+  <script src="data/questions_s4.js?v=2026120911"></script>
+  <script src="data/questions_s5.js?v=2026120911"></script>
+  <script src="data/questions_s6.js?v=2026120911"></script>
+  <script src="data/questions_s7.js?v=2026120911"></script>
+  <script src="data/questions_s8.js?v=2026120911"></script>
+  <script src="data/questions_s9.js?v=2026120911"></script>
+  <script src="data/questions_s10.js?v=2026120911"></script>
+  <script src="../mock-test/game.js?v=2026120911"></script>
+  <script src="../database_dictionary.js?v=2026120911"></script>
+</body>
+</html>

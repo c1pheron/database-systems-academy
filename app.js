@@ -38,10 +38,11 @@
     userName: "Ma'lumotlar Me'mori",
     userHandle: "@explorer",
     totalSolved: 0,
-    totalChallenges: 1850,
+    totalChallenges: 2350,
     totalCapital: 0,
     moduleProgress: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
-    mockSolved: 0
+    mockSolved: 0,
+    mock2Solved: 0
   };
 
   // 1. Initialize Telegram Mini App SDK
@@ -131,6 +132,28 @@
     } catch (e) {}
     state.mockSolved = mockSolved;
 
+    // Mock Test 2.0 Hard Edition (500 Questions)
+    let mock2Solved = 0;
+    try {
+      const rawMock2 = localStorage.getItem("wiut_ds_mock2_test_v1");
+      if (rawMock2) {
+        const parsedMock2 = JSON.parse(rawMock2);
+        if (parsedMock2 && Array.isArray(parsedMock2.solvedIds)) {
+          mock2Solved = parsedMock2.solvedIds.length;
+          grandTotalSolved += mock2Solved;
+          grandTotalCapital += (parsedMock2.capital || mock2Solved * 20);
+        }
+      } else {
+        const fallback2 = parseInt(localStorage.getItem("DS_MOCK2_PROGRESS") || "0", 10);
+        if (fallback2 > 0) {
+          mock2Solved = fallback2;
+          grandTotalSolved += mock2Solved;
+          grandTotalCapital += mock2Solved * 20;
+        }
+      }
+    } catch (e) {}
+    state.mock2Solved = mock2Solved;
+
     state.totalSolved = grandTotalSolved;
     state.totalCapital = grandTotalCapital;
   }
@@ -217,6 +240,41 @@
     if (mTitleEl) mTitleEl.textContent = mCopy.title;
     if (mDescEl) mDescEl.textContent = mCopy.desc;
     if (mBtnEl) mBtnEl.textContent = mCopy.btn;
+
+    const mock2ValEl = document.getElementById("mock2ProgressVal");
+    if (mock2ValEl) {
+      const m2Solved = state.mock2Solved || 0;
+      mock2ValEl.textContent = `${m2Solved} / 500 (${Math.round((m2Solved / 500) * 100)}%)`;
+      if (m2Solved >= 500) {
+        mock2ValEl.style.color = "#84b89c";
+        mock2ValEl.textContent = `${completedText} ✓ (500/500)`;
+      }
+    }
+
+    const mock2I18n = {
+      uz: {
+        title: "SkyLink Mock Test 2.0 — Qiyin Daraja (W4–W8)",
+        desc: "Avvalgisidan qiyinroq 10 daraja × 50 ta chuqur PostgreSQL mashqi (500 savol) + 10 ta murakkab Mock 2.0 rasmiy imtihon simulyatori (CTE, Self-JOIN, Window LAG/Top-N, Partial Index).",
+        btn: "Mock 2.0 ga Kirish →"
+      },
+      ru: {
+        title: "SkyLink Mock Test 2.0 — Усложнённый (W4–W8)",
+        desc: "500 усложнённых PostgreSQL-заданий (10 уровней × 50) + симулятор 10 сложных вопросов Mock 2.0 (Self-JOIN, симметрические CTE, Top-N & LAG/LEAD, частичные индексы).",
+        btn: "Открыть Mock 2.0 →"
+      },
+      en: {
+        title: "SkyLink Mock Test 2.0 — Hard Edition (W4–W8)",
+        desc: "500 harder graduated PostgreSQL drills (10 levels × 50) + 10 complex Mock 2.0 Exam Simulator tasks (Self/8-table JOINs, symmetric CTEs, Top-N & LAG deltas, partial indexes).",
+        btn: "Launch Mock 2.0 →"
+      }
+    };
+    const m2Copy = mock2I18n[lang] || mock2I18n.uz;
+    const m2TitleEl = document.getElementById("mock2CardTitle");
+    const m2DescEl = document.getElementById("mock2CardDesc");
+    const m2BtnEl = document.getElementById("mock2CardBtn");
+    if (m2TitleEl) m2TitleEl.textContent = m2Copy.title;
+    if (m2DescEl) m2DescEl.textContent = m2Copy.desc;
+    if (m2BtnEl) m2BtnEl.textContent = m2Copy.btn;
   }
 
   function refresh() {

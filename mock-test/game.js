@@ -8,9 +8,10 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "wiut_ds_mock_test_v1";
-  const MOCK_EXAM_KEY = "wiut_ds_mock_exam_10_v1";
-  const DS_MOCK_PROGRESS_KEY = "DS_MOCK_PROGRESS";
+  const CFG = (typeof window !== "undefined" && window.MOCK_TEST_CONFIG) || {};
+  const STORAGE_KEY = CFG.storageKey || "wiut_ds_mock_test_v1";
+  const MOCK_EXAM_KEY = CFG.mockExamKey || "wiut_ds_mock_exam_10_v1";
+  const DS_MOCK_PROGRESS_KEY = CFG.progressKey || "DS_MOCK_PROGRESS";
   const LANG_STORAGE_KEY = "DS_ACADEMY_LANG";
 
   const TABLE_KEYS_META = {
@@ -248,7 +249,9 @@
   }
 
   function t() {
-    return UI_STRINGS[state.lang] || UI_STRINGS.uz;
+    const base = UI_STRINGS[state.lang] || UI_STRINGS.uz;
+    const ov = CFG.uiOverrides && CFG.uiOverrides[state.lang];
+    return ov ? Object.assign({}, base, ov) : base;
   }
 
   function escapeHtml(str) {
