@@ -38,11 +38,12 @@
     userName: "Ma'lumotlar Me'mori",
     userHandle: "@explorer",
     totalSolved: 0,
-    totalChallenges: 2350,
+    totalChallenges: 2600,
     totalCapital: 0,
     moduleProgress: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
     mockSolved: 0,
-    mock2Solved: 0
+    mock2Solved: 0,
+    w5MockSolved: 0
   };
 
   // 1. Initialize Telegram Mini App SDK
@@ -153,6 +154,28 @@
       }
     } catch (e) {}
     state.mock2Solved = mock2Solved;
+
+    // W5 For Mock Practice (250 Questions)
+    let w5MockSolved = 0;
+    try {
+      const rawW5 = localStorage.getItem("wiut_ds_w5_for_mock_v1");
+      if (rawW5) {
+        const parsedW5 = JSON.parse(rawW5);
+        if (parsedW5 && Array.isArray(parsedW5.solvedIds)) {
+          w5MockSolved = parsedW5.solvedIds.length;
+          grandTotalSolved += w5MockSolved;
+          grandTotalCapital += (parsedW5.capital || w5MockSolved * 20);
+        }
+      } else {
+        const fbW5 = parseInt(localStorage.getItem("DS_W5_FOR_MOCK_PROGRESS") || "0", 10);
+        if (fbW5 > 0) {
+          w5MockSolved = fbW5;
+          grandTotalSolved += w5MockSolved;
+          grandTotalCapital += w5MockSolved * 20;
+        }
+      }
+    } catch (e) {}
+    state.w5MockSolved = w5MockSolved;
 
     state.totalSolved = grandTotalSolved;
     state.totalCapital = grandTotalCapital;
@@ -275,6 +298,41 @@
     if (m2TitleEl) m2TitleEl.textContent = m2Copy.title;
     if (m2DescEl) m2DescEl.textContent = m2Copy.desc;
     if (m2BtnEl) m2BtnEl.textContent = m2Copy.btn;
+
+    const w5ValEl = document.getElementById("w5MockProgressVal");
+    if (w5ValEl) {
+      const w5Solved = state.w5MockSolved || 0;
+      w5ValEl.textContent = `${w5Solved} / 250 (${Math.round((w5Solved / 250) * 100)}%)`;
+      if (w5Solved >= 250) {
+        w5ValEl.style.color = "#84b89c";
+        w5ValEl.textContent = `${completedText} ✓ (250/250)`;
+      }
+    }
+
+    const w5MockI18n = {
+      uz: {
+        title: "W5 For Mock — WHERE vs ON, GROUP BY & HAVING",
+        desc: "50 ta WHERE vs ON, 50 ta GROUP BY, 50 ta HAVING va 100 ta barchasi birlashgan (Hammasi Birgalikda) — jami 250 ta osonidan professional darajagacha takrorlanmas PostgreSQL mashqi.",
+        btn: "W5 Practice ga Kirish →"
+      },
+      ru: {
+        title: "W5 For Mock — WHERE vs ON, GROUP BY и HAVING",
+        desc: "50 заданий WHERE vs ON, 50 GROUP BY, 50 HAVING и 100 комплексных задач (Всё Вместе) — 250 уникальных SQL-упражнений от базового до профи.",
+        btn: "Открыть W5 Practice →"
+      },
+      en: {
+        title: "W5 For Mock — WHERE vs ON, GROUP BY & HAVING",
+        desc: "50 WHERE vs ON, 50 GROUP BY, 50 HAVING, and 100 combined Master Synthesis drills — 250 unique, progressive PostgreSQL exercises from Easy to Pro.",
+        btn: "Launch W5 Practice →"
+      }
+    };
+    const w5Copy = w5MockI18n[lang] || w5MockI18n.uz;
+    const w5TitleEl = document.getElementById("w5MockCardTitle");
+    const w5DescEl = document.getElementById("w5MockCardDesc");
+    const w5BtnEl = document.getElementById("w5MockCardBtn");
+    if (w5TitleEl) w5TitleEl.textContent = w5Copy.title;
+    if (w5DescEl) w5DescEl.textContent = w5Copy.desc;
+    if (w5BtnEl) w5BtnEl.textContent = w5Copy.btn;
   }
 
   function refresh() {

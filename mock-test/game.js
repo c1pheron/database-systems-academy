@@ -479,10 +479,14 @@
 
     const btnMock = $("btnToggleMockExam");
     if (btnMock) {
-      if (state.mode === "mock") {
+      if (CFG.hideMockToggle || OFFICIAL_MOCK_QUESTIONS.length === 0) {
+        btnMock.style.display = "none";
+      } else if (state.mode === "mock") {
+        btnMock.style.display = "";
         btnMock.classList.add("active");
         btnMock.textContent = L.btnMockBack;
       } else {
+        btnMock.style.display = "";
         btnMock.classList.remove("active");
         btnMock.textContent = L.btnMockGo(state.mockSolvedIds.size, OFFICIAL_MOCK_QUESTIONS.length || 10);
       }
@@ -516,7 +520,8 @@
       btn.className = "sector-tab";
       if (sec.id === state.activeSectorId) btn.classList.add("active");
       if (secQs.length > 0 && secSolved === secQs.length) btn.classList.add("completed");
-      btn.innerHTML = `<span>S${sec.id} • Mock Q${sec.id}</span><span class="sector-badge">${secSolved}/${secQs.length}</span>`;
+      const tabLabel = getLocalizedField(sec, "tabLabel") || `S${sec.id} • Mock Q${sec.id}`;
+      btn.innerHTML = `<span>${escapeHtml(tabLabel)}</span><span class="sector-badge">${secSolved}/${secQs.length}</span>`;
       btn.onclick = () => selectSector(sec.id);
       nav.appendChild(btn);
     });
