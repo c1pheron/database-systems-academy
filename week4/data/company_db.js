@@ -378,6 +378,7 @@ window.SQL_GRADER = {
       .replace(/\bSOME\s*\(/gi, "ANY (")
       .replace(/\s*\(\s*/g, "(")
       .replace(/\s*\)\s*/g, ")")
+      .replace(/\)([a-zA-Z_])/g, ") $1")
       .replace(/\b(where|from|join|and|or|select|with|not|in)\(/gi, "$1 (")
       .replace(/\s*,\s*/g, ", ")
       .replace(/\s*=\s*/g, " = ")
@@ -817,7 +818,22 @@ window.SQL_GRADER = {
           ? ["grade", "losal", "hisal"]
           : ["empno", "ename", "job", "supervisor", "hiredate", "sal", "comm", "deptno"];
       } else {
-        cols = rawCols.split(",").map(c => {
+        const splitTopCommas = (s) => {
+          const out = [];
+          let cur = "", d = 0, q = null;
+          for (let i = 0; i < s.length; i++) {
+            const ch = s[i];
+            if (!q && (ch === "'" || ch === '"')) { q = ch; cur += ch; continue; }
+            if (q) { cur += ch; if (ch === q) q = null; continue; }
+            if (ch === "(") d++;
+            else if (ch === ")") d--;
+            if (ch === "," && d === 0) { out.push(cur.trim()); cur = ""; }
+            else cur += ch;
+          }
+          if (cur.trim()) out.push(cur.trim());
+          return out;
+        };
+        cols = splitTopCommas(rawCols).map(c => {
           return c.trim()
             .split(/\s+as\s+/i)[0]
             .replace(/^["']|["']$/g, "")

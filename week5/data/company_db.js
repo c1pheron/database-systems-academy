@@ -1425,6 +1425,10 @@ window.SQL_GRADER = {
 
   evalHavingCondition(groupRows, sampleRow, havingPart) {
     const cond = havingPart.trim();
+    const orParts = this.splitTopLevel(cond, "OR");
+    if (orParts.length > 1) return orParts.some(p => this.evalHavingCondition(groupRows, sampleRow, p));
+    const andParts = this.splitTopLevel(cond, "AND");
+    if (andParts.length > 1) return andParts.every(p => this.evalHavingCondition(groupRows, sampleRow, p));
 
     // Check COUNT(*) > X
     const compMatch = cond.match(/^([\s\S]+?)\s*(=|<>|!=|<=|>=|<|>)\s*([\s\S]+)$/);
@@ -1445,25 +1449,31 @@ window.SQL_GRADER = {
   },
 
   applySorting(rows, orderByPart) {
-    const items = orderByPart.split(",").map(s => s.trim());
+    const items = this.splitCommaRespectingParens(orderByPart);
+    const resolveSortVal = (row, spec) => {
+      if (/^\d+$/.test(spec)) {
+        const idx = parseInt(spec, 10) - 1;
+        const keys = Object.keys(row);
+        if (idx >= 0 && idx < keys.length) return row[keys[idx]];
+      }
+      if (Object.prototype.hasOwnProperty.call(row, spec)) return row[spec];
+      const low = spec.toLowerCase();
+      const bare = low.includes(".") ? low.split(".").pop() : low;
+      for (const k of Object.keys(row)) {
+        const kl = k.toLowerCase();
+        if (kl === low || kl === bare) return row[k];
+      }
+      return undefined;
+    };
+
     return [...rows].sort((a, b) => {
       for (const item of items) {
-        const parts = item.split(/\s+/);
+        const parts = item.trim().split(/\s+/);
         const colSpec = parts[0].replace(/["']/g, "");
         const dir = parts.length > 1 && parts[1].toUpperCase() === "DESC" ? -1 : 1;
 
-        let valA = a[colSpec];
-        let valB = b[colSpec];
-
-        // Handle numerical column index (e.g. ORDER BY 2)
-        if (/^\d+$/.test(colSpec)) {
-          const idx = parseInt(colSpec, 10) - 1;
-          const keys = Object.keys(a);
-          if (idx >= 0 && idx < keys.length) {
-            valA = a[keys[idx]];
-            valB = b[keys[idx]];
-          }
-        }
+        let valA = resolveSortVal(a, colSpec);
+        let valB = resolveSortVal(b, colSpec);
 
         if (valA === valB) continue;
         if (valA === null || valA === undefined) return 1;

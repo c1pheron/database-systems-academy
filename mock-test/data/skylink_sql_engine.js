@@ -641,6 +641,15 @@
         }
         stream.matchPunct(')');
 
+        // Optional PostgreSQL FILTER (WHERE <predicate>)
+        let filterCond = null;
+        if (stream.matchWord('FILTER')) {
+          stream.matchPunct('(');
+          stream.expectWord('WHERE');
+          filterCond = parseExpression(stream);
+          stream.matchPunct(')');
+        }
+
         // Check for OVER (...) -> Window function!
         let over = null;
         if (stream.matchWord('OVER')) {
@@ -672,10 +681,10 @@
         }
 
         if (over) {
-          return { kind: 'WIN_FUNC', name: fname, distinct, args, over };
+          return { kind: 'WIN_FUNC', name: fname, distinct, args, over, filter: filterCond };
         }
         if (['COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'STRING_AGG'].includes(fname)) {
-          return { kind: 'AGG_FUNC', name: fname, distinct, args, orderBy };
+          return { kind: 'AGG_FUNC', name: fname, distinct, args, orderBy, filter: filterCond };
         }
         return { kind: 'FUNC', name: fname, args };
       }
@@ -1049,29 +1058,40 @@
       case 'EXTRACT': {
         const v = evalExpr(node.expr, rowEnv, ctx);
         if (v === null) return null;
-        if (v && typeof v === 'object' && v.__intervalMs !== undefined) {
-          if (node.field === 'EPOCH') return v.__intervalMs / 1000;
-          if (node.field === 'DAY' || node.field === 'DAYS') return Math.trunc(v.__intervalMs / 86400000);
-          if (node.field === 'HOUR' || node.field === 'HOURS') return Math.trunc((v.__intervalMs % 86400000) / 3600000);
-          if (node.field === 'MINUTE' || node.field === 'MINUTES') return Math.trunc((v.__intervalMs % 3600000) / 60000);
-          return v.__intervalMs / 1000;
-        }
-        const ms = parseDateMs(v);
-        if (ms === null) return null;
-        const d = new Date(ms);
-        if (node.field === 'YEAR') return d.getUTCFullYear();
-        if (node.field === 'MONTH') return d.getUTCMonth() + 1;
-        if (node.field === 'DAY') return d.getUTCDate();
-        if (node.field === 'HOUR') return d.getUTCHours();
-        if (node.field === 'MINUTE') return d.getUTCMinutes();
-        if (node.field === 'SECOND') return d.getUTCSeconds();
-        if (node.field === 'EPOCH') return ms / 1000;
-        return null;
+        return evalExtractField(node.field, v);
       }
 
       case 'FUNC': {
         const fn = node.name;
         const args = node.args.map(a => evalExpr(a, rowEnv, ctx));
+
+        if (fn === 'DATE_PART') {
+          if (args[0] === null || args[1] === null) return null;
+          return evalExtractField(String(args[0]).toUpperCase(), args[1]);
+        }
+        if (fn === 'DATE_TRUNC') {
+          if (args[0] === null || args[1] === null) return null;
+          const unit = String(args[0]).trim().toLowerCase();
+          const ms = parseDateMs(args[1]);
+          if (ms === null) return null;
+          const d = new Date(ms);
+          const y = d.getUTCFullYear();
+          const m = d.getUTCMonth();
+          const day = d.getUTCDate();
+          const hr = d.getUTCHours();
+          const mi = d.getUTCMinutes();
+          if (unit === 'year' || unit === 'years') return formatTimestampMs(Date.UTC(y, 0, 1, 0, 0, 0), isDateOnlyStr(args[1]));
+          if (unit === 'quarter' || unit === 'quarters') return formatTimestampMs(Date.UTC(y, Math.floor(m / 3) * 3, 1, 0, 0, 0), isDateOnlyStr(args[1]));
+          if (unit === 'month' || unit === 'months') return formatTimestampMs(Date.UTC(y, m, 1, 0, 0, 0), isDateOnlyStr(args[1]));
+          if (unit === 'day' || unit === 'days') return formatTimestampMs(Date.UTC(y, m, day, 0, 0, 0), isDateOnlyStr(args[1]));
+          if (unit === 'hour' || unit === 'hours') return formatTimestampMs(Date.UTC(y, m, day, hr, 0, 0), false);
+          if (unit === 'minute' || unit === 'minutes') return formatTimestampMs(Date.UTC(y, m, day, hr, mi, 0), false);
+          if (unit === 'week' || unit === 'weeks') {
+            const dow = (d.getUTCDay() + 6) % 7; // Monday start
+            return formatTimestampMs(Date.UTC(y, m, day - dow, 0, 0, 0), isDateOnlyStr(args[1]));
+          }
+          return formatTimestampMs(ms, isDateOnlyStr(args[1]));
+        }
 
         if (fn === 'COALESCE') {
           for (const a of args) if (a !== null && a !== undefined) return a;
@@ -1295,6 +1315,30 @@
     }
   }
 
+  function evalExtractField(field, v) {
+    if (v && typeof v === 'object' && v.__intervalMs !== undefined) {
+      if (field === 'EPOCH') return v.__intervalMs / 1000;
+      if (field === 'DAY' || field === 'DAYS') return Math.trunc(v.__intervalMs / 86400000);
+      if (field === 'HOUR' || field === 'HOURS') return Math.trunc((v.__intervalMs % 86400000) / 3600000);
+      if (field === 'MINUTE' || field === 'MINUTES') return Math.trunc((v.__intervalMs % 3600000) / 60000);
+      return v.__intervalMs / 1000;
+    }
+    const ms = parseDateMs(v);
+    if (ms === null) return null;
+    const d = new Date(ms);
+    if (field === 'YEAR') return d.getUTCFullYear();
+    if (field === 'QUARTER') return Math.floor(d.getUTCMonth() / 3) + 1;
+    if (field === 'MONTH') return d.getUTCMonth() + 1;
+    if (field === 'DAY') return d.getUTCDate();
+    if (field === 'DOW') return d.getUTCDay();
+    if (field === 'ISODOW') return d.getUTCDay() === 0 ? 7 : d.getUTCDay();
+    if (field === 'HOUR') return d.getUTCHours();
+    if (field === 'MINUTE') return d.getUTCMinutes();
+    if (field === 'SECOND') return d.getUTCSeconds();
+    if (field === 'EPOCH') return ms / 1000;
+    return null;
+  }
+
   function compareValues(a, b) {
     if (a === b) return 0;
     if (a === null || a === undefined) return -1;
@@ -1319,8 +1363,11 @@
     return sa < sb ? -1 : (sa > sb ? 1 : 0);
   }
 
-  function computeAggregate(aggNode, gRows, ctx) {
+  function computeAggregate(aggNode, rawRows, ctx) {
     const fn = aggNode.name;
+    const gRows = aggNode.filter
+      ? rawRows.filter(r => evalExpr(aggNode.filter, r, ctx) === true)
+      : rawRows;
     if (fn === 'COUNT') {
       if (aggNode.args[0]?.kind === 'STAR') return gRows.length;
       const vals = gRows.map(r => evalExpr(aggNode.args[0], r, ctx)).filter(v => v !== null && v !== undefined);
@@ -1376,10 +1423,20 @@
     return null;
   }
 
+  function evalOrderItem(expr, env, ctx) {
+    if (expr && expr.kind === 'LITERAL' && typeof expr.value === 'number' && Number.isInteger(expr.value) && env.__orderedVals) {
+      const idx = expr.value - 1;
+      if (idx >= 0 && idx < env.__orderedVals.length) {
+        return env.__orderedVals[idx];
+      }
+    }
+    return evalExpr(expr, env, ctx);
+  }
+
   function compareByOrderList(envA, envB, orderBy, ctx) {
     for (const item of orderBy) {
-      const va = evalExpr(item.expr, envA, ctx);
-      const vb = evalExpr(item.expr, envB, ctx);
+      const va = evalOrderItem(item.expr, envA, ctx);
+      const vb = evalOrderItem(item.expr, envB, ctx);
       const aNull = va === null || va === undefined;
       const bNull = vb === null || vb === undefined;
       if (aNull && bNull) continue;
@@ -1617,7 +1674,11 @@
       }
 
       if (node.orderBy && node.orderBy.length > 0) {
-        const envs = combined.map(r => makeRowEnv('_set', r, outerEnv));
+        const envs = combined.map(r => {
+          const e = makeRowEnv('_set', r, outerEnv);
+          e.__orderedVals = cols.map(c => r[c]);
+          return e;
+        });
         envs.sort((a, b) => compareByOrderList(a, b, node.orderBy, localCtx));
         combined = envs.map(e => {
           const out = {};
@@ -1720,12 +1781,37 @@
     if (node.having && containsAggOrWindow(node.having).agg) hasAgg = true;
 
     if (node.groupBy || hasAgg) {
+      // Map SELECT aliases so GROUP BY <alias> and GROUP BY <position> work in PostgreSQL style
+      const selectAliasExprs = new Map();
+      node.selectItems.forEach(si => {
+        if (si.alias && si.expr && si.expr.kind !== 'STAR' && si.expr.kind !== 'TABLE_STAR') {
+          selectAliasExprs.set(si.alias.toLowerCase(), si.expr);
+        }
+      });
+      const resolvedGroupBy = (node.groupBy || []).map(ge => {
+        if (ge.kind === 'LITERAL' && typeof ge.value === 'number' && Number.isInteger(ge.value)) {
+          const pos = ge.value - 1;
+          if (pos >= 0 && pos < node.selectItems.length) {
+            const si = node.selectItems[pos];
+            if (si.expr && si.expr.kind !== 'STAR' && si.expr.kind !== 'TABLE_STAR') return si.expr;
+          }
+        }
+        if (ge.kind === 'COL' && !ge.table) {
+          const key = ge.name.toLowerCase();
+          const hasBaseCol = envs.length > 0 && envs[0].__flat && Object.prototype.hasOwnProperty.call(envs[0].__flat, key);
+          if (!hasBaseCol && selectAliasExprs.has(key)) {
+            return selectAliasExprs.get(key);
+          }
+        }
+        return ge;
+      });
+
       const groups = new Map();
       if (!node.groupBy || node.groupBy.length === 0) {
         groups.set('__ALL__', envs);
       } else {
         for (const e of envs) {
-          const gVals = node.groupBy.map(ge => evalExpr(ge, e, localCtx));
+          const gVals = resolvedGroupBy.map(ge => evalExpr(ge, e, localCtx));
           const key = JSON.stringify(gVals);
           if (!groups.has(key)) groups.set(key, []);
           groups.get(key).push(e);
@@ -1745,6 +1831,17 @@
           : { __flat: {}, __qualified: {}, __tables: {}, __outer: outerEnv, __groupRows: [] };
 
         if (node.having) {
+          // Expose SELECT aliases (like COUNT(*) AS cnt) inside HAVING if they don't shadow base columns
+          for (const si of node.selectItems) {
+            if (!si.alias || !si.expr || si.expr.kind === 'STAR' || si.expr.kind === 'TABLE_STAR') continue;
+            const aKey = si.alias.toLowerCase();
+            if (Object.prototype.hasOwnProperty.call(rep.__flat, aKey)) continue;
+            try {
+              if (!containsAggOrWindow(si.expr).win) {
+                rep.__flat[aKey] = evalExpr(si.expr, rep, localCtx);
+              }
+            } catch (_) { /* ignore if alias depends on unavailable context */ }
+          }
           if (evalExpr(node.having, rep, localCtx) !== true) continue;
         }
         groupedEnvs.push(rep);
@@ -1770,28 +1867,34 @@
       };
 
       const curCols = [];
+      const curVals = [];
       node.selectItems.forEach((si, idx) => {
         if (si.expr.kind === 'STAR') {
           for (const c of allColsFromSources) {
+            const v = env.__flat[c.toLowerCase()] ?? null;
             curCols.push(c);
-            rowOut[c] = env.__flat[c.toLowerCase()] ?? null;
+            curVals.push(v);
+            rowOut[c] = v;
           }
         } else if (si.expr.kind === 'TABLE_STAR') {
           const tblCols = env.__tables[si.expr.table.toLowerCase()] || {};
           for (const [c, v] of Object.entries(tblCols)) {
             curCols.push(c);
+            curVals.push(v);
             rowOut[c] = v;
           }
         } else {
           const colName = si.alias ? si.alias : inferColumnName(si.expr, idx);
           const val = evalExpr(si.expr, env, localCtx);
           curCols.push(colName);
+          curVals.push(val);
           rowOut[colName] = val;
           // Expose alias for ORDER BY
           rowWithAliases.__flat[colName.toLowerCase()] = val;
         }
       });
 
+      rowWithAliases.__orderedVals = curVals;
       if (columns.length === 0) columns = curCols;
       return { rowOut, env: rowWithAliases };
     });

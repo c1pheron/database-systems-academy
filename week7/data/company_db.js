@@ -502,7 +502,7 @@ window.SQL_GRADER = {
   },
 
   evalGroupBy(rows, groupByPart, selectPart, havingPart) {
-    const groupCols = groupByPart.split(",").map(c => c.trim().toLowerCase());
+    const groupCols = groupByPart.split(",").map(c => c.trim().replace(/^[a-zA-Z0-9_]+\./, "").toLowerCase());
     const groups = new Map();
 
     for (const r of rows) {
@@ -760,13 +760,26 @@ window.SQL_GRADER = {
   evalOrderBy(rows, orderPart) {
     const items = orderPart.split(",").map(s => {
       const parts = s.trim().split(/\s+/);
-      return { col: parts[0].toLowerCase(), desc: parts.length > 1 && parts[1].toUpperCase() === "DESC" };
+      const spec = parts[0].replace(/["']/g, "");
+      return { spec, col: spec.replace(/^[a-zA-Z0-9_]+\./, "").toLowerCase(), desc: parts.length > 1 && parts[1].toUpperCase() === "DESC" };
     });
+
+    const getVal = (row, item) => {
+      if (/^\d+$/.test(item.spec)) {
+        const idx = parseInt(item.spec, 10) - 1;
+        const keys = Object.keys(row);
+        if (idx >= 0 && idx < keys.length) return row[keys[idx]];
+      }
+      for (const k of Object.keys(row)) {
+        if (k.toLowerCase() === item.col) return row[k];
+      }
+      return undefined;
+    };
 
     return [...rows].sort((a, b) => {
       for (const item of items) {
-        let va = a[item.col];
-        let vb = b[item.col];
+        let va = getVal(a, item);
+        let vb = getVal(b, item);
         if (va === undefined || vb === undefined) continue;
         if (va < vb) return item.desc ? 1 : -1;
         if (va > vb) return item.desc ? -1 : 1;

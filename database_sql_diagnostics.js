@@ -873,11 +873,33 @@
         }
       });
 
-      // Check Clause Order: WHERE before ORDER BY
-      const whereIdx = normClean.indexOf('where');
-      const orderIdx = normClean.indexOf('order by');
-      const groupIdx = normClean.indexOf('group by');
-      const havingIdx = normClean.indexOf('having');
+      // Check Clause Order at top-level query (outside quotes and parentheses like subqueries/OVER/STRING_AGG)
+      let topLevelSql = '';
+      {
+        let inQ = false, depth = 0;
+        for (let i = 0; i < cleanText.length; i++) {
+          const ch = cleanText[i];
+          if (ch === "'") {
+            if (inQ && cleanText[i + 1] === "'") { i++; continue; }
+            inQ = !inQ;
+            topLevelSql += ' ';
+            continue;
+          }
+          if (inQ) { topLevelSql += ' '; continue; }
+          if (ch === '(') { depth++; topLevelSql += ' '; continue; }
+          if (ch === ')') { depth = Math.max(0, depth - 1); topLevelSql += ' '; continue; }
+          topLevelSql += (depth === 0 ? ch : ' ');
+        }
+      }
+      const topLower = topLevelSql.replace(/\s+/g, ' ').toLowerCase();
+      const whereM = topLower.match(/\bwhere\b/);
+      const orderM = topLower.match(/\border\s+by\b/);
+      const groupM = topLower.match(/\bgroup\s+by\b/);
+      const havingM = topLower.match(/\bhaving\b/);
+      const whereIdx = whereM ? whereM.index : -1;
+      const orderIdx = orderM ? orderM.index : -1;
+      const groupIdx = groupM ? groupM.index : -1;
+      const havingIdx = havingM ? havingM.index : -1;
 
       if (whereIdx !== -1 && orderIdx !== -1 && whereIdx > orderIdx) {
         errors.push({
