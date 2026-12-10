@@ -594,15 +594,15 @@
 
           <div class="gateway-stats-box">
             <span style="font-size:12px; color:var(--text-muted);" data-i18n="portal_mastery">O'zlashtirish:</span>
-            <span id="dsGrandStat" style="font-weight:700; color:var(--accent-gold-bright); font-family:'JetBrains Mono', monospace;">0 / 1850</span>
+            <span id="dsGrandStat" style="font-weight:700; color:var(--accent-gold-bright); font-family:'JetBrains Mono', monospace;">0 / 2600</span>
           </div>
           <div class="gateway-stats-box" style="margin-top:-12px; padding:7px 14px;">
-            <span style="font-size:11.5px; color:#bae6fd;">🎯 Mock Test (SkyLink 500):</span>
-            <span id="dsMockGrandStat" style="font-weight:700; color:#bae6fd; font-family:'JetBrains Mono', monospace; font-size:12px;">0 / 500</span>
+            <span style="font-size:11.5px; color:#bae6fd;">🎯 Mock Prep (1.0 + 2.0 + W5):</span>
+            <span id="dsMockGrandStat" style="font-weight:700; color:#bae6fd; font-family:'JetBrains Mono', monospace; font-size:12px;">0 / 1250</span>
           </div>
         </div>
 
-        <a href="ds-hub.html?v=2026120905" class="btn-gateway btn-gateway-ds" data-i18n="portal_ds_btn">
+        <a href="ds-hub.html?v=2026121102" class="btn-gateway btn-gateway-ds" data-i18n="portal_ds_btn">
           🏛️ Database Systemsga Kirish →
         </a>
       </article>
@@ -810,26 +810,33 @@
           }
         }
 
-        // 1b. Database Systems Mock Test (500)
+        // 1b. Database Systems Mock Prep (Mock 1.0: 500 + Mock 2.0: 500 + W5 For Mock: 250 = 1250)
         let dsMockTotal = 0;
-        try {
-          const rawMock = localStorage.getItem("wiut_ds_mock_test_v1");
-          if (rawMock) {
-            const p = JSON.parse(rawMock);
-            if (p && Array.isArray(p.solvedIds)) {
-              dsMockTotal = p.solvedIds.length;
-              dsTotal += dsMockTotal;
-              totalCapital += (p.capital || dsMockTotal * 20);
+        const mockProgPairs = [
+          ["wiut_ds_mock_test_v1", "DS_MOCK_PROGRESS"],
+          ["wiut_ds_mock2_test_v1", "DS_MOCK2_PROGRESS"],
+          ["wiut_ds_w5_for_mock_v1", "DS_W5_FOR_MOCK_PROGRESS"]
+        ];
+        mockProgPairs.forEach(([lsKey, fbKey]) => {
+          try {
+            const rawM = localStorage.getItem(lsKey);
+            if (rawM) {
+              const p = JSON.parse(rawM);
+              if (p && Array.isArray(p.solvedIds)) {
+                dsMockTotal += p.solvedIds.length;
+                dsTotal += p.solvedIds.length;
+                totalCapital += (p.capital || p.solvedIds.length * 20);
+              }
+            } else {
+              const fb = parseInt(localStorage.getItem(fbKey) || "0", 10);
+              if (fb > 0) {
+                dsMockTotal += fb;
+                dsTotal += fb;
+                totalCapital += fb * 20;
+              }
             }
-          } else {
-            const fallback = parseInt(localStorage.getItem("DS_MOCK_PROGRESS") || "0", 10);
-            if (fallback > 0) {
-              dsMockTotal = fallback;
-              dsTotal += dsMockTotal;
-              totalCapital += dsMockTotal * 20;
-            }
-          }
-        } catch (e) {}
+          } catch (e) {}
+        });
 
         // 2. OS (1-9)
         for (let w = 1; w <= 9; w++) {
@@ -878,7 +885,7 @@
 
         // Render
         const grandTotal = dsTotal + osTotal + oopTotal;
-        const grandTotalPossible = 4400; // 1850 DS (1350 + 500 Mock) + 1350 OS + 1200 OOP
+        const grandTotalPossible = 5150; // 2600 DS (1350 + 1250 Mock/W5) + 1350 OS + 1200 OOP
 
         const dsEl = document.getElementById("dsGrandStat");
         const dsMockEl = document.getElementById("dsMockGrandStat");
@@ -890,8 +897,8 @@
         const progressBar = document.getElementById("grandProgressBar");
         const progressPercent = document.getElementById("grandProgressPercent");
 
-        if (dsEl) dsEl.textContent = `${dsTotal} / 1850`;
-        if (dsMockEl) dsMockEl.textContent = `${dsMockTotal} / 500`;
+        if (dsEl) dsEl.textContent = `${dsTotal} / 2600`;
+        if (dsMockEl) dsMockEl.textContent = `${dsMockTotal} / 1250`;
         if (osEl) osEl.textContent = `${osTotal} / 1350`;
         if (oopEl) oopEl.textContent = `${oopTotal} / 1200`;
         if (practicalOopEl) practicalOopEl.textContent = `${practicalOopTotal} / 40`;
