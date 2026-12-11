@@ -38,12 +38,13 @@
     userName: "Ma'lumotlar Me'mori",
     userHandle: "@explorer",
     totalSolved: 0,
-    totalChallenges: 2700,
+    totalChallenges: 2950,
     totalCapital: 0,
     moduleProgress: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
     mockSolved: 0,
     mock2Solved: 0,
     w5MockSolved: 0,
+    w6MockSolved: 0,
     realMockSolved: 0
   };
 
@@ -177,6 +178,28 @@
       }
     } catch (e) {}
     state.w5MockSolved = w5MockSolved;
+
+    // W6 For Mock Practice (250 Questions)
+    let w6MockSolved = 0;
+    try {
+      const rawW6 = localStorage.getItem("wiut_ds_w6_for_mock_v1");
+      if (rawW6) {
+        const parsedW6 = JSON.parse(rawW6);
+        if (parsedW6 && Array.isArray(parsedW6.solvedIds)) {
+          w6MockSolved = parsedW6.solvedIds.length;
+          grandTotalSolved += w6MockSolved;
+          grandTotalCapital += (parsedW6.capital || w6MockSolved * 20);
+        }
+      } else {
+        const fbW6 = parseInt(localStorage.getItem("DS_W6_FOR_MOCK_PROGRESS") || "0", 10);
+        if (fbW6 > 0) {
+          w6MockSolved = fbW6;
+          grandTotalSolved += w6MockSolved;
+          grandTotalCapital += w6MockSolved * 20;
+        }
+      }
+    } catch (e) {}
+    state.w6MockSolved = w6MockSolved;
 
     // Real Mock Exams (10 Exams x 10 Questions = 100 Questions)
     let realMockSolved = 0;
@@ -356,6 +379,41 @@
     if (w5TitleEl) w5TitleEl.textContent = w5Copy.title;
     if (w5DescEl) w5DescEl.textContent = w5Copy.desc;
     if (w5BtnEl) w5BtnEl.textContent = w5Copy.btn;
+
+    const w6ValEl = document.getElementById("w6MockProgressVal");
+    if (w6ValEl) {
+      const w6Solved = state.w6MockSolved || 0;
+      w6ValEl.textContent = `${w6Solved} / 250 (${Math.round((w6Solved / 250) * 100)}%)`;
+      if (w6Solved >= 250) {
+        w6ValEl.style.color = "#84b89c";
+        w6ValEl.textContent = `${completedText} ✓ (250/250)`;
+      }
+    }
+
+    const w6MockI18n = {
+      uz: {
+        title: "W6 For Mock — Subqueries, EXISTS & Set Operators",
+        desc: "50 ta Oddiy Subquery, 50 ta Correlated & EXISTS, 50 ta UNION/INTERSECT/EXCEPT va 100 ta barchasi birlashgan (Master Synthesis) — jami 250 ta W6 PostgreSQL mashqi.",
+        btn: "W6 Practice ga Kirish →"
+      },
+      ru: {
+        title: "W6 For Mock — Подзапросы, EXISTS и операторы множеств",
+        desc: "50 обычных подзапросов, 50 коррелированных и EXISTS, 50 UNION/INTERSECT/EXCEPT и 100 комплексных задач (Master Synthesis) — 250 SQL-упражнений W6.",
+        btn: "Открыть W6 Practice →"
+      },
+      en: {
+        title: "W6 For Mock — Subqueries, EXISTS & Set Operators",
+        desc: "50 Non-Correlated Subqueries, 50 Correlated & EXISTS, 50 UNION/INTERSECT/EXCEPT, and 100 W6 Master Synthesis drills — 250 progressive PostgreSQL exercises.",
+        btn: "Launch W6 Practice →"
+      }
+    };
+    const w6Copy = w6MockI18n[lang] || w6MockI18n.uz;
+    const w6TitleEl = document.getElementById("w6MockCardTitle");
+    const w6DescEl = document.getElementById("w6MockCardDesc");
+    const w6BtnEl = document.getElementById("w6MockCardBtn");
+    if (w6TitleEl) w6TitleEl.textContent = w6Copy.title;
+    if (w6DescEl) w6DescEl.textContent = w6Copy.desc;
+    if (w6BtnEl) w6BtnEl.textContent = w6Copy.btn;
 
     const realValEl = document.getElementById("realMockProgressVal");
     if (realValEl) {
