@@ -84,7 +84,10 @@
         </div>
       </div>
 
+      <!-- Column Structure & Keys (PK/FK) -->
       <div class="table-meta-bar" id="tableMetaBar"></div>
+
+      <!-- Data Grid / Query Result Grid -->
       <div class="table-scroll" id="schemaTableDisplay"></div>
     </section>
 
@@ -98,61 +101,89 @@
         </div>
       </div>
 
-      <div class="right-body">
-        <div class="question-box">
-          <div class="q-meta">
-            <span class="q-badge" id="qNumberBadge">Savol #1</span>
-            <span class="q-diff" id="qDiffBadge">Oson</span>
-            <span class="q-source" id="qSourceBadge">W6 Practice</span>
-          </div>
-          <h2 class="q-title" id="qTitle">Yuklanmoqda...</h2>
-          <p class="q-task" id="qTaskText"></p>
-          <div class="q-hint" id="qHintText"></div>
+      <!-- Question Strip (1..50 or 1..100) -->
+      <div class="q-strip" id="floorQuestionStrip"></div>
+
+      <div class="question-section">
+        <!-- Level Reference -->
+        <div class="mock-banner-ref">
+          <span id="mockRefText">W6 For Mock Practice</span>
+          <span id="mockProgressText" style="font-family:var(--font-mono); font-weight:700;">Sektor: 0 / 50</span>
         </div>
 
-        <div class="sql-editor-wrap">
-          <div class="sql-toolbar">
-            <span>🐘 PostgreSQL 16 Interactive</span>
-            <button type="button" class="btn" id="btnClearSql" style="padding:2px 8px; font-size:11px;">🧹 Tozalash</button>
-          </div>
-          <textarea id="sqlInput" class="sql-textarea" spellcheck="false" placeholder="PostgreSQL sub-query / set operator so'rovini yozing... (Ctrl+Enter — Tekshirish)"></textarea>
+        <!-- Question Meta & Title -->
+        <div class="q-meta">
+          <span class="badge-meta" id="qNumberBadge">Savol #1 / 250</span>
+          <span class="badge-meta" id="qDifficultyBadge">Easy</span>
+          <span class="badge-meta" id="qSourceBadge">W6 Practice</span>
+        </div>
 
-          <div class="token-bar">
-            <span class="token-chip" onclick="insertToken('IN (SELECT ')">IN (SELECT)</span>
-            <span class="token-chip" onclick="insertToken('NOT IN (SELECT ')">NOT IN</span>
-            <span class="token-chip" onclick="insertToken('EXISTS (SELECT 1 FROM ')">EXISTS</span>
-            <span class="token-chip" onclick="insertToken('NOT EXISTS (SELECT 1 FROM ')">NOT EXISTS</span>
-            <span class="token-chip" onclick="insertToken('> ALL (SELECT ')">&gt; ALL</span>
-            <span class="token-chip" onclick="insertToken('> ANY (SELECT ')">&gt; ANY</span>
-            <span class="token-chip" onclick="insertToken('UNION\n')">UNION</span>
-            <span class="token-chip" onclick="insertToken('UNION ALL\n')">UNION ALL</span>
-            <span class="token-chip" onclick="insertToken('INTERSECT\n')">INTERSECT</span>
-            <span class="token-chip" onclick="insertToken('EXCEPT\n')">EXCEPT</span>
-            <span class="token-chip" onclick="insertToken('ROUND(..., 2)')">ROUND(,2)</span>
-            <span class="token-chip" onclick="insertToken('COALESCE(..., 0)')">COALESCE</span>
-          </div>
+        <h1 class="q-title" id="qTitle">Yuklanmoqda...</h1>
 
-          <div class="sql-actions">
-            <button type="button" class="btn btn-run" id="btnRunSql">▶ Tekshirish (Ctrl+Enter)</button>
-            <button type="button" class="btn btn-preview" id="btnPreviewSql">👁 Natijani Ko'rish (Bahosiz)</button>
+        <!-- Clear Exam Task Prompt -->
+        <div class="task-box" id="qTask"></div>
+
+        <!-- PostgreSQL Terminal -->
+        <div class="terminal-card">
+          <div class="terminal-topbar">
+            <span>psql &gt; skylink_airways (PostgreSQL 16)</span>
+            <span id="terminalShortcutText">Ctrl+Enter = Tekshirish</span>
+          </div>
+          <div class="snippet-bar">
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;IN (SELECT )&quot;)">IN (SELECT)</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;NOT IN (SELECT  WHERE  IS NOT NULL)&quot;)">NOT IN</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;EXISTS (SELECT 1 FROM  WHERE )&quot;)">EXISTS</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;NOT EXISTS (SELECT 1 FROM  WHERE )&quot;)">NOT EXISTS</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;> ALL (SELECT )&quot;)">&gt; ALL</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;> ANY (SELECT )&quot;)">&gt; ANY</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;\nUNION\n&quot;)">UNION</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;\nUNION ALL\n&quot;)">UNION ALL</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;\nINTERSECT\n&quot;)">INTERSECT</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;\nEXCEPT\n&quot;)">EXCEPT</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;COALESCE(, 0)&quot;)">COALESCE(,0)</button>
+            <button type="button" class="chip-btn" onclick="insertToken(&quot;ROUND(, 2)&quot;)">ROUND(,2)</button>
+          </div>
+          <textarea
+            id="sqlInput"
+            spellcheck="false"
+            placeholder="PostgreSQL so'rovingizni shu yerga yozing..."
+          ></textarea>
+          <div class="terminal-actions">
+            <div class="terminal-actions-left">
+              <button type="button" class="btn btn-primary" id="btnRunSql">▶ Tekshirish (Ctrl+Enter)</button>
+              <button type="button" class="btn" id="btnPreviewExpected">👁 Kutilgan Natija</button>
+            </div>
+            <div class="terminal-actions-right">
+              <button type="button" class="btn" id="btnClearSql">🧹 Tozalash</button>
+            </div>
           </div>
         </div>
 
+        <!-- Execution Feedback -->
         <div class="feedback-box" id="feedbackBox"></div>
 
+        <!-- DEDICATED 2 BOTTOM BUTTONS: 1) JAVOB  2) BATAFSIL TUSHUNTIRISH -->
         <div class="bottom-two-buttons">
-          <button type="button" class="btn-study btn-answer-toggle" id="btnShowAnswer">🔑 Javobni Ko'rish</button>
-          <button type="button" class="btn-study btn-explain-toggle" id="btnShowExplanation">📖 Batafsil Tushuntirish</button>
+          <button type="button" class="btn-study btn-answer-toggle" id="btnShowAnswer">
+            🔑 Javobni Ko'rish
+          </button>
+          <button type="button" class="btn-study btn-explain-toggle" id="btnShowExplanation">
+            📖 Batafsil Tushuntirish
+          </button>
         </div>
 
+        <!-- Answer Box -->
         <div class="answer-panel" id="answerPanel">
           <div class="answer-panel-header">
             <span id="answerPanelTitle">🔑 To'g'ri PostgreSQL Yechimi</span>
-            <button type="button" class="btn" id="btnCopyAnswerToEditor" style="padding:3px 9px; font-size:11px;">📋 Terminalga Qo'yish</button>
+            <button type="button" class="btn" id="btnCopyAnswerToEditor" style="padding:3px 9px; font-size:11px;">
+              📋 Terminalga Qo'yish
+            </button>
           </div>
           <pre class="answer-sql-pre" id="answerSqlText"></pre>
         </div>
 
+        <!-- Detailed Clause-by-Clause Explanation Box -->
         <div class="explain-panel" id="explainPanel"></div>
       </div>
     </section>
