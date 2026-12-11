@@ -38,12 +38,13 @@
     userName: "Ma'lumotlar Me'mori",
     userHandle: "@explorer",
     totalSolved: 0,
-    totalChallenges: 2600,
+    totalChallenges: 2700,
     totalCapital: 0,
     moduleProgress: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
     mockSolved: 0,
     mock2Solved: 0,
-    w5MockSolved: 0
+    w5MockSolved: 0,
+    realMockSolved: 0
   };
 
   // 1. Initialize Telegram Mini App SDK
@@ -176,6 +177,28 @@
       }
     } catch (e) {}
     state.w5MockSolved = w5MockSolved;
+
+    // Real Mock Exams (10 Exams x 10 Questions = 100 Questions)
+    let realMockSolved = 0;
+    try {
+      const rawReal = localStorage.getItem("wiut_ds_real_mock_v1");
+      if (rawReal) {
+        const parsedReal = JSON.parse(rawReal);
+        if (parsedReal && Array.isArray(parsedReal.solvedIds)) {
+          realMockSolved = parsedReal.solvedIds.length;
+          grandTotalSolved += realMockSolved;
+          grandTotalCapital += (parsedReal.capital || realMockSolved * 25);
+        }
+      } else {
+        const fbReal = parseInt(localStorage.getItem("DS_REAL_MOCK_PROGRESS") || "0", 10);
+        if (fbReal > 0) {
+          realMockSolved = fbReal;
+          grandTotalSolved += realMockSolved;
+          grandTotalCapital += realMockSolved * 25;
+        }
+      }
+    } catch (e) {}
+    state.realMockSolved = realMockSolved;
 
     state.totalSolved = grandTotalSolved;
     state.totalCapital = grandTotalCapital;
@@ -333,6 +356,41 @@
     if (w5TitleEl) w5TitleEl.textContent = w5Copy.title;
     if (w5DescEl) w5DescEl.textContent = w5Copy.desc;
     if (w5BtnEl) w5BtnEl.textContent = w5Copy.btn;
+
+    const realValEl = document.getElementById("realMockProgressVal");
+    if (realValEl) {
+      const rSolved = state.realMockSolved || 0;
+      realValEl.textContent = `${rSolved} / 100 (${Math.round((rSolved / 100) * 100)}%)`;
+      if (rSolved >= 100) {
+        realValEl.style.color = "#84b89c";
+        realValEl.textContent = `${completedText} ✓ (100/100)`;
+      }
+    }
+
+    const realMockI18n = {
+      uz: {
+        title: "Real Mock — 10 ta To'liq Rasmiy Imtihon (EN)",
+        desc: "Haqiqiy WIUT 5BUIS009C kompyuter laboratoriyasi imtihoniga mos to'liq ingliz tilidagi 10 ta Mock Test (har birida 10 savol / 100 ball, jami 100 ta masala) va 01:15:00 (1 soat 15 daqiqa) taymer.",
+        btn: "Real Mock ga Kirish →"
+      },
+      ru: {
+        title: "Real Mock — 10 Полных Официальных Экзаменов (EN)",
+        desc: "10 полноценных экзаменов в стиле WIUT 5BUIS009C на английском языке (по 10 задач / 100 баллов, всего 100 вопросов) с таймером 01:15:00 (1 час 15 минут).",
+        btn: "Открыть Real Mock →"
+      },
+      en: {
+        title: "Real Mock — 10 Timed Computer Lab Exams (EN)",
+        desc: "10 authentic full-length WIUT 5BUIS009C lab papers in exam English (10 questions / 100 marks each = 100 tasks total) with a 01:15:00 countdown timer.",
+        btn: "Launch Real Mock →"
+      }
+    };
+    const rCopy = realMockI18n[lang] || realMockI18n.uz;
+    const rTitleEl = document.getElementById("realMockCardTitle");
+    const rDescEl = document.getElementById("realMockCardDesc");
+    const rBtnEl = document.getElementById("realMockCardBtn");
+    if (rTitleEl) rTitleEl.textContent = rCopy.title;
+    if (rDescEl) rDescEl.textContent = rCopy.desc;
+    if (rBtnEl) rBtnEl.textContent = rCopy.btn;
   }
 
   function refresh() {

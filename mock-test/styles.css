@@ -135,6 +135,63 @@ html, body {
   background: var(--green);
 }
 
+.timer-pill {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.timer-pill .timer-label {
+  color: var(--text-muted);
+}
+
+.timer-pill .timer-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--gold);
+  min-width: 66px;
+  text-align: center;
+}
+
+.timer-pill.timer-warn {
+  border-color: var(--amber);
+}
+
+.timer-pill.timer-warn .timer-val {
+  color: #f0b949;
+}
+
+.timer-pill.timer-danger {
+  border-color: var(--red);
+  background: var(--red-bg);
+}
+
+.timer-pill.timer-danger .timer-val {
+  color: #ffa198;
+}
+
+.timer-btn {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.timer-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
 .header-actions {
   display: flex;
   align-items: center;

@@ -964,6 +964,7 @@
         return rowEnv.__qualified[qKey];
       }
       if (rowEnv.__outer) {
+        if (rowEnv.__outer.__onOuterAccess) rowEnv.__outer.__onOuterAccess();
         return resolveCol(rowEnv.__outer, table, colName);
       }
       return undefined;
@@ -972,6 +973,7 @@
       return rowEnv.__flat[c];
     }
     if (rowEnv.__outer) {
+      if (rowEnv.__outer.__onOuterAccess) rowEnv.__outer.__onOuterAccess();
       return resolveCol(rowEnv.__outer, table, colName);
     }
     return undefined;
@@ -1105,8 +1107,28 @@
         }
         if (fn === 'UPPER') return args[0] === null ? null : String(args[0]).toUpperCase();
         if (fn === 'LOWER') return args[0] === null ? null : String(args[0]).toLowerCase();
+        if (fn === 'INITCAP') {
+          if (args[0] === null) return null;
+          return String(args[0]).toLowerCase().replace(/(^|[^a-z0-9])([a-z])/g, (_, p, c) => p + c.toUpperCase());
+        }
         if (fn === 'LENGTH' || fn === 'CHAR_LENGTH') return args[0] === null ? null : String(args[0]).length;
-        if (fn === 'TRIM') return args[0] === null ? null : String(args[0]).trim();
+        if (fn === 'TRIM' || fn === 'BTRIM') return args[0] === null ? null : String(args[0]).trim();
+        if (fn === 'LTRIM') return args[0] === null ? null : String(args[0]).replace(/^\s+/, '');
+        if (fn === 'RTRIM') return args[0] === null ? null : String(args[0]).replace(/\s+$/, '');
+        if (fn === 'LPAD') {
+          if (args[0] === null) return null;
+          return String(args[0]).padStart(Number(args[1]), args.length > 2 ? String(args[2]) : ' ');
+        }
+        if (fn === 'RPAD') {
+          if (args[0] === null) return null;
+          return String(args[0]).padEnd(Number(args[1]), args.length > 2 ? String(args[2]) : ' ');
+        }
+        if (fn === 'SPLIT_PART') {
+          if (args[0] === null) return null;
+          const parts = String(args[0]).split(String(args[1]));
+          const idx = Number(args[2]) - 1;
+          return idx >= 0 && idx < parts.length ? parts[idx] : '';
+        }
         if (fn === 'LEFT') return args[0] === null ? null : String(args[0]).slice(0, Number(args[1]));
         if (fn === 'RIGHT') {
           if (args[0] === null) return null;
@@ -1133,6 +1155,20 @@
         if (fn === 'ABS') return args[0] === null ? null : Math.abs(Number(args[0]));
         if (fn === 'FLOOR') return args[0] === null ? null : Math.floor(Number(args[0]));
         if (fn === 'CEIL' || fn === 'CEILING') return args[0] === null ? null : Math.ceil(Number(args[0]));
+        if (fn === 'TRUNC') {
+          if (args[0] === null) return null;
+          const dec = args.length > 1 ? Number(args[1]) : 0;
+          const f = Math.pow(10, dec);
+          return Math.trunc(Number(args[0]) * f) / f;
+        }
+        if (fn === 'GREATEST') {
+          const valid = args.filter(a => a !== null && a !== undefined);
+          return valid.length ? valid.reduce((a, b) => compareValues(a, b) > 0 ? a : b) : null;
+        }
+        if (fn === 'LEAST') {
+          const valid = args.filter(a => a !== null && a !== undefined);
+          return valid.length ? valid.reduce((a, b) => compareValues(a, b) < 0 ? a : b) : null;
+        }
         if (fn === 'MOD') return args[0] === null || args[1] === null ? null : Number(args[0]) % Number(args[1]);
         if (fn === 'TO_CHAR') return toCharFormat(args[0], args[1]);
         throw new Error(`Noma'lum funksiya: ${fn}()`);
@@ -1245,7 +1281,7 @@
       }
 
       case 'SCALAR_SUBQUERY': {
-        const res = executeQueryNode(node.subq, ctx, rowEnv);
+        const res = executeSubqueryCached(node.subq, ctx, rowEnv);
         if (res.rows.length === 0) return null;
         const firstCol = res.columns[0];
         return res.rows[0][firstCol] !== undefined ? res.rows[0][firstCol] : Object.values(res.rows[0])[0];
@@ -1254,7 +1290,7 @@
       case 'IN_SUBQUERY': {
         const v = evalExpr(node.left, rowEnv, ctx);
         if (v === null) return null;
-        const res = executeQueryNode(node.subq, ctx, rowEnv);
+        const res = executeSubqueryCached(node.subq, ctx, rowEnv);
         const col = res.columns[0];
         let hasNull = false;
         for (const r of res.rows) {
@@ -1267,14 +1303,14 @@
       }
 
       case 'EXISTS': {
-        const res = executeQueryNode(node.subq, ctx, rowEnv);
+        const res = executeSubqueryCached(node.subq, ctx, rowEnv);
         return res.rows.length > 0;
       }
 
       case 'QUANT_SUBQUERY': {
         const v = evalExpr(node.left, rowEnv, ctx);
         if (v === null) return null;
-        const res = executeQueryNode(node.subq, ctx, rowEnv);
+        const res = executeSubqueryCached(node.subq, ctx, rowEnv);
         const col = res.columns[0];
         const vals = res.rows.map(r => r[col]);
         const check = (rv) => {
@@ -1610,9 +1646,25 @@
     return `col_${idx + 1}`;
   }
 
+  function executeSubqueryCached(subq, ctx, rowEnv) {
+    if (ctx && ctx.uncorrCache && ctx.uncorrCache.has(subq)) {
+      return ctx.uncorrCache.get(subq);
+    }
+    let usedOuter = false;
+    const trackedOuter = rowEnv ? Object.assign({}, rowEnv, {
+      __onOuterAccess: () => { usedOuter = true; }
+    }) : null;
+    const res = executeQueryNode(subq, ctx, trackedOuter);
+    if (!usedOuter && ctx && ctx.uncorrCache) {
+      ctx.uncorrCache.set(subq, res);
+    }
+    return res;
+  }
+
   function executeQueryNode(node, ctx, outerEnv = null) {
     const localCtx = {
-      ctes: Object.assign({}, ctx.ctes)
+      ctes: Object.assign({}, ctx.ctes),
+      uncorrCache: ctx.uncorrCache || new Map()
     };
 
     if (node.ctes && node.ctes.length > 0) {

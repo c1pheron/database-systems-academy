@@ -240,9 +240,145 @@
     mockDraftSqlByQ: {},
     mockScoreMarks: 0,
 
+    timersBySector: {},
+    timerIntervalId: null,
+
     answerOpen: false,
     explainOpen: false
   };
+
+  const DEFAULT_TIMER_SECONDS = CFG.timerSeconds || 4500; // 1 hour 15 minutes (01:15:00)
+  const TIMER_STORAGE_KEY = CFG.timerStorageKey || (STORAGE_KEY + "_timers_v1");
+
+  function getSectorTimer(secId) {
+    if (!state.timersBySector[secId]) {
+      state.timersBySector[secId] = { remainingSec: DEFAULT_TIMER_SECONDS, running: false, touched: false };
+    }
+    return state.timersBySector[secId];
+  }
+
+  function formatTimerHMS(totalSec) {
+    const s = Math.max(0, Math.floor(totalSec));
+    const hrs = Math.floor(s / 3600);
+    const mins = Math.floor((s % 3600) / 60);
+    const secs = s % 60;
+    const pad = n => String(n).padStart(2, "0");
+    return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+  }
+
+  function loadTimers() {
+    if (!CFG.enableTimer) return;
+    try {
+      const raw = localStorage.getItem(TIMER_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          Object.keys(parsed).forEach(k => {
+            const item = parsed[k];
+            if (item && typeof item.remainingSec === "number") {
+              state.timersBySector[k] = {
+                remainingSec: Math.max(0, item.remainingSec),
+                running: false,
+                touched: !!item.touched
+              };
+            }
+          });
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveTimers() {
+    if (!CFG.enableTimer) return;
+    try {
+      localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(state.timersBySector));
+    } catch (e) {}
+  }
+
+  function renderTimer() {
+    const pill = $("examTimerPill");
+    if (!pill) return;
+    if (!CFG.enableTimer) {
+      pill.style.display = "none";
+      return;
+    }
+    pill.style.display = "inline-flex";
+    const tObj = getSectorTimer(state.activeSectorId);
+    const disp = $("timerDisplay");
+    const btnToggle = $("btnTimerToggle");
+    if (disp) {
+      disp.textContent = tObj.remainingSec > 0 ? formatTimerHMS(tObj.remainingSec) : "00:00:00 TIME UP";
+    }
+    pill.classList.remove("timer-warn", "timer-danger");
+    if (tObj.remainingSec <= 300) {
+      pill.classList.add("timer-danger");
+    } else if (tObj.remainingSec <= 900) {
+      pill.classList.add("timer-warn");
+    }
+    if (btnToggle) {
+      btnToggle.textContent = tObj.running ? "⏸" : "▶";
+      btnToggle.title = tObj.running ? "Pause timer" : "Start 01:15:00 timer";
+    }
+  }
+
+  function stopTimerLoop() {
+    if (state.timerIntervalId !== null) {
+      clearInterval(state.timerIntervalId);
+      state.timerIntervalId = null;
+    }
+  }
+
+  function ensureTimerRunning() {
+    if (!CFG.enableTimer) return;
+    const tObj = getSectorTimer(state.activeSectorId);
+    if (tObj.remainingSec <= 0 || tObj.running) return;
+    tObj.running = true;
+    tObj.touched = true;
+    if (state.timerIntervalId === null) {
+      state.timerIntervalId = setInterval(() => {
+        const cur = getSectorTimer(state.activeSectorId);
+        if (!cur.running) return;
+        if (cur.remainingSec > 0) {
+          cur.remainingSec--;
+          saveTimers();
+          renderTimer();
+        } else {
+          cur.running = false;
+          stopTimerLoop();
+          saveTimers();
+          renderTimer();
+        }
+      }, 1000);
+    }
+    saveTimers();
+    renderTimer();
+  }
+
+  function toggleSectorTimer() {
+    if (!CFG.enableTimer) return;
+    const tObj = getSectorTimer(state.activeSectorId);
+    if (tObj.running) {
+      tObj.running = false;
+      tObj.touched = true;
+      stopTimerLoop();
+      saveTimers();
+      renderTimer();
+    } else {
+      ensureTimerRunning();
+    }
+  }
+
+  function resetSectorTimer() {
+    if (!CFG.enableTimer) return;
+    stopTimerLoop();
+    state.timersBySector[state.activeSectorId] = {
+      remainingSec: DEFAULT_TIMER_SECONDS,
+      running: false,
+      touched: false
+    };
+    saveTimers();
+    renderTimer();
+  }
 
   function $(id) {
     return document.getElementById(id);
@@ -440,6 +576,11 @@
       localStorage.removeItem(STORAGE_KEY);
       localStorage.setItem(DS_MOCK_PROGRESS_KEY, "0");
       syncCloudStorage(0);
+      if (CFG.enableTimer) {
+        stopTimerLoop();
+        state.timersBySector = {};
+        try { localStorage.removeItem(TIMER_STORAGE_KEY); } catch (e) {}
+      }
     }
 
     if (window.SQL_GRADER && typeof window.SQL_GRADER.resetPlannerState === "function") {
@@ -474,8 +615,17 @@
       if (hudSolvedLabel) hudSolvedLabel.textContent = L.solvedLabelPrep;
       if (hudSolved) hudSolved.textContent = `${solvedCount} / ${total}`;
       if (hudProgressFill) hudProgressFill.style.width = `${Math.round((solvedCount / total) * 100)}%`;
-      if (hudScorePill) hudScorePill.style.display = "none";
+      if (CFG.showSectorMarks) {
+        const secQs = PREP_QUESTIONS.filter(q => q.sector === state.activeSectorId);
+        const secTotalMarks = secQs.reduce((acc, item) => acc + (item.marks || 10), 0);
+        const secEarnedMarks = secQs.filter(item => state.solvedIds.has(item.id)).reduce((acc, item) => acc + (item.marks || 10), 0);
+        if (hudScorePill) hudScorePill.style.display = "flex";
+        if (hudScoreVal) hudScoreVal.textContent = `Mock ${state.activeSectorId}: ${secEarnedMarks} / ${secTotalMarks} Marks`;
+      } else {
+        if (hudScorePill) hudScorePill.style.display = "none";
+      }
     }
+    renderTimer();
 
     const btnMock = $("btnToggleMockExam");
     if (btnMock) {
@@ -554,7 +704,7 @@
       dot.className = "q-dot";
       if (q.id === state.activeQuestionId) dot.classList.add("active");
       if (state.solvedIds.has(q.id)) dot.classList.add("solved");
-      dot.textContent = String(idx + 1);
+      dot.textContent = CFG.stripPrefixQ ? `Q${idx + 1}` : String(idx + 1);
       dot.title = `#${q.id}: ${getLocalizedField(q, "title")}`;
       dot.onclick = () => selectQuestion(q.id);
       strip.appendChild(dot);
@@ -643,11 +793,19 @@
 
       if (subTitle) subTitle.textContent = L.prepSubTitle(secName, secQs.length);
       if (mockRefText) mockRefText.textContent = `${secRef || ("Mock Q" + q.sector)} — ${secSub || secName}`;
-      if (mockProgressText) mockProgressText.textContent = L.prepBannerSector(secSolved, secQs.length);
+      if (mockProgressText) {
+        if (CFG.showSectorMarks) {
+          const secTotalMarks = secQs.reduce((acc, item) => acc + (item.marks || 10), 0);
+          const secEarnedMarks = secQs.filter(item => state.solvedIds.has(item.id)).reduce((acc, item) => acc + (item.marks || 10), 0);
+          mockProgressText.textContent = `Mock ${q.sector}: ${secEarnedMarks}/${secTotalMarks} Marks (${secSolved}/${secQs.length})`;
+        } else {
+          mockProgressText.textContent = L.prepBannerSector(secSolved, secQs.length);
+        }
+      }
       if (qNumberBadge) qNumberBadge.textContent = L.prepQNum(q.id, PREP_QUESTIONS.length);
       if (qDifficultyBadge) {
-        qDifficultyBadge.textContent = getLocalizedField(q, "difficulty") || `Sector ${q.sector}`;
-        qDifficultyBadge.style.color = diffColors[q.difficulty] || "#d2b47c";
+        qDifficultyBadge.textContent = q.marks ? `${q.marks} Marks` : (getLocalizedField(q, "difficulty") || `Sector ${q.sector}`);
+        qDifficultyBadge.style.color = q.marks ? "#d2b47c" : (diffColors[q.difficulty] || "#d2b47c");
       }
       if (qSourceBadge) qSourceBadge.textContent = q.source || `Mock Q${q.sector} Prep`;
       if (qTitle) qTitle.textContent = getLocalizedField(q, "title");
@@ -787,6 +945,11 @@
     const sqlInput = $("sqlInput");
     if (!q || !sqlInput || !window.SQL_GRADER) return;
 
+    if (CFG.enableTimer) {
+      const tObj = getSectorTimer(state.activeSectorId);
+      if (!tObj.running && !tObj.touched) ensureTimerRunning();
+    }
+
     const rawSql = sqlInput.value.trim();
     if (!rawSql) {
       showFeedback(false, L.emptySql);
@@ -920,6 +1083,14 @@
 
   function selectSector(secId) {
     if (state.mode === "mock") state.mode = "prep";
+    if (CFG.enableTimer) {
+      const prevTimer = getSectorTimer(state.activeSectorId);
+      if (prevTimer.running) {
+        prevTimer.running = false;
+        stopTimerLoop();
+        saveTimers();
+      }
+    }
     state.activeSectorId = secId;
     const secQs = PREP_QUESTIONS.filter(q => q.sector === secId);
     if (secQs.length > 0) {
@@ -936,6 +1107,14 @@
     state.mode = "prep";
     const found = PREP_QUESTIONS.find(q => q.id === qId);
     if (!found) return;
+    if (CFG.enableTimer && found.sector !== state.activeSectorId) {
+      const prevTimer = getSectorTimer(state.activeSectorId);
+      if (prevTimer.running) {
+        prevTimer.running = false;
+        stopTimerLoop();
+        saveTimers();
+      }
+    }
     state.activeQuestionId = qId;
     state.activeSectorId = found.sector;
     state.answerOpen = false;
@@ -1075,7 +1254,10 @@
 
     loadLanguage();
     loadProgress();
+    loadTimers();
 
+    if ($("btnTimerToggle")) $("btnTimerToggle").onclick = toggleSectorTimer;
+    if ($("btnTimerReset")) $("btnTimerReset").onclick = resetSectorTimer;
     if ($("btnLangUz")) $("btnLangUz").onclick = () => setLanguage("uz");
     if ($("btnLangRu")) $("btnLangRu").onclick = () => setLanguage("ru");
     if ($("btnLangEn")) $("btnLangEn").onclick = () => setLanguage("en");
