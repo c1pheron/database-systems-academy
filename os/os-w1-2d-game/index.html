@@ -18,7 +18,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.min.js"></script>
 
   <link rel="stylesheet" href="../os_dictionary.css?v=20261026_os_cmds_v19">
-  <link rel="stylesheet" href="styles.css?v=20261026_os_cmds_v19">
+  <link rel="stylesheet" href="styles.css?v=20261211_w1_theory_v1">
 </head>
 <body>
 
@@ -74,6 +74,39 @@
   <!-- =========================================================================
        MAIN 2-COLUMN WORKSPACE (DATABASE SYSTEMS FAMILY ARCHITECTURE)
        ========================================================================= -->
+  <!-- =========================================================================
+       TOP 2-MODE SWITCHER: NAZARIY BILIM MODE vs AMALIY MODE
+       ========================================================================= -->
+  <nav id="osModeBar" class="os-top-mode-bar" aria-label="O'quv Rejimi Tanlovi">
+    <div class="os-mode-bar-inner">
+      <div class="os-mode-brand">
+        <span class="os-mode-badge">🐧 Professor Turing · 5COSC041C Week 1</span>
+        <span class="os-mode-sub">Nazariyani diagramma va animatsiyalar bilan o'rganing yoki Terminalda mashq qiling</span>
+      </div>
+      <div class="os-mode-tabs" role="tablist">
+        <button id="btnModeNazariy" class="os-mode-btn" data-os-mode="nazariy" role="tab" aria-selected="false">
+          <span class="os-mode-icon">📚</span>
+          <span class="os-mode-texts">
+            <span class="os-mode-label">Nazariy Mode</span>
+            <span class="os-mode-pill">Diagramma &amp; Animatsiya</span>
+          </span>
+        </button>
+        <button id="btnModeAmaliy" class="os-mode-btn active" data-os-mode="amaliy" role="tab" aria-selected="true">
+          <span class="os-mode-icon">💻</span>
+          <span class="os-mode-texts">
+            <span class="os-mode-label">Amaliy Mode</span>
+            <span class="os-mode-pill">Terminal &amp; 150 Mashq</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       NAZARIY MODE WORKSPACE (COMPLETE W1 THEORY + INTERACTIVE ANIMATIONS)
+       ========================================================================= -->
+  <section id="theoryWorkspace" class="theory-workspace" style="display: none;"></section>
+
   <main class="main-grid">
 
     <!-- LEFT COLUMN: 2D NOC SERVER HALL & TERMINAL WORKBENCH -->
@@ -443,5 +476,7 @@
   <script src="engine2d.js"></script>
   <script src="../os_dictionary.js?v=20261026_os_cmds_v19"></script>
   <script src="game.js?v=20261026_os_cmds_v19"></script>
+  <script src="data/w1_theory.js?v=20261211_w1_theory_v1"></script>
+  <script src="theory_mode.js?v=20261211_w1_theory_v1"></script>
 </body>
 </html>
