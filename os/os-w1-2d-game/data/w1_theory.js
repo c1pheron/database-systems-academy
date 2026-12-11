@@ -1,329 +1,424 @@
 // ============================================================================
-// WIUT OPERATING SYSTEMS (5COSC041C) — WEEK 1 NAZARIY BILIM REPOSITORY
-// To'liq ma'ruza (L01, 81 slayd), Debian VM o'rnatish va S01 Seminar nazariyasi
-// Uslub: Professor Turing (Feynman analogiyalari + Under the Hood + CW/Exam)
+// WIUT OPERATING SYSTEMS (5COSC041C) — WEEK 1 CHUQUR NAZARIY DARSLIK
+// Manbalar: L01 (81 slayd + SmartArt), Debian Server Doc, S01 Student Manual,
+// hamda W10 & W12 Mock Exam savollarining Week 1 ga tegishli barcha asoslari
 // ============================================================================
 
 window.W1_THEORY_DATA = {
-  weekTitle: "Week 1: OS Arxitekturasi, Virtualizatsiya va Linux Asoslari",
-  subtitle: "Lecture 01 (81 slayd) + Debian Server Lab + Seminar 01 to'liq nazariy darsligi",
-  cwLink: "CW1 (40%) + Final Exam (60%) — FHS, Inodelar, Dual-Mode, Links va find xavfsizligi asosiy imtihon savollaridir.",
+  weekTitle: "Week 1: OS Arxitekturasi, Dual-Mode, Ruxsatlar va Linux Asoslari",
+  subtitle: "Lecture 01 (81 slayd) + W10/W12 Mock Exam Poydevori + Debian Lab + Seminar 01",
+  cwLink: "W10 va W12 Mock Exam larda Week 1 mavzularidan Dual-Mode Driver Izolyatsiyasi (6 ball), Linux rwx Fayl/Katalog Ruxsatlari (6 ball), DMA, System Call, PC saqlash va Concurrency/Threads to'g'ridan-to'g'ri tushadi!",
   modules: [
     {
-      id: "m1_kernel_dualmode",
+      id: "m1_os_layers_history",
       num: "01",
-      tag: "Lecture 1 · Asoslar & Yadro",
-      title: "Operatsion Tizim Nima? Kernel va Dual-Mode",
-      duration: "6 daqiqa",
+      tag: "Lecture 1 · OS Mohiyati, Qatlamlari & Tarix",
+      title: "Operatsion Tizim Nima? 4 Qatlam, Nuqtai Nazarlar va Evolyutsiya",
+      duration: "8 daqiqa",
       analogy: {
-        title: "Feynman Analogiyasi: Restoran Direktori vs Oshpazlar",
-        text: "Apparat (CPU, RAM, Disk) — bu oshxona jihozlari. Foydalanuvchi dasturlari (Chrome, Telegram) — mehmonlar. Agar mehmonlar to'g'ridan-to'g'ri pechka oldiga yugursa, oshxona yonib ketadi! Shuning uchun OS (Kernel) — hamma resursni tartib bilan taqsimlovchi, xavfsizlikni qo'riqlovchi bosh menejer."
+        title: "Feynman Analogiyasi: Davlat Boshqaruvi va Infratuzilma",
+        text: "Kompyuterning apparati (CPU, RAM, SSD) — bu xom ashyo, yo'llar va elektr stansiyalari. Agar har bir fuqaro (dastur) elektr stansiyaga kirib simlarni o'zi ulasa, butun shahar yonib ketadi. Operatsion Tizim — bu barcha resurslarni adolatli taqsimlaydigan (Resource Allocator) va tartibni qo'riqlaydigan (Control Program) hukumat; Kernel esa 24/7 ishlaydigan bosh dispetcherlik markazidir."
       },
+      widgets: ["os_layers", "os_history"],
       sections: [
         {
-          heading: "1. OS Ta'rifi va Tizim Qatlamlari",
+          heading: "1. Operatsion Tizim Ta'rifi va 4 Ta Tizim Qatlami",
           bullets: [
-            "<strong>Operatsion Tizim (OS)</strong> — foydalanuvchi va apparat (Hardware) o'rtasidagi vositachi dastur. Uning ikkita bosh vazifasi: <em>Resurs taqsimlovchi (Resource Allocator)</em> va <em>Nazorat dasturi (Control Program)</em>.",
-            "<strong>Kernel (Yadro)</strong> — kompyuter yoqilganidan o'chguncha RAM xotirada <u>doimiy ishlab turuvchi yagona dastur</u>. Qolgan barcha narsa esa System Programs (tizim bilan keladi, lekin yadro emas), Application Programs yoki Middleware (dasturchilarga tayyor DB/grafika freymvorklari) hisoblanadi.",
-            "<strong>OS Asosiy Vazifalari:</strong> Program Execution, Resource Management (CPU, RAM, Disk, I/O), Security & Protection, User Convenience hamda Reliability (xatolarga chidamlilik)."
+            "<strong>Nima bu?</strong> Operatsion Tizim (OS) — foydalanuvchi va apparat ta'minoti (Hardware) o'rtasida turuvchi vositachi dastur. Uning ikkita rasmiy vazifasi bor: <strong>Resource Allocator</strong> (CPU vaqti, RAM, disk, I/O qurilmalarni ziddiyatsiz taqsimlash) va <strong>Control Program</strong> (dasturlarni nazorat ostida bajarib, xato va suiiste'molliklarning oldini olish).",
+            "<strong>1) Hardware (Apparat):</strong> CPU, Main Memory (RAM), I/O qurilmalar — xom hisoblash quvvatini beradi.",
+            "<strong>2) Operating System (Kernel):</strong> Kompyuter yoqilganidan o'chguncha RAM da <u>doimiy ishlab turuvchi yagona dastur</u> — bu <strong>Kernel (Yadro)</strong>. Qolgan barcha dasturlar yadro emas!",
+            "<strong>3) System Programs &amp; Middleware:</strong> OS bilan birga keladigan yordamchi dasturlar (<code>ls</code>, kompilatorlar, tarmoq utilitalari) hamda dasturchilarga tayyor servis beruvchi <strong>Middleware</strong> (ma'lumotlar bazasi, multimedia, grafika freymvorklari — masalan Android Runtime / Core Services).",
+            "<strong>4) Application Programs:</strong> Foydalanuvchi muammosini hal qiluvchi dasturlar (brauzer, kod muharriri, o'yinlar)."
           ]
         },
         {
-          heading: "2. OS Tarixi: ENIAC dan Linux va Cloud gacha",
+          heading: "2. Foydalanuvchi vs Tizim Nuqtai Nazari (User View vs System View)",
           bullets: [
-            "<strong>1940–50s (No OS & Batch):</strong> ENIAC da OS yo'q edi (perfokartalar). Keyin Batch Systems (IBM 7094) navbatdagi vazifaga avtomatik o'tib CPU bo'sh turishini kamaytirdi.",
-            "<strong>1960s (Multiprogramming):</strong> RAM da bir nechta dastur saqlanadi; bittasi I/O kutsa, CPU ikkinchisiga o'tadi (IBM OS/360).",
-            "<strong>1969 (Time-Sharing & UNIX):</strong> Ken Thompson va Dennis Ritchie Bell Labs da <strong>UNIX</strong> ni yaratdi (MULTICS ning soddaroq, modulli shakli). Portativlik va fayl ierarxiyasi bugungi Linux, macOS, Android poydevoridir.",
-            "<strong>1980s–Hozir:</strong> CP/M, MS-DOS, Mac OS -> <strong>1991-yilda Linus Torvalds</strong> ochiq kodli <strong>Linux</strong> yadrosini chiqardi (GNU/FSF GPL 'copyleft' litsenziyasi bilan birlashib dunyoni egalladi)."
+            "<strong>Shaxsiy kompyuter / Ish stansiyasi:</strong> Foydalanuvchi qulaylik, tez javob va grafika xohlaydi — bitta odam ishlatgani uchun resurs tejamkorligiga uncha qaramaydi (lekin server bilan tarmoq orqali resurs almashadi).",
+            "<strong>Shared Computer (Mainframe / Server):</strong> Yuzlab foydalanuvchi bitta serverga ulangan. OS barcha mijozlarni rozi qilish uchun CPU va RAM ni maksimal samaradorlikda bo'lishi shart.",
+            "<strong>Mobil Qurilmalar (Smartfon / Planshet):</strong> Resursi cheklangan, asosiy maqsad — <strong>foydalanish qulayligi (touch/ovoz)</strong> va <strong>batareya umrini uzaytirish</strong>.",
+            "<strong>Embedded (O'rnatilgan Tizimlar):</strong> Mashinalar, kir yuvish mashinasi, printerlarda foydalanuvchi interfeysi deyarli yo'q — dasturlar inson aralashuvisiz mustaqil ishlaydi."
           ]
         },
         {
-          heading: "3. Dual-Mode Operation & Hardware Timer (Imtihon Savoli!)",
+          heading: "3. OS Tarixi: ENIAC dan Batch, Multiprogramming, UNIX va Linux gacha",
           bullets: [
-            "OS o'zini buzuq yoki zararli dasturlardan himoyalash uchun CPU da apparat darajasida <strong>Mode Bit</strong> mavjud: <code>1 = User Mode</code> (cheklangan), <code>0 = Kernel Mode</code> (to'liq huquq).",
-            "<strong>Privileged Instructions:</strong> Xotirani tozalash, I/O qurilmalarni to'g'ridan-to'g'ri boshqarish yoki Timer o'rnatish kabi xavfli buyruqlar faqat Kernel Mode (<code>0</code>) da ruxsat etiladi. User Mode da bajarishga urinish Hardware Exception (Trap) chiqarib, dasturni to'xtatadi.",
-            "<strong>System Call:</strong> Oddiy dastur diskdan fayl o'qimoqchi bo'lsa, <code>read()</code> tizim chaqiruvini (software interrupt / trap) yuboradi -> CPU Mode Bit ni <code>0</code> ga o'giradi -> Kernel ishni bajaradi -> qaytishda yana <code>1</code> ga tiklaydi.",
-            "<strong>Hardware Timer:</strong> Biror dastur <code>while(true)</code> cheksiz siklga tushib CPU ni monopol qilib olmasligi uchun OS taymerga hisoblagich qo'yadi. Vaqt nolga tushganda Interrupt chiqib, boshqaruv OS ga qaytadi!"
+            "<strong>1940–1950s (No OS — ENIAC):</strong> OS bo'lmagan; dasturlar perfokartalarda mashina kodida yozilib, bitta dastur butun kompyuterni egallagan.",
+            "<strong>1950–1960s (Batch Processing — IBM 7094):</strong> Operator o'xshash vazifalarni to'plab bergan, OS bittasi tugashi bilan avtomatik keyingisiga o'tib CPU bo'sh qolishini (idle time) kamaytirgan.",
+            "<strong>1960s (Multiprogramming — CTSS, IBM OS/360):</strong> RAM da bir nechta dastur ushlab turiladi; bittasi disk/I/O kutganda CPU darhol ikkinchisini bajaradi — CPU bandligi keskin oshadi!",
+            "<strong>1969 (Time-Sharing &amp; UNIX):</strong> Bell Labs da <strong>Ken Thompson va Dennis Ritchie</strong> MULTICS dan soddaroq va modulli <strong>UNIX</strong> ni yaratdi. Interaktiv terminallar, CPU vaqt bo'lagi (time slice), himoyalangan foydalanuvchi hisoblari va fayl ierarxiyasi bugungi Linux, macOS, Android asosiga aylandi.",
+            "<strong>1980s–Hozir (PC, Linux &amp; Open Source):</strong> CP/M, MS-DOS (1981), Mac OS (1984), Windows. <strong>1991-yilda Linus Torvalds</strong> bepul va ochiq kodli <strong>Linux</strong> ni yaratdi. Free Software Foundation (FSF) ning <strong>GPL ('copyleft')</strong> litsenziyasi kodni ochiq o'rganish va o'zgartirish huquqini beradi (Closed-source DRM va proprietary tizimlardan farqli o'laroq)."
           ]
         }
       ],
-      widget: "dual_mode",
-      examTip: "Final Exam da tez-tez so'raladi: 'Program vs Kernel farqi' va 'User Mode dan Kernel Mode ga o'tish mexanizmi (System Call / Trap & Mode Bit = 0 -> 1)'."
+      examTip: "Imtihon uchun aniq farq: 'Kernel' bu doim RAM da ishlaydigan asosiy dastur; 'System program' OS tarkibida kelsa ham yadro ichida emas; 'Batch' da foydalanuvchi bilan jonli muloqot yo'q, 'Time-Sharing' da esa CPU tezkor almashib interaktivlik beradi."
     },
     {
-      id: "m2_architecture_storage",
+      id: "m2_dualmode_isolation",
       num: "02",
-      tag: "Lecture 1 · Apparat & Xotira",
-      title: "Kompyuter Arxitekturasi, Interruptlar, DMA va Xotira",
-      duration: "6 daqiqa",
+      tag: "L01 + W10 #1 + W12 Q8 (6 Ball!)",
+      title: "Dual-Mode (User ↔ Kernel), System Call va User-Space Driver Izolyatsiyasi",
+      duration: "9 daqiqa",
       analogy: {
-        title: "Feynman Analogiyasi: Eshik Qo'ng'irog'i (Interrupt) vs Shaxsiy Kuryer (DMA)",
-        text: "Polling (har soniya eshikni ochib 'pochta keldimi?' deb qarash) CPU vaqtini isrof qiladi. Interrupt — bu kuryer kelgandagina jiringlaydigan eshik qo'ng'irog'i! DMA esa — katta yuk mashinasini (disk blokini) CPU ga xalaqit bermay to'g'ridan-to'g'ri omborga (RAM ga) tushirib, faqat hammasi tugaganda 1 marta qo'ng'iroq qilishdir."
+        title: "Feynman Analogiyasi: Bank Mijozi vs Seyf Xonasi va Alohida Filial",
+        text: "Oddiy dastur — bank mijozi (User Mode = 1): u to'g'ridan-to'g'ri seyfga kira olmaydi, kassirga ariza (System Call) beradi. Agar drayverni ham Bank Bosh Seyfi (Kernel Mode = 0) ichiga joylasangiz, drayver bitta xato qilsa butun bank yonadi! Lekin drayverni alohida kioskka (User-Space Driver) chiqarsangiz, u buzilsa ham bank qulamaydi — faqat kioskni qayta ishga tushirasiz!"
       },
+      widgets: ["dual_mode", "driver_isolation"],
       sections: [
         {
-          heading: "1. Tizim Strukturasi, Interrupt va DMA",
+          heading: "1. Dual-Mode Operation: Apparat Darajasidagi Himoya (Mode Bit)",
           bullets: [
-            "<strong>Common Bus & Controllers:</strong> Bir yoki bir nechta CPU lar hamda qurilma kontrollerlari umumiy shina (System Bus) orqali shared RAM ga ulanadi. Har bir kontrollerning o'z <em>local buffer</em>i va OS da unga mos <strong>Device Driver</strong>i bor.",
-            "<strong>Interrupt-Driven OS:</strong> Zamonaviy OS uzilishlar asosida ishlaydi. Hardware Interrupt (klaviatura, disk tugashi) yoki Software Interrupt / Trap (0 ga bo'lish xatosi yoki System Call). CPU joriy manzilni saqlab, <em>Interrupt Service Routine (ISR)</em> ni bajaradi.",
-            "<strong>DMA (Direct Memory Access):</strong> Tezkor SSD/tarmoq kartalari har bir bayt uchun CPU ni bezovta qilmasdan, to'g'ridan-to'g'ri xotira bloklarini RAM ga ko'chiradi va blok tugaganda <u>faqat 1 ta interrupt</u> yuboradi.",
-            "<strong>Bootstrap Program:</strong> Kompyuter yoqilganda ROM/EPROM (Firmware: BIOS/UEFI) dagi boshlang'ich dastur apparatni tekshirib, Kernel ni RAM ga yuklaydi va System Daemon larni ishga tushiradi."
+            "OS o'zini va tizim komponentlarini xatoli yoki zararli dasturlardan himoyalash uchun CPU apparatida <strong>Mode Bit</strong> mavjud: <code>1 = User Mode</code> (oddiy cheklangan rejim), <code>0 = Kernel Mode</code> (to'liq vakolatli supervisor/system rejim).",
+            "<strong>Privileged Instructions (Imtiyozli buyruqlar):</strong> Xotira chegaralarini o'zgartirish, I/O portlariga to'g'ri yozish, Interrupt larni o'chirish, Hardware Timer ni sozlash — bular <u>faqat Mode Bit = 0</u> da ishlaydi. Agar User Mode dasturi ularni bajarishga urinsa, CPU buni qabul qilmaydi va Hardware Exception (Trap) chiqarib, dasturni o'ldiradi.",
+            "<strong>System Call (Tizim Chaqiruvi — W10 #1):</strong> Dastur himoyalangan faylni o'qimoqchi bo'lsa (<code>open/read</code>), to'g'ridan-to'g'ri Mode Bit ni 0 qila olmaydi (bu xavfsizlikni buzardi!). U maxsus <strong>System Call (software trap)</strong> yuboradi -> CPU avtomatik Mode Bit ni <code>1 -> 0</code> ga o'giradi -> Kernel fayl ruxsatini tekshirib o'qiydi -> qaytishda (return) Mode Bit yana <code>1</code> ga tushadi."
           ]
         },
         {
-          heading: "2. Xotira Ierarxiyasi (Storage Hierarchy) va O'lchov Birliklari",
+          heading: "2. Hardware Timer: Cheksiz Sikl (Infinite Loop) dan Himoya",
           bullets: [
-            "<strong>Tezlik-Narx-Volatillik piramidasi:</strong> 1) <em>Registers</em> (0.25–0.5 ns, CMOS, CPU ichida) -> 2) <em>Cache L1–L3</em> (0.5–25 ns, SRAM) -> 3) <em>Main Memory RAM</em> (80–250 ns, DRAM, volatile) -> 4) <em>SSD</em> (~50,000 ns = 0.05 ms, NAND Flash, non-volatile) -> 5) <em>HDD</em> (~5,000,000 ns = 5 ms, magnit disk, platters/tracks/sectors).",
-            "<strong>Muhim qoida:</strong> CPU to'g'ridan-to'g'ri murojaat qila oladigan yagona katta xotira — <strong>Main Memory (RAM)</strong>. Elektr o'chganda undagi ma'lumot yo'qoladi (<em>volatile</em>).",
-            "<strong>Caching & Coherency:</strong> Sekin diskdan olingan ma'lumot vaqtincha tez xotirada (keshda) saqlanadi. Ko'p yadroli tizimda barcha CPU keshlari bir xil yangi qiymatni ko'rishi (<em>Cache Coherency</em>) shart.",
-            "<strong>Bit, Byte, Word:</strong> 1 Byte = 8 bits; Word = CPU registrining tabiiy o'lchami (masalan, 64-bit = 8 byte). Saqlashda 1 KB = 1024 B, 1 MB = 1024^2 B, lekin <u>tarmoq tezligi bitlarda (bps, Mbps)</u> o'lchanadi!"
+            "Agar biror foydalanuvchi dasturi <code>while (true) {}</code> sikliga tushib qolsa yoki tizimga qaytishni istamasa, boshqa hech qaysi dastur navbat ololmasdan kompyuter qotib qolardi.",
+            "Yechim: OS jarayonni ishga tushirishdan oldin (privileged instruction orqali) <strong>Hardware Timer</strong> hisoblagichini o'rnatadi (masalan, 10 ms). Fizik soat har taktda hisoblagichni kamaytiradi; hisoblagich <code>0</code> ga tushganda avtomatik <strong>Timer Interrupt</strong> chiqadi va boshqaruv yana Kernel ga qaytadi!"
           ]
         },
         {
-          heading: "3. Ko'p Protsessorli va Klaster Tizimlar (SMP, NUMA, Cluster)",
+          heading: "3. W12 Mock Exam Question 8 (6 Ball!): Kernel-Mode vs User-Space Driver",
           bullets: [
-            "<strong>SMP (Symmetric Multiprocessing):</strong> Barcha CPU lar teng huquqli bo'lib, hamma vazifani bajaradi (Throughput va ishonchlilik yuqori). <strong>AMP (Asymmetric)</strong> da esa har bir CPU ga bitta maxsus vazifa beriladi (xo'jayin-ishchi).",
-            "<strong>Dual/Multi-Core & NUMA:</strong> Bitta chip ichida bir nechta hisoblash yadrosi (Core) joylashadi. NUMA (Non-Uniform Memory Access) da har bir CPU o'z mahalliy RAM siga tezroq, boshqasinikiga sekinroq murojaat qiladi.",
-            "<strong>Clustered Systems:</strong> Alohida serverlar tarmoq va umumiy SAN xotira orqali bitta tizimdek ishlaydi (<em>High Availability</em>). Asymmetric cluster da 1 tugun <em>hot-standby</em> zaxirada kutadi; Symmetric da hammasi birga ishlaydi va <em>DLM (Distributed Lock Manager)</em> to'qnashuvning oldini oladi."
+            "<strong>Savol stsenariysi:</strong> Ish stansiyasidagi audio drayver ba'zan ishdan chiqadi (crash). Muhandislar uni Kernel-Mode dan User-Space servisga ko'chirmoqchi. Farqi nimada?",
+            "<strong>Imtiyoz va Xotira Izolyatsiyasi (3 ball):</strong> <em>Kernel-Mode driver</em> yadro rejimida (<code>Mode Bit = 0</code>) butun yadro xotirasiga to'g'ridan-to'g'ri kiradi — undagi bitta pointer xatosi butun OS ni buzishi mumkin (Kernel Panic / BSOD). <em>User-Space driver</em> esa oddiy rejimda (<code>Mode Bit = 1</code>) o'zining alohida virtual xotira maydonida ishlaydi — agar u qulasa ham, xato faqat shu drayver jarayoni bilan cheklanadi (OS tirik qoladi!).",
+            "<strong>Qayta Tiklash va Ishlash Narxi (3 ball):</strong> 1) Nazoratchi jarayon (Supervisor, masalan <code>systemd</code>) user-space drayver to'xtaganini ko'rib, kompyuterni o'chirmasdan <strong>faqat drayver servisini qayta ishga tushirishi</strong> mumkin. 2) <strong>Salbiy narx (Overhead):</strong> Himoya chegarasi (protection boundary) orqali muloqot qilish qo'shimcha <strong>System Call lar, IPC (xabar/ma'lumot nusxalash) va Context Switch</strong> larni talab qiladi, bu esa to'g'ridan-to'g'ri kernel ichidagi chaqiruvdan sekinroq ishlaydi!"
           ]
         }
       ],
-      widget: "storage_dma",
-      examTip: "Table 1.1 raqamlarini eslab qoling: RAM volatile va ~100ns, SSD ~0.05ms, HDD ~5ms (HDD RAM dan minglab marta sekin!)."
+      examTip: "W12 Q8 da to'liq 6 ball olish uchun 4 ta kalit so'zni albatta yozing: (1) Kernel mode shared memory & panic risk vs User-space virtual memory isolation, (2) Supervisor restart recovery, (3) Crossing protection boundary cost: Context switches + IPC / extra data copies."
     },
     {
-      id: "m3_os_services_vm_debian",
+      id: "m3_architecture_io_dma",
       num: "03",
-      tag: "Lecture 1 + Debian Lab · Virtualizatsiya",
-      title: "OS Tuzilmalari, Virtualizatsiya va Debian Server O'rnatish",
-      duration: "7 daqiqa",
+      tag: "L01 Slides 20–37 & SmartArt · W10 #12–13",
+      title: "Von Neumann, Interruptlar, I/O Turlari, PC Saqlash va DMA",
+      duration: "8 daqiqa",
       analogy: {
-        title: "Feynman Analogiyasi: Bino Ichida Bino (VirtualBox & Hypervisor)",
-        text: "Oddiy dastur — kvartiradagi mebel. Virtual Machine (VirtualBox) esa — asosiy kompyuteringiz ichida alohida devor, alohida elektr hisoblagich va alohida kalitga ega mustaqil 'kichik xonadon' (Guest OS). Agar ichkarida Debian ni buzib qo'ysangiz ham, asosiy Windows ingizga hech narsa qilmaydi!"
+        title: "Feynman Analogiyasi: Restoran Ofitsianti (Interrupt) vs Yuk Mashinasi (DMA)",
+        text: "Sinxron I/O da ofitsiant ovqat pishguncha pechka oldida qimirlamay kutib turadi (CPU bo'sh!). Asinxron Interrupt-driven I/O da ofitsiant buyurtmani berib, boshqa mijozlarga xizmat qiladi — ovqat tayyor bo'lganda qo'ng'iroq chalinadi! DMA esa 1000 ta g'ishtni CPU qo'lida bittama-bitta tashish o'rniga, maxsus kran (DMA Controller) g'ishtlarni to'g'ridan-to'g'ri omborga (RAM ga) tushirib, tugaganda 1 marta signal berishidir."
       },
+      widgets: ["interrupt_io", "dma_race"],
       sections: [
         {
-          heading: "1. Multiprogramming vs Multitasking & Kernel Ma'lumot Tuzilmalari",
+          heading: "1. Kompyuter Tizimi Shina (Bus), Kontrollerlar va Bootstrap",
           bullets: [
-            "<strong>Multiprogramming (Batch):</strong> CPU bo'sh qolmasligi uchun bir nechta ishni navbatma-navbat bajaradi (biri disk kutsa ikkinchisiga o'tadi). <strong>Multitasking (Timesharing)</strong> esa CPU ni shu qadar tez almashtiradiki (< 1 sek), foydalanuvchi hamma dastur bilan bir vaqtda jonli muloqot qila oladi.",
-            "<strong>Process vs Program:</strong> Program — diskda yotgan passiv kod fayli; <strong>Process</strong> — RAM da ishlab turgan faol jarayon (Program Counter bilan).",
-            "<strong>I/O Subsystem 3 ta texnikasi:</strong> <em>Buffering</em> (ma'lumot ko'chishda vaqtincha saqlash), <em>Caching</em> (tez xotirada nusxa saqlash), <em>Spooling</em> (bir vazifa chiqishini boshqasining kirishiga navbatlash, masalan printer).",
-            "<strong>Protection vs Security & Kernel Data Structures:</strong> Protection (UID/GID/Privilege Escalation bilan ichki ruxsat nazorati) vs Security (tashqi hujumlardan himoya). Kernel ichida Singly/Doubly/Circular Linked List, Red-Black Balanced Tree (<code>O(lg n)</code>), Hash Map va Bitmap ishlatiladi (<code>&lt;linux/list.h&gt;</code>)."
+            "<strong>Umumiy Shina (Common System Bus):</strong> Bitta yoki ko'p CPU lar hamda barcha qurilma kontrollerlari (Disk controller, USB controller, Video adapter) umumiy shina orqali asosiy xotira (RAM) ga ulangan va xotira sikllari uchun raqobatlashadi.",
+            "<strong>Controller &amp; Device Driver:</strong> Har bir qurilma kontrollerida kichik <em>local buffer</em> (bufer xotira) va registrlar bor. OS ichida esa har bir kontroller turini tushunuvchi <strong>Device Driver</strong> yozilgan — u apparat va yadro o'rtasida yagona standart interfeys yaratadi.",
+            "<strong>Bootstrap Program (Ishga tushish):</strong> Kompyuter yoqilganda ROM/EPROM (Firmware: BIOS/UEFI) dagi boshlang'ich dastur ishga tushadi -> tizimni tekshiradi -> diskdan OS Kernel ni topib RAM ga yuklaydi -> yadro tizim xizmatlarini (<em>system daemons</em>) ishga tushiradi."
           ]
         },
         {
-          heading: "2. Virtualizatsiya, Hisoblash Muhitlari va Cloud",
+          heading: "2. Interrupt Arxitekturasi: PC va Registrlarni Saqlash (L01 SmartArt & W12 Q1c)",
           bullets: [
-            "<strong>Emulation vs Virtualization:</strong> Agar CPU arxitekturasi boshqa bo'lsa (masalan ARM da x86 ishlatish), tarjimon kerak — bu <em>Emulation</em> (eng sekin). CPU bir xil bo'lib, VMM (Hypervisor: VirtualBox, VMware) bir necha Guest OS ni bevosita ishlatsa — bu <strong>Virtualization</strong>.",
-            "<strong>Hisoblash Muhitlari:</strong> Traditional, Mobile (GPS/gyroscope/batareya tejamkorligi), Client-Server, Peer-to-Peer (hamma tugun teng), Real-Time Embedded (qat'iy vaqt cheklovi — kechiksa xato!), va <strong>Cloud Computing</strong>: <em>IaaS</em> (server/disk), <em>PaaS</em> (tayyor platforma/DB), <em>SaaS</em> (tayyor dastur)."
+            "Zamonaviy OS <strong>interrupt-driven</strong> (uzilishlar boshqaruvida) ishlaydi. Interrupt ikki xil bo'ladi: <strong>Hardware Interrupt</strong> (qurilma tayyor bo'lganda signal yuboradi) va <strong>Software Interrupt / Trap / Exception</strong> (xato, masalan 0 ga bo'lish yoki dasturning System Call so'rovi).",
+            "<strong>Interrupt kelganda CPU nima qiladi?</strong> 1) CPU bajarayotgan ishini darhol to'xtatadi; 2) Qaytib kelish uchun <strong>uzilgan buyruqning manzilini (Program Counter — PC) va CPU registrlarini</strong> saqlab qo'yadi (*L01 SmartArt 1 &amp; W10 #13 &amp; W12 Q1c!*); 3) Interrupt turini aniqlab, mos <em>Interrupt Service Routine (ISR)</em> funksiyasiga sakraydi; 4) ISR tugagach saqlangan PC va registrlarni tiklab, dasturni to'xtagan nuqtasidan davom ettiradi!"
           ]
         },
         {
-          heading: "3. Debian 13 Server (No GUI) & VirtualBox Amaliyoti",
+          heading: "3. I/O Bajarish Usullari: Synchronous vs Asynchronous & Device-Status Table",
           bullets: [
-            "<strong>Nega Text-Mode (No GUI) Server?</strong> Grafik interfeyssiz Debian Server faqat ~150 MB RAM yeydi, tez yuklanadi, hujum maydoni (attack surface) kichik va haqiqiy production serverlarda (AWS, Azure) SSH orqali CLI da boshqariladi.",
-            "<strong>VM Spetsifikatsiyasi:</strong> <code>debian-13.2.0-amd64-netinst.iso</code>, 2048 MB RAM, 2 vCPU, 20 GB Dynamically Allocated VDI, NAT tarmoq.",
-            "<strong>O'rnatishdan keyingi muhim qadamlar:</strong><br>• Tizim yangilash & Kompilyatorlar: <code>sudo apt update && sudo apt upgrade -y</code> hamda <code>sudo apt install build-essential dkms linux-headers-$(uname -r) -y</code><br>• VirtualBox Guest Additions: <code>sudo mkdir -p /mnt/cdrom && sudo mount /dev/cdrom /mnt/cdrom && sudo ./VBoxLinuxAdditions.run --nox11</code><br>• Agar <code>sudo</code> yo'q bo'lsa: <code>root</code> bo'lib <code>apt install sudo -y && usermod -aG sudo username</code><br>• Ekran o'lchami (GRUB): Boot da <code>c</code> -> <code>videoinfo</code>; so'ng <code>/etc/default/grub</code> da <code>GRUB_GFXMODE=1024x768</code> & <code>GRUB_GFXPAYLOAD_LINUX=keep</code> -> <code>sudo update-grub && sudo reboot</code>."
+            "<strong>1) Synchronous (Waiting) I/O:</strong> I/O boshlangach, CPU foydalanuvchi dasturiga boshqaruvni bermay, I/O tugaguncha <code>wait loop</code> da kutib o'tiradi. Kamchiligi: bir vaqtda faqat 1 ta I/O bajariladi, CPU bekorga band bo'ladi.",
+            "<strong>2) Asynchronous (Non-blocking) I/O:</strong> Dastur System Call bilan I/O ni boshlaydi va CPU darhol boshqa ishlarga qaytadi! OS har bir qurilma turi, manzili va holatini (Idle/Busy) maxsus <strong>Device-Status Table</strong> jadvalida kuzatib boradi. Qurilma ishini tugatgach Interrupt yuboradi va OS jadvalni yangilaydi."
+          ]
+        },
+        {
+          heading: "4. DMA (Direct Memory Access — W10 Mock #12)",
+          bullets: [
+            "<strong>Muammo:</strong> Klaviatura uchun har bir harfda (1 baytda) bitta interrupt chiqishi normal. Lekin tezkor SSD sekundiga millionlab bayt uzatganda har baytda CPU to'xtatilsa, CPU hech narsa hisoblay olmay qoladi!",
+            "<strong>Yechim (DMA):</strong> CPU kontroller ga faqat boshlang'ich manzil va hajmni beradi. Shundan so'ng <strong>DMA Controller</strong> CPU aralashuvisiz butun ma'lumot blokini to'g'ridan-to'g'ri mahalliy buferdan <strong>RAM ga ko'chiradi</strong>. Faqat butun blok ko'chib bo'lgandagina <u>atigi 1 ta Interrupt</u> beriladi!"
           ]
         }
       ],
-      widget: "boot_vm",
-      examTip: "Lab & Viva savoli: 'Nega Guest Additions o'rnatishdan oldin linux-headers-$(uname -r) va build-essential kerak?' — Chunki VirtualBox drayver modullari aynan joriy kernel versiyasi uchun kompilyatsiya qilinadi!"
+      examTip: "W10 Mock Exam #12 & #13 kaliti: DMA = controller dan RAM ga CPU nusxalashisiz blok uzatish; Context Switch & Interrupt da PC (Program Counter) va Registrlar saqlanmasligi — jarayon qaysi qatordan davom etishini yo'qotishiga olib keladi!"
     },
     {
-      id: "m4_fhs_navigation",
+      id: "m4_storage_smp_cluster",
       num: "04",
-      tag: "Seminar 01 · Part D · Fayl Tizimi",
-      title: "Linux FHS Katalog Daraxti, Absolyut vs Nisbiy Yo'l",
-      duration: "5 daqiqa",
-      analogy: {
-        title: "Feynman Analogiyasi: Bitta Katta Daraxt vs Ko'p Harfli Disklar",
-        text: "Windows har bir diskni alohida uy deb ataydi (C:\\, D:\\). Linux esa hammani bitta yagona ildiz `/` (Root) dan o'sib chiqqan daraxt shoxlariga joylaydi! Yangi USB fleshka ulasangiz ham, u shunchaki `/mnt/usb` degan shoxga 'payvand' (mount) qilinadi."
-      },
-      sections: [
-        {
-          heading: "1. Linux FHS (Filesystem Hierarchy Standard) Xaritasi",
-          bullets: [
-            "<code>/</code> <strong>(Root):</strong> Butun fayl tizimining yagona boshlanish nuqtasi.",
-            "<code>/home/&lt;user&gt;</code> (<code>~</code>): Oddiy foydalanuvchilarning shaxsiy hujjatlari va sozlamalari (masalan <code>/home/student</code>). <code>/root</code> esa faqat Administrator (superuser) ning shaxsiy uyi — <code>/</code> bilan adashtirmang!",
-            "<code>/etc</code>: Tizim konfiguratsiya fayllari (<code>/etc/passwd</code>, <code>/etc/default/grub</code>, Nginx/SSH sozlamalari).",
-            "<code>/var</code> va <code>/var/log</code>: Doimiy o'zgaruvchi ma'lumotlar, navbatlar va tizim jurnallari (<code>syslog</code>, <code>auth.log</code>).",
-            "<code>/tmp</code>: Vaqtinchalik fayllar (barcha foydalanuvchilar yozishi mumkin, qayta yuklashda tozalanadi).",
-            "<code>/bin</code> &amp; <code>/usr/bin</code>: Asosiy buyruqlar (<code>ls</code>, <code>cp</code>) va foydalanuvchi dasturlari. <code>/mnt</code>: CD-ROM yoki tashqi disklarni vaqtincha ulash nuqtasi."
-          ]
-        },
-        {
-          heading: "2. Case-Sensitivity va Navigatsiya Asoslari",
-          bullets: [
-            "<strong>Katta-kichik harf farqi (Case-Sensitive):</strong> Linux da <code>Notes.txt</code>, <code>notes.txt</code> va <code>NOTES.TXT</code> — uchta mutlaqo boshqa-boshqa fayl!",
-            "<strong>Absolyut yo'l:</strong> Har doim <code>/</code> dan boshlanadi (masalan <code>/var/log/syslog</code>) — qayerda turganingizdan qat'i nazar ishlaydi. <strong>Nisbiy yo'l:</strong> Joriy papkaga nisbatan yoziladi (<code>../Documents</code>).",
-            "<strong>Asosiy navigatsiya buyruqlari:</strong> <code>pwd</code> (men qayerdaman?), <code>cd .</code> (shu yer), <code>cd ..</code> (1 pog'ona yuqoriga), <code>cd ~</code> (uyga), <code>cd -</code> (oldingi turgan papkaga sakrash!).",
-            "<strong>Yordam olish (Manual):</strong> <code>man &lt;buyruq&gt;</code> ichida <code>/qidiruv</code> bilan izlash, <code>n</code> bilan keyingi natija, <code>q</code> bilan chiqish; tezkor qisqacha ma'lumot uchun <code>&lt;buyruq&gt; --help</code>."
-          ]
-        }
-      ],
-      widget: "fhs_explorer",
-      examTip: "Imtihon tuzog'i: `/root` — root foydalanuvchining uy papkasi; `/` — esa eng yuqori Root katalog. Ikkalasini hech qachon aralashtirmang!"
-    },
-    {
-      id: "m5_lsl_inodes_links",
-      num: "05",
-      tag: "Seminar 01 · Part E & Task 4 · Yadro Siri",
-      title: "ls -l Anatomiyasi, Inodelar va Hard vs Soft Linklar",
+      tag: "L01 Slides 29–35, 50–74",
+      title: "Xotira Ierarxiyasi, Keshlash, SMP/NUMA va Hisoblash Muhitlari",
       duration: "7 daqiqa",
       analogy: {
-        title: "Feynman Analogiyasi: Kitob Raqami (Inode) vs Yorliq (Symlink)",
-        text: "Kutubxonada kitobning o'zi bitta javonda yotibdi (Inode #4821). <strong>Hard Link</strong> — bu katalogdagi ikkinchi bir xil indeks kartochkasi (ikkalasi ham to'g'ri #4821 javonga olib boradi; bittasini yirtsangiz ham kitob turaveradi!). <strong>Soft Link</strong> esa — birinchi kartochkaga 'falon nomli kartochkaga qarang' deb yozilgan eslatma. Agar asl kartochka yo'qolsa, eslatma havoda muallaq qoladi (Broken Link)!"
+        title: "Feynman Analogiyasi: Ish Stoli, Shkaf va Kutubxona Ombori",
+        text: "Qo'lingizdagi daftar (Registers) — eng tez, lekin atigi 1 varaq sig'adi. Ish stolingiz (L1–L3 Cache) — tezkor, bir necha daftar qo'yasiz. Xonadagi shkaf (RAM) — katta va qulay, ammo elektr o'chsa (tizim yopilsa) stoldagi qog'ozlar supuriladi (volatile). Shahar arxivi (SSD/HDD) — ulkan va doimiy, lekin borib kelish uzoq vaqt oladi."
       },
+      widgets: ["storage_pyramid", "smp_cluster"],
       sections: [
         {
-          heading: "1. ls -l Chiqishining 7 ta Maydoni va Saralash",
+          heading: "1. Saqlash Birliklari (Bit/Byte/Word) va 5 Qatlamli Xotira Ierarxiyasi",
           bullets: [
-            "Muhim bayroqlar: <code>ls -la</code> (yashirin <code>.</code> fayllar bilan), <code>ls -lh</code> (KB/MB formatda), <code>ls -lt</code> (vaqt bo'yicha), <code>ls -ltr</code> (eng yangisi eng pastda!), <code>ls -lhS</code> (hajm bo'yicha eng kattadan kichikka).",
-            "<code>drwx------ 2 dm dm 4096 May 8 2025 Downloads</code> satri 7 qismdan iborat: <strong>1)</strong> Turi va Ruxsatlar (<code>d</code> papka, <code>-</code> fayl, <code>l</code> symlink + <code>rwx</code> 3 guruh: User/Group/Others), <strong>2)</strong> Hard linklar soni, <strong>3)</strong> Egasi, <strong>4)</strong> Guruh, <strong>5)</strong> Hajmi (bayt), <strong>6)</strong> O'zgartirilgan sana, <strong>7)</strong> Nomi."
+            "<strong>O'lchov birliklari:</strong> Eng kichik birlik = <strong>bit</strong> (<code>0</code> yoki <code>1</code>). <strong>1 Byte = 8 bits</strong> (CPU ko'pincha baytlar bilan ishlaydi). <strong>Word</strong> = arxitekturaning tabiiy ma'lumot birligi (64-bit CPU da 1 word = 64 bit = 8 bayt). Saqlashda: 1 KB = <code>1,024 B</code>, MB = <code>1024^2</code>, GB = <code>1024^3</code>, TB = <code>1024^4</code>, PB = <code>1024^5</code>. <u>Istisno:</u> Tarmoq tezligi bitlarda (<code>bps / Mbps</code>) beriladi!",
+            "<strong>5 ta Asosiy Qatlam (Tezlik ↓ Narx ↓ Hajm ↑):</strong><br>1) <em>Registers:</em> 0.25–0.5 ns, CMOS, ~KB, Kompilyator boshqaradi.<br>2) <em>Cache (L1–L3):</em> 0.5–25 ns, SRAM, ~MB, Apparat boshqaradi.<br>3) <em>Main Memory (RAM):</em> 80–250 ns, DRAM, ~GB, OS boshqaradi (<strong>volatile</strong> — elektr o'chsa o'chadi; CPU bevosita o'qiydigan yagona katta xotira!).<br>4) <em>SSD:</em> ~50,000 ns (0.05 ms), NAND Flash, ~TB, <strong>non-volatile</strong>.<br>5) <em>HDD:</em> ~5,000,000 ns (5 ms), magnit plastinalar (tracks/sectors), ~TB — RAM dan ~50,000 marta sekin!"
           ]
         },
         {
-          heading: "2. Inode Nima va Qanday Ishlaydi?",
+          heading: "2. Caching, Data 'A' Migratsiyasi va Cache Coherency",
           bullets: [
-            "Linux da faylning nomi va uning ichidagi ma'lumot <strong>alohida</strong> saqlanadi! Papka (Directory) — bu shunchaki <code>[Fayl Nomi -> Inode #]</code> juftliklari jadvalidir.",
-            "<strong>Inode (Index Node)</strong> faylning barcha metama'lumotlarini (ruxsatlar, UID/GID, hajm, vaqt, <em>link count</em> va disk bloklariga pointerlar) saqlaydi. Inode raqamini <code>ls -i</code> yoki <code>stat fayl</code> bilan ko'rasiz."
+            "<strong>Caching Tamoyili:</strong> Ma'lumot sekin xotiradan vaqtincha tez xotiraga ko'chiriladi. Dastur so'raganda avval kesh tekshiriladi: bor bo'lsa (<em>Cache Hit</em>) — darhol olinadi; yo'q bo'lsa (<em>Cache Miss</em>) — pastdan keshga ko'chirib olinadi. RAM ham disk uchun kesh vazifasini bajaradi!",
+            "<strong>Data Migration &amp; Coherency:</strong> Masalan <code>A = A + 1</code> bajarilganda, <code>A</code> diskdan RAM -> Cache -> CPU Register ga ko'chadi va o'zgaradi. Ko'p yadroli (Multiprocessor) tizimda agar CPU-1 o'z keshida <code>A</code> ni o'zgartirsa, CPU-2 keshidagi eski qiymat bilan to'qnashmaslik uchun apparat darajasida <strong>Cache Coherency</strong> (barcha yadrolar eng yangi qiymatni ko'rishi) ta'minlanishi shart!"
           ]
         },
         {
-          heading: "3. Hard Link (ln) vs Symbolic / Soft Link (ln -s)",
+          heading: "3. Ko'p Protsessorli Tizimlar (SMP vs AMP, NUMA) va Klasterlar",
           bullets: [
-            "<strong>Hard Link (<code>ln original hard</code>):</strong> Xuddi o'sha Inode # ga ikkinchi nom beradi (<code>Link Count = 2</code>). <code>rm original</code> qilsangiz ham, Link Count <code>1</code> ga tushadi xolos — <u>ma'lumot o'chmaydi!</u> Diskdan faqat Link Count = <code>0</code> bo'lgandagina o'chadi. Cheklovi: papkalarga va boshqa disk/partitionlarga qo'yib bo'lmaydi.",
-            "<strong>Soft / Symbolic Link (<code>ln -s original soft</code>):</strong> Yangi Inode raqami bilan <code>l</code> turidagi kichik fayl yaratadi va ichida faqat asl fayl <em>yo'li (matn)</em> ni saqlaydi. Agar <code>original</code> o'chirilsa, symlink <strong>Broken / Dangling Link</strong> ga aylanadi (<code>cat soft</code> -> <em>No such file or directory</em>). Papkalar va turli disklar aro bemalol ishlaydi!"
+            "<strong>Multiprocessor Afzalliklari:</strong> 1) Yuqori o'tkazuvchanlik (Throughput), 2) Iqtisodiy samaradorlik (Economy of scale — umumiy RAM/disk ulashish), 3) Ishonchlilik (<em>Graceful degradation</em> — 1 CPU ishdan chiqsa qolganlari sekinroq bo'lsa ham ishlashda davom etadi).",
+            "<strong>AMP vs SMP:</strong> <em>Asymmetric Multiprocessing (AMP)</em> — xo'jayin-ishchi modeli, har bir CPU ga bitta maxsus vazifa yuklanadi. <em>Symmetric Multiprocessing (SMP)</em> — barcha CPU lar teng huquqli bo'lib, hamma vazifani bajaradi (Linux/Windows shu usulda!). <strong>Multi-core</strong> = bitta chipda ko'p yadro. <strong>NUMA</strong> da CPU o'z mahalliy RAM siga boshqa CPU RAM idan tezroq kiradi.",
+            "<strong>Clustered Systems:</strong> Alohida kompyuterlar SAN tarmoq diskini bo'lishib <em>High Availability</em> beradi. <em>Asymmetric cluster</em> da 1 server faol, 2-si <strong>hot-standby</strong> zaxirada kutadi; <em>Symmetric</em> da hammasi birga ishlaydi va umumiy faylga urilmaslik uchun <strong>Distributed Lock Manager (DLM)</strong> ishlatiladi.",
+            "<strong>Cloud Computing:</strong> Public, Private, Hybrid bulutlar; 3 xizmat modeli: <strong>SaaS</strong> (tayyor dastur, masalan Google Docs), <strong>PaaS</strong> (tayyor platforma/DB), <strong>IaaS</strong> (virtual serverlar va disklar, AWS EC2)."
           ]
         }
       ],
-      widget: "inode_links",
-      examTip: "Seminar Task 4 klassik test: `ln a b` so'ng `ln -s a c` qilib `rm a` bajarganda `cat b` ishlaydi (sababi bir xil Inode, link count=1), lekin `cat c` xato beradi!"
+      examTip: "Har doim farqlang: RAM volatile (~100 ns) va CPU to'g'ridan-to'g'ri murojaat qiladigan yagona katta xotira; HDD esa ~5 ms va magnit trek/sektorlardan iborat. SMP da barcha CPU teng, AMP da har birida alohida vazifa bor."
     },
     {
-      id: "m6_crud_log_viewers",
+      id: "m5_process_threads_debian",
+      num: "05",
+      tag: "L01 + Debian Lab · W10 #2, #3, #14, #36 & W12 Q1, Q3",
+      title: "Jarayonlar, Threadlar, Concurrency vs Parallelism va Debian VM",
+      duration: "8 daqiqa",
+      analogy: {
+        title: "Feynman Analogiyasi: Oshpazlar Guruhi (Threads) vs Alohida Oshxonalar (Processes)",
+        text: "Dastur (Program) — qog'ozdagi retsept (passiv). Jarayon (Process) — retsept asosida ovqat pishirayotgan alohida oshxona (o'z devori, xom ashyosi va jihozi bor; bittasi yonsa boshqasi buzilmaydi!). Threadlar esa bitta oshxona ichidagi bir nechta oshpazlar: ular muzlatgich va qozonni (Code, Global Data, Heap, Open Files) bo'lishadi, lekin har birining qo'lidagi pichoq va retseptdagi qaysi qadamda turgani (Stack va Register/PC) ALOHIDA!"
+      },
+      widgets: ["thread_memory", "boot_vm"],
+      sections: [
+        {
+          heading: "1. Multiprogramming vs Multitasking & Jarayon Holatlari (W10 #2 & W12 Q1)",
+          bullets: [
+            "<strong>Program vs Process:</strong> Program — diskda yotgan passiv bajariluvchi fayl. <strong>Process</strong> — RAM da faol bajarilayotgan dastur birligi; unga CPU, xotira, ochiq fayllar va kelgusi buyruq manzilini ko'rsatuvchi <strong>Program Counter (PC)</strong> kerak.",
+            "<strong>W10 #2 &amp; W12 Q1 Holat O'tishlari (State Transitions):</strong><br>• Jarayon disk/tarmoq I/O so'rasa va darhol tugamasa: <strong>Running → Waiting (Blocked)</strong>.<br>• Time-sharing tizimda vaqt kvanti (time quantum) tugasa: <strong>Running → Ready</strong> (pre-emptive scheduling, W12 Sec A #3!).<br>• I/O/tarmoq operatsiyasi tugagach: <strong>Waiting → Ready</strong> (darhol CPU ga emas, Ready navbatiga — chunki CPU ni <strong>Dispatcher / Scheduler</strong> tanlaydi!).<br>• Tayyor jarayon tanlanganda: <strong>Ready → Running</strong>."
+          ]
+        },
+        {
+          heading: "2. Threadlar va Concurrency vs Parallelism (W10 #3, #14 & W12 Sec A #2, Q3)",
+          bullets: [
+            "<strong>Bitta Jarayon Ichidagi Threadlar Nimani Almashadi? (W12 Q3 &amp; W10 #3):</strong><br>• <strong>UMUMIY (Shared):</strong> Dastur kodi (Executable Code/Text), Global o'zgaruvchilar (Data), Dinamik xotira (Heap) va ochiq fayllar jadvali (Open-file table).<br>• <strong>ALOHIDA (Private per thread):</strong> Har bir threadning o'z <strong>Stack</strong> i (mahalliy o'zgaruvchilar va funksiya chaqiruvlari uchun) hamda o'z <strong>Register konteksti va Program Counter (PC)</strong> i bo'ladi! (<em>W12 Sec A #2: Yes — ikkita thread har xil stack ga ega bo'la oladi!</em>).",
+            "<strong>Alohida Process vs Thread Afzalligi (W12 Q3c):</strong> Agar ishchi (worker) alohida <em>Process</em> da yursa va qulasa (crash), asosiy dastur omon qoladi (xotira izolyatsiyasi). Lekin natijani orqaga uzatish uchun IPC/Serializatsiya kerak bo'lgani uchun sekinroq/qimmatroq bo'ladi!",
+            "<strong>Concurrency vs Parallelism (W10 #14):</strong> <em>Concurrency</em> — bitta CPU yadrosida ikki threadni tez-tez navbatlashib (interleaving) bajarish, shunda ikkalasi bir vaqtda ilgarilab borayotgandek ko'rinadi. <em>Parallelism</em> — ko'p yadroli CPU da ikki ko'rsatmaning aynan bir soniyada jismonan yonma-yon bajarilishi."
+          ]
+        },
+        {
+          heading: "3. I/O Subtizimi, Kernel Tuzilmalari, Virtualizatsiya va Debian 13 Server Lab",
+          bullets: [
+            "<strong>I/O Subtizimi 3 ta tushunchasi:</strong> <em>Buffering</em> (uzatishda vaqtincha yig'ish), <em>Caching</em> (tez xotirada nusxa ushlash), <em>Spooling</em> (sekin qurilma, masalan printer uchun navbat yozish).",
+            "<strong>Kernel Ma'lumot Tuzilmalari (`&lt;linux/list.h&gt;`):</strong> Singly/Doubly/Circular Linked List, Binary Search Tree &amp; Red-Black Balanced Tree (<code>O(lg n)</code>), Hash Map (O(1) izlash), Bitmap (<code>n</code> ta resurs band/bo'sh holatini bitlarda saqlash).",
+            "<strong>Virtualization vs Emulation:</strong> Boshqa CPU arxitekturasini tarjima qilish = <em>Emulation</em> (sekin). Bir xil x86 CPU da VMM (Hypervisor: VirtualBox) orqali Guest OS ni to'g'ridan-to'g'ri yurgizish = <em>Virtualization</em>.",
+            "<strong>Debian 13 Server (No GUI) Lab (W10 #36!):</strong> <code>debian-13.2.0-amd64-netinst.iso</code>, 2 GB RAM, 2 vCPU, 20 GB VDI, NAT.<br>• Paket ro'yxatini yangilash: <code>sudo apt update</code>; Paket o'rnatish (W10 #36): <code>sudo apt install build-essential dkms linux-headers-$(uname -r)</code>.<br>• Guest Additions ISO: <code>sudo mkdir -p /mnt/cdrom && sudo mount /dev/cdrom /mnt/cdrom && sudo ./VBoxLinuxAdditions.run --nox11</code>.<br>• Agar <code>sudo</code> yo'q bo'lsa: <code>apt install sudo -y && usermod -aG sudo &lt;user&gt;</code>; GRUB ekran o'lchami: <code>GRUB_GFXMODE=1024x768</code> + <code>sudo update-grub</code>."
+          ]
+        }
+      ],
+      examTip: "Imtihonlarda doimiy tushadi: Threadlar Code/Globals/Open-files ni BO'LISHADI, Stack va Registers/PC esa HAR BIRIDA ALOHIDA! `sudo apt update` faqat ro'yxatni yangilaydi, o'rnatish uchun `sudo apt install ...` ishlatiladi."
+    },
+    {
+      id: "m6_fhs_permissions",
       num: "06",
-      tag: "Seminar 01 · Part E & F · Fayl & Loglar",
-      title: "Fayl Boshqaruvi va Katta Loglarni Tahlil Qilish",
-      duration: "5 daqiqa",
+      tag: "S01 Part D + W10 #34 + W12 Sec A #6 & Q9 (6 Ball!)",
+      title: "Linux FHS Katalog Daraxti va Fayl/Katalog Ruxsatlari (r, w, x)",
+      duration: "8 daqiqa",
       analogy: {
-        title: "Feynman Analogiyasi: Butun Kitobni Stolda Ochish vs Sahifalab O'qish",
-        text: "10 GB lik server logini <code>cat</code> bilan ochish — bu 10,000 sahifali kitobni bir soniyada stolga sochib yuborish (terminal qotib qoladi!). <code>less</code> esa faqat ko'zingiz tushgan 1 ta sahifani ochadi. <code>tail -F</code> esa oxirgi sahifada turib, yangi yozilgan qatorlarni jonli ravishda kuzatib turadi."
+        title: "Feynman Analogiyasi: Xona Eshigi (Directory) vs Xonadagi Kitob (File)",
+        text: "Katalog — bu hujjatlar turadigan xona. Fayl esa — stol ustidagi kitob. Kitobni o'qish uchun (File `r`) avval xonaga kirish kaliti (Directory `x`) kerak! Kitobni stol ustidan olib tashlab axlatga otish (`rm`) esa kitobning o'ziga emas, xona inventariga o'zgartirish kiritishdir — shuning uchun faylni o'chirishga ruxsat Faylda emas, XONANING `w` (Directory write) ruxsatida turadi!"
       },
+      widgets: ["fhs_explorer", "permissions_lab"],
       sections: [
         {
-          heading: "1. Fayl va Katalog Boshqaruvi (CRUD & Xavfsizlik)",
+          heading: "1. Linux FHS (Filesystem Hierarchy Standard) va Navigatsiya",
           bullets: [
-            "<code>mkdir -p a/b/c</code> — bir yo'la ichma-ich papkalarni xatosiz yaratish. <code>rmdir</code> — faqat <strong>bo'sh</strong> papkani o'chiradi.",
-            "<code>touch file</code> — bo'sh fayl yaratadi yoki mavjud faylning vaqtini yangilaydi; <code>touch -d '2024-01-01' file</code> — aniq sana qo'yadi (<code>find -mtime</code> testlari uchun!).",
-            "<code>cat &gt; f.txt</code> — eski tarkibni <strong>tozalab ustidan yozadi</strong> (overwrite), <code>cat &gt;&gt; f.txt</code> esa <strong>oxiriga qo'shadi</strong> (append). (Yozishni tugatish: <code>Ctrl+D</code>).",
-            "<code>cp -r src dest</code> (papkani nusxalashda <code>-r</code> shart), <code>mv old new</code> (ham ko'chiradi, ham nom o'zgartiradi). Himoya uchun <code>-i</code> (interactive: ustidan yozish/o'chirishdan oldin so'raydi). <code>rm -rf</code> — qaytarib bo'lmaydigan eng xavfli buyruq!"
+            "Windows dagi <code>C:\\</code>, <code>D:\\</code> o'rniga Linux da yagona ildiz <code>/</code> (Root) mavjud. Barcha papka va fayl nomlari <strong>Case-Sensitive</strong> (<code>Test.txt</code> va <code>test.txt</code> — har xil fayl!).",
+            "<strong>Muhim Kataloglar:</strong> <code>/</code> (Root ildiz) | <code>/home/&lt;user&gt;</code> (<code>~</code> oddiy foydalanuvchi uyi) | <code>/root</code> (Admin uyi — <code>/</code> emas!) | <code>/etc</code> (tizim konfiguratsiyalari: <code>passwd, fstab, default/grub</code>) | <code>/var/log</code> (server va kernel loglari: <code>syslog, auth.log</code>) | <code>/tmp</code> (hamma yoza oladigan vaqtinchalik joy) | <code>/bin &amp; /usr/bin</code> (buyruqlar) | <code>/mnt</code> (CD-ROM/disk ulash nuqtasi).",
+            "<strong>Yo'llar va Navigatsiya:</strong> <em>Absolyut yo'l</em> <code>/</code> dan boshlanadi (<code>/var/log/syslog</code>); <em>Nisbiy yo'l</em> joriy joyga tayanadi (<code>../docs</code>). Buyruqlar: <code>pwd</code>, <code>cd .</code> (shu yer), <code>cd ..</code> (yuqoriga), <code>cd ~</code> (uyga), <code>cd -</code> (oldingi katalogga qaytish!), <code>man &lt;cmd&gt;</code> (<code>/qidiruv</code>, <code>n</code>, <code>q</code>)."
           ]
         },
         {
-          heading: "2. Log Ko'rish: head, tail -F, more, less va wc",
+          heading: "2. Fayl vs Katalog Ruxsatlari (r, w, x) — W12 Sec A #6 & Question 9 (6 Ball!)",
           bullets: [
-            "<code>head -n 10 file</code> — boshidan 10 qator; <code>tail -n 20 file</code> — oxiridan 20 qator.",
-            "<code>tail -f</code> vs <code>tail -F</code>: <code>-f</code> fayl deskriptori/inode ni kuzatadi; <code>-F</code> esa (<code>--follow=name --retry</code>) fayl nomi bo'yicha kuzatadi — log fayl aylantirilib (log rotation) yangisi yaratilganda ham uzilmay davom etadi!",
-            "<code>less</code> (<code>more</code> dan ustun, faylni to'liq RAM ga yuklamaydi): <code>Space / b</code> (oldinga/orqaga), <code>&lt; / &gt;</code> (boshi/oxiri), <code>/so'z</code> (pastga izlash), <code>?so'z</code> (tepaga izlash), <code>n</code> (keyingi topilma), <code>Shift+F</code> (jonli tail rejimi!), <code>q</code> (chiqish).",
-            "<code>wc</code> (Word Count): <code>wc -l</code> (qatorlar soni), <code>-w</code> (so'zlar), <code>-c</code> (baytlar)."
+            "Har bir fayl/katalogda 3 ta toifa uchun ruxsatlar bor: <strong>Owner (u)</strong>, <strong>Group (g)</strong>, <strong>Others (o)</strong>. Har toifada 3 bit: <code>r</code> (4 = Read), <code>w</code> (2 = Write), <code>x</code> (1 = Execute).",
+            "<strong>ODDIY FAYLDA nimani anglatadi?</strong><br>• <code>r</code> — fayl matnini o'qish (<code>cat</code>, <code>less</code>). <em>W12 Sec A #6:</em> Read ruxsati avtomatik ravishda tahrirlash (<code>w</code>) ruxsatini BERMAYDI!<br>• <code>w</code> — fayl tarkibini o'zgartirish (edit).<br>• <code>x</code> — faylni dastur sifatida ishga tushirish. <strong>MUHIM (W12 Q9b!):</strong> Oddiy <u>shell skript</u> ni yo'li bilan ishga tushirish uchun <strong>BOTH <code>r</code> va <code>x</code></strong> (<code>r-x = 5</code>) shart, chunki shell avval skript qatorlarini <em>o'qishi</em>, kernel esa <code>x</code> ni ruxsat berishi kerak!",
+            "<strong>KATALOGDA (Directory) nimani anglatadi? (W12 Q9a!):</strong><br>• <code>r</code> — katalog ichidagi fayllar nomini o'qish (<code>ls</code>).<br>• <code>x</code> — katalog ichidan o'tish (traverse / <code>cd</code> qilish va nom orqali inode ga yetib borish).<br>• <code>w</code> — katalog jadvaliga <u>yangi fayl qo'shish, nomini o'zgartirish yoki faylni O'CHIRISH (<code>rm</code> / unlink)</u>!",
+            "<strong>W12 Question 9c (2 ballik oltin qoida):</strong> Agar guruh (<code>labteam</code>) katalogda <code>r-x</code> va skriptda <code>r-x</code> ruxsatiga ega bo'lsa, ular katalogni ko'radi va skriptni ishga tushiradi, lekin skriptni o'chira/almashtira olmaydi — chunki o'chirish uchun <strong>katalogning o'zida <code>w</code> bit</strong> kerak!"
           ]
         }
       ],
-      widget: "log_stream",
-      examTip: "CLI tuzog'i: `>` faylni to'liq o'chirib ustidan yozadi, `>>` oxiriga qo'shadi. Log tahlilida `less` ichida `Shift+F` bosish `tail -f` rejimiga o'tkazadi!"
+      examTip: "W12 Mock Q9 to'liq javobi: Directory group bits = `r-x` (`r` list uchun, `x` traverse uchun; `w` yo'q!). Script group bits = `r-x` (`r` interpreter o'qishi uchun, `x` ishga tushirish uchun). O'chira olmaslik sababi: unlink/replace operatsiyasi katalogda `w` talab qiladi!"
     },
     {
-      id: "m7_find_jobs_safety",
+      id: "m7_inodes_links_logs",
       num: "07",
-      tag: "Seminar 01 · Part G & H · Qidiruv & Fon",
-      title: "find Bilan Chuqur Qidiruv, Xavfsizlik va Fon Jarayonlari",
-      duration: "6 daqiqa",
+      tag: "Seminar 01 · Part E & F & Task 4",
+      title: "ls -l, Inodelar, Hard vs Soft Linklar va Log Tahlili (less, tail -F)",
+      duration: "8 daqiqa",
       analogy: {
-        title: "Feynman Analogiyasi: Xavfsizlik Qulfi — Avval Ko'r (-ls), Keyin Kes (-delete)",
-        text: "<code>find</code> — butun binodagi har bir tortmani tintib chiqadigan robot-detektiv. Agar unga birdan 'topgan hamma narsangni yoqib yubor (<code>-delete</code>)' desangiz, bitta noto'g'ri shart tufayli butun tizimni o'chirib qo'yishingiz mumkin! Shu bois Professional qoida: avval <code>-ls</code> bilan ro'yxatini ko'r!"
+        title: "Feynman Analogiyasi: Kutubxona Javon Raqami (Inode) vs Qog'oz Eslatma (Symlink)",
+        text: "Kutubxona omborida noyob kitob bitta javonda yotibdi (Inode #4821). <strong>Hard Link</strong> — bu katalogda o'sha javon #4821 ga to'g'ridan-to'g'ri yo'llovchi ikkinchi bir xil indeks kartochkasi; birinchisini yirtsangiz ham kitob saqlanadi! <strong>Soft Link</strong> esa 'falon nomli kartochkaga qarang' degan ko'rsatma. Asl kartochka yo'qolsa, soft link havoda osilib qoladi (Broken Link)!"
       },
+      widgets: ["inode_links", "log_stream"],
       sections: [
         {
-          heading: "1. find Sintaksisi va Asosiy Filtrlar",
+          heading: "1. ls -l 7-Ustuni, Inode Tuzilishi va Hard vs Soft Linklar",
           bullets: [
-            "Umumiy qolip: <code>find &lt;qayerdan&gt; &lt;shartlar&gt; &lt;amal&gt;</code>. Masalan: <code>find /var/log -name '*.log'</code>.",
-            "<strong>Nom &amp; Tur:</strong> <code>-name</code> (harfga sezgir; <u>albatta qo'shtirnoq ichida</u> yozing, aks holda Bash avval kengaytirib yuboradi!), <code>-iname</code> (katta-kichik farqsiz), <code>-type f</code> (fayl), <code>-type d</code> (katalog), <code>-type l</code> (symlink).",
-            "<strong>Hajm &amp; Xatolarni yashirish:</strong> <code>find / -size +100M 2&gt;/dev/null</code>. Bu yerda <code>+</code> katta, <code>-</code> kichik; <code>2&gt;/dev/null</code> esa ruxsat yo'q papkalar chiqaradigan 'Permission denied' xatolarini axlat qutisiga tashlaydi.",
-            "<strong>Vaqt (-mtime):</strong> <code>-mtime -7</code> (oxirgi 7 kun ichida o'zgargan yangi fayllar), <code>-mtime +7</code> (7 kundan oldin o'zgargan eski fayllar), <code>-mtime 7</code> (aynan 7 kun oldin).",
-            "<strong>Mantiq va Egasi:</strong> <code>-user talaba</code>, <code>-o</code> (OR), <code>!</code> (NOT)."
+            "<code>ls</code> bayroqlari: <code>-la</code> (yashirin <code>.bashrc</code> lar), <code>-lh</code> (KB/MB), <code>-ltr</code> (eng yangi fayl eng pastda), <code>-lhS</code> (hajm bo'yicha kattadan kichikka), <code>-i</code> (inode raqami).",
+            "<strong>Inode (Index Node):</strong> Linux fayl nomini ma'lumot ichida saqlamaydi! Katalog shunchaki <code>[Nomi → Inode #]</code> jadvalidir. Haqiqiy metama'lumot (ruxsatlar, UID/GID, hajm, sana, <em>link count</em> va disk blok manzillari) <strong>Inode</strong> da turadi.",
+            "<strong>Hard Link (<code>ln orig hard</code>):</strong> Xuddi o'sha Inode # ga yangi nom qo'shadi (<code>Link Count = 2</code>). <code>rm orig</code> qilinsa ham fayl o'chmaydi — Link Count <code>1</code> bo'ladi; ma'lumot diskdan faqat <strong>Link Count = 0</strong> bo'lgandagina tozalanadi. Cheklovi: papkalarga va turli partitionlarga qo'yib bo'lmaydi.",
+            "<strong>Soft / Symbolic Link (<code>ln -s orig soft</code>):</strong> Yangi Inode bilan <code>l</code> turidagi kichik fayl yaratadi va ichida faqat <em>matnli manzil</em> ni saqlaydi. Asl fayl o'chirilsa <strong>Dangling / Broken Link</strong> ga aylanadi. Kataloglar va partitionlar aro ishlaydi!"
           ]
         },
         {
-          heading: "2. Xavfsiz O'chirish (-ls, -exec) va Background Execution",
+          heading: "2. Fayl Boshqaruvi (CRUD) va Katta Loglarni Ko'rish",
           bullets: [
-            "<strong>Majburiy Qoida:</strong> Hech qachon <code>-delete</code> ni tekshirmasdan ishlatmang! Avval <code>find . -name '*.tmp' -ls</code> (yoki <code>-print</code>) bajaring, ro'yxat to'g'riligiga ishonch hosil qilgachgina <code>-delete</code> yoki xavfsizroq <code>-exec rm -i {} \\;</code> qo'llang.",
-            "<strong><code>-exec ... {} \\;</code> nimani anglatadi?</strong> <code>{}</code> — find topgan har bir fayl yo'li o'rniga qo'yiladigan placeholder; <code>\\;</code> — esa <code>-exec</code> buyrug'i tugaganini Bash ga emas, <code>find</code> ga bildiruvchi belgi.",
-            "<strong>Background Execution (Part H):</strong> Buyruq oxiriga <code>&amp;</code> qo'yilsa u fonda ishlaydi (masalan <code>tail -F /var/log/syslog &amp;</code>). <code>jobs</code> — fondagi ishlarni (<code>[1] Running</code>) ko'rsatadi; <code>kill %1</code> (yoki <code>kill PID</code>) — fon jarayonini to'xtatadi."
+            "<code>mkdir -p a/b/c</code> (ichma-ich papkalar), <code>rmdir</code> (faqat bo'sh papka), <code>touch -d '2024-01-01' f</code> (vaqt tamg'asini o'rnatish). <code>cat &gt; f</code> (ustidan yozish) vs <code>cat &gt;&gt; f</code> (oxiriga qo'shish!). <code>cp -r</code>, <code>mv</code> (ko'chirish/qayta nomlash), <code>-i</code> (so'rab tasdiqlash himoyasi).",
+            "<strong>Katta Loglarda Xavfsiz O'qish:</strong> <code>cat</code> 5 GB faylni ekranga otib RAM/terminalni qotiradi! O'rniga: <code>head -n 10</code> (boshi), <code>tail -n 20</code> (oxiri), <code>tail -f</code> (inode bo'yicha kuzatish) vs <code>tail -F</code> (nom bo'yicha kuzatish — log rotation dan keyin ham uzilmaydi!).",
+            "<strong><code>less</code> vs <code>more</code>:</strong> <code>less</code> faylni to'liq RAM ga yuklamaydi (lazy paging): <code>Space/b</code>, <code>&lt;/&gt;</code> (boshi/oxiri), <code>/so'z</code> (pastga qidiruv), <code>?so'z</code> (tepaga), <code>n</code> (keyingi), <code>Shift+F</code> (jonli tail), <code>q</code> (chiqish). <code>wc -l/-w/-c</code> — qator, so'z va bayt sanash."
           ]
         }
       ],
-      widget: "find_timeline",
-      examTip: "Seminar Security Rule: `find` da `-name \"*.log\"` ni qo'shtirnoqsiz yozish (wildcard expansion) va `-delete` ni `-ls` siz ishlatish — Week 1 dagi 2 ta eng katta xato!"
+      examTip: "Seminar Task 4 klassik test: `ln a b` + `ln -s a c` -> `rm a` dan keyin `cat b` ishlaydi (Inode tirik, Links=1), `cat c` esa 'No such file or directory' beradi!"
+    },
+    {
+      id: "m8_find_jobs_mockcheck",
+      num: "08",
+      tag: "Seminar 01 Part G & H + W10/W12 Mock Tayyorgarlik",
+      title: "find Chuqur Qidiruv, Xavfsizlik, Background Jobs & Imtihon Testi",
+      duration: "8 daqiqa",
+      analogy: {
+        title: "Feynman Analogiyasi: Avval Ko'z Bilan Ko'r (-ls), Keyin Qaychi Ishlat (-delete)",
+        text: "<code>find</code> — butun fayl daraxtining har bir burchagiga kirib chiquvchi robot. Agar shartni sal xato yozib darrov <code>-delete</code> qo'shsangiz, robot muhim fayllarni ham o'chirib yuboradi! Shuning uchun xavfsizlik qoidasi: birinchi marta <code>-ls</code> bilan natijani ko'zdan kechiring, keyin <code>-exec rm -i {} \\;</code> yoki <code>-delete</code> bajaring."
+      },
+      widgets: ["find_timeline", "bg_jobs"],
+      sections: [
+        {
+          heading: "1. find Qidiruv Qolipi va Bash Wildcard Tuzog'i",
+          bullets: [
+            "Umumiy shakl: <code>find &lt;boshlash_papkasi&gt; &lt;filtrlar&gt; &lt;amal&gt;</code>. Masalan: <code>find /var/log -name '*.log' 2&gt;/dev/null</code>.",
+            "<strong>Nega <code>'*.log'</code> ni qo'shtirnoqda yozish shart?</strong> Agar qo'shtirnoq qo'ymasangiz, Bash shell avval joriy papkadagi fayllarga kengaytirib (globbing) yuboradi va <code>find</code> noto'g'ri ishlaydi! <code>-iname</code> esa katta-kichik harfni ajratmaydi.",
+            "<strong>Turi, Hajmi va Xato Yashirish:</strong> <code>-type f</code> (oddiy fayl), <code>-type d</code> (papka), <code>-type l</code> (symlink). <code>-size +100M</code> (100 MB dan katta; <code>-10k</code> kichik). <code>2&gt;/dev/null</code> — tizim papkalarida chiqadigan <em>Permission denied</em> xatolarini (stderr stream 2) axlat qutisiga yo'naltiradi.",
+            "<strong>Vaqt (-mtime) va Mantiq:</strong> <code>-mtime -7</code> (oxirgi 7 kun ichida o'zgargan yangi fayllar), <code>-mtime +7</code> (7 kundan oldingi eski fayllar), <code>-mtime 7</code> (aynan 7 kun oldin). <code>-user</code>, <code>-o</code> (OR), <code>!</code> (NOT)."
+          ]
+        },
+        {
+          heading: "2. Xavfsiz O'chirish (-ls / -exec) va Background Execution (&, jobs, kill)",
+          bullets: [
+            "<strong>Dry-Run Oltin Qoidasi:</strong> <code>-delete</code> dan oldin doim <code>find . -name '*.tmp' -ls</code> bajaring. Yoki har bir fayl uchun tasdiq so'raydigan <code>find . -name '*.tmp' -exec rm -i {} \\;</code> dan foydalaning (<code>{}</code> — topilgan fayl; <code>\\;</code> — exec buyrug'ining yakuni).",
+            "<strong>Background Execution (Part H):</strong> Uzilmay ishlaydigan buyruq (masalan <code>tail -F /var/log/syslog &amp;</code>) oxiriga <code>&amp;</code> qo'yilsa u <strong>fonda (background)</strong> ishlaydi va terminal sizga darhol bo'shaydi! <code>jobs</code> buyrug'i fon ishlarini (<code>[1] Running</code>) ko'rsatadi; <code>kill %1</code> (yoki <code>kill &lt;PID&gt;</code>) bilan uni to'xtatasiz."
+          ]
+        }
+      ],
+      examTip: "Quyidagi 10 ta yakuniy savol aynan W10 va W12 Mock Exam hamda Seminar 1 ning eng nozik nuqtalarini tekshiradi — hammasidan 10/10 olishga harakat qiling!"
     }
   ],
 
   quickQuiz: [
     {
-      q: "Dastur oddiy rejimdan (User Mode = 1) disk o'qish uchun Kernel Mode (0) ga qanday o'tadi?",
+      q: "[W10 #1] Dastur himoyalangan faylni o'qimoqchi bo'lganda Kernel xizmatini qaysi mexanizm orqali so'raydi?",
       options: [
-        "Dastur Mode Bit ni to'g'ridan-to'g'ri 0 ga o'zgartiradi",
-        "System Call (software interrupt / trap) orqali CPU boshqaruvni Kernel ga topshiradi",
-        "Hardware Timer nolga tushishini kutadi",
-        "Device driver ni user space ga ko'chiradi"
+        "User-space o'zgaruvchini o'zgartirish orqali",
+        "System Call (software trap) orqali CPU Mode Bit ni 1 -> 0 ga o'tkazib",
+        "CPU scheduling quantum ni kichraytirib",
+        "Page-replacement siyosati orqali"
       ],
       correct: 1,
-      explain: "User dastur Mode Bit ni o'zi 0 qila olmaydi (bu xavfsizlikni buzardi). Faqat System Call (trap) orqali CPU Mode Bit ni 0 ga o'tkazib, Kernel xizmatini chaqiradi."
+      explain: "System call foydalanuvchi rejimidan (Mode Bit = 1) yadro rejimiga (Mode Bit = 0) xavfsiz o'tishni ta'minlaydi; Kernel esa jarayon ruxsatlarini tekshirgach ma'lumotni beradi."
     },
     {
-      q: "Agar `ln orig.txt hard.txt` va `ln -s orig.txt soft.txt` bajarilgandan keyin `rm orig.txt` qilinsa, nima sodir bo'ladi?",
+      q: "[W12 Q8] Audio drayverni Kernel-Mode dan User-Space servisga ko'chirishning eng katta AFZALLIGI va KAMCHILIGI nima?",
       options: [
-        "Ikkala havola ham ishlamay qoladi",
-        "soft.txt ishlaydi, hard.txt buziladi",
-        "hard.txt ishlaydi (ma'lumot saqlanadi, link count 1 bo'ladi), soft.txt esa broken link ga aylanadi",
-        "rm orig.txt xato beradi"
-      ],
-      correct: 2,
-      explain: "Hard link bir xil Inode ga bog'lanadi, shuning uchun link count 2 dan 1 ga tushadi va fayl ma'lumoti saqlanadi. Soft link esa faqat matnli yo'lni saqlaganligi sababli uzilib qoladi."
-    },
-    {
-      q: "`find /var/log -name '*.log' -mtime -7` nimani topadi?",
-      options: [
-        "7 kundan eski .log fayllarni",
-        "Oxirgi 7 kun ichida o'zgartirilgan .log fayllarni",
-        "Aynan 7 MB dan katta .log fayllarni",
-        "Faqat /var/log ichidagi papkalarni"
+        "Drayver tezroq ishlaydi, lekin RAM ko'proq yeydi",
+        "Drayver qulaganda izolyatsiya tufayli OS buzilmaydi va supervisor uni qayta tushira oladi; lekin himoya chegarasidan o'tish IPC va context-switch kechikishini oshiradi",
+        "User-space drayver avtomatik Kernel huquqiga ega bo'ladi",
+        "User-space da drayver hech qachon ishdan chiqmaydi"
       ],
       correct: 1,
-      explain: "Linux `find` da `-mtime -N` oxirgi N kun ichida o'zgargan fayllarni, `+N` esa N kundan oldin (eski) fayllarni bildiradi."
+      explain: "W12 Mock Q8 (6 ball): User-space driver alohida virtual xotirada ishlaydi (crash bo'lsa butun OS qulamaydi va supervisor qayta tushiradi), ammo protection boundary kesib o'tilgani uchun IPC, nusxalash va context-switch xarajati qo'shiladi."
     },
     {
-      q: "Qaysi buyruq 5 GB lik faylni to'liq RAM ga yuklamasdan sahifalab o'qishga va Shift+F bilan jonli kuzatishga imkon beradi?",
+      q: "[W10 #12] Tezkor SSD kontrolleri CPU ishtirokisiz butun blokni to'g'ridan-to'g'ri RAM ga ko'chirib, faqat blok tugaganda 1 marta interrupt berishi nima?",
       options: [
-        "cat -n",
-        "wc -l",
-        "less",
-        "head -n 5"
-      ],
-      correct: 2,
-      explain: "`less` katta fayllarni xotiraga birdan yuklamaydi (lazy reading), oldinga-orqaga yurish, `/` bilan qidirish va `Shift+F` bilan jonli kuzatishni qo'llaydi."
-    },
-    {
-      q: "Tezkor SSD yoki tarmoq kartasi katta blokni CPU ga xalaqit bermay to'g'ridan-to'g'ri RAM ga yozib, blok tugaganda 1 marta signal berishi nima deyiladi?",
-      options: [
-        "Polling I/O",
-        "Spooling",
+        "Programmed Polling",
+        "File Indexing",
         "DMA (Direct Memory Access)",
-        "Time-Sharing"
+        "Spooling"
       ],
       correct: 2,
-      explain: "DMA kontrolleri CPU ishtirokisiz ma'lumot blokini buffer dan RAM ga ko'chiradi va faqat blok tugaganda 1 ta interrupt generatsiya qiladi."
+      explain: "DMA kontrolleri CPU sozlashidan so'ng katta ma'lumot blokini to'g'ridan-to'g'ri RAM ga ko'chiradi va CPU ni har baytda bezovta qilmaydi."
+    },
+    {
+      q: "[W10 #2 & W12 Q1] Ishlab turgan jarayon (Running) sekin disk o'qishini kutib qolsa va time quantumi tugaganda qayerga o'tadi?",
+      options: [
+        "I/O da Running -> Waiting; Quantum tugaganda Running -> Ready",
+        "Ikkala holatda ham Running -> Terminated",
+        "I/O da Running -> Ready; Quantum tugaganda Running -> Waiting",
+        "Ready -> Waiting"
+      ],
+      correct: 0,
+      explain: "Hodisa (disk/tarmoq) kutayotgan jarayon Waiting (Blocked) ga tushadi; vaqt kvanti tugaganda esa u hali ham bajarishga tayyor bo'lgani uchun Ready navbatiga qaytadi."
+    },
+    {
+      q: "[W10 #3 & W12 Sec A #2] Bitta jarayondagi ikkita Thread nimalarni BO'LISHADI va qaysi resurs HAR BIRIDA ALOHIDA?",
+      options: [
+        "Stack va PC ni bo'lishadi; Code alohida",
+        "Hamma narsa alohida, hech narsa bo'lishilmaydi",
+        "Code, Global Data, Heap va Open Files umumiy; har bir threadning o'z Stack i va Register/PC konteksti ALOHIDA",
+        "Faqat Open Files umumiy"
+      ],
+      correct: 2,
+      explain: "Har bir thread alohida funksiyalar zanjiri va ijro nuqtasiga ega bo'lgani uchun Stack hamda Register/Program Counter i alohida, qolgan jarayon xotirasi esa umumiy bo'ladi."
+    },
+    {
+      q: "[W10 #14] Bitta CPU yadrosida ikki thread navbatlashib (interleaving) bajarilishi nima deb ataladi?",
+      options: [
+        "Haqiqiy Parallelism",
+        "Concurrency (bir vaqtda ilgarilab borish, lekin bir soniyada bitta instruktsiya)",
+        "Deadlock",
+        "Thrashing"
+      ],
+      correct: 1,
+      explain: "1 yadroda navbatlashib ishlash — Concurrency. Haqiqiy Parallelism (bir vaqtning o'zida ikki instruktsiya bajarilishi) uchun kamida 2 ta CPU yadrosi kerak."
+    },
+    {
+      q: "[W12 Sec A #6 & Q9] Oddiy faylda `r` (Read) ruxsati bor guruh uni o'zgartira oladimi? Qaysi ruxsat faylni `rm` bilan o'chirishni boshqaradi?",
+      options: [
+        "Ha o'zgartira oladi; faylning x biti o'chirishni boshqaradi",
+        "Yo'q (`r` tahrirlash bermaydi!); faylni o'chirish uchun uning ota KATALOGIda `w` (write) ruxsati kerak",
+        "Faylning `r` biti o'chirishga ruxsat beradi",
+        "Faqat `x` biti o'chirishni hal qiladi"
+      ],
+      correct: 1,
+      explain: "W12 Mock Q9: `r` faqat o'qish beradi. Faylni yaratish, qayta nomlash va o'chirish (`rm`) esa katalog tarkibini o'zgartirish bo'lgani uchun ota katalogdagi `w` bitiga bog'liq!"
+    },
+    {
+      q: "[W12 Q9a-b] `labteam` guruhiga katalogni ko'rish (`ls`) va ichidagi shell skriptni ishga tushirish kerak, lekin tahrirlash/o'chirish TAQIQLANADI. Minimal ruxsatlar qanday?",
+      options: [
+        "Katalog: rwx (7), Skript: --x (1)",
+        "Katalog: r-x (5), Skript: r-x (5)",
+        "Katalog: r-- (4), Skript: rwx (7)",
+        "Katalog: -wx (3), Skript: r-- (4)"
+      ],
+      correct: 1,
+      explain: "Katalogda `r` (ro'yxatni ko'rish) + `x` (kirib inode ga o'tish), `w` yo'q (o'chira olmaslik uchun). Oddiy shell skriptda esa `r` (shell o'qishi uchun) + `x` (bajarish uchun) shart!"
+    },
+    {
+      q: "[W10 #36] Debian da `sudo apt update` bajarilgandan so'ng `build-essential` paketini o'rnatish buyrug'i qaysi?",
+      options: [
+        "sudo mkdir build-essential",
+        "sudo apt install build-essential",
+        "sudo mount build-essential",
+        "sudo apt update build-essential"
+      ],
+      correct: 1,
+      explain: "`apt update` faqat paketlar indeksini yangilaydi; paketni yuklab o'rnatish uchun `sudo apt install <paket>` ishlatiladi."
+    },
+    {
+      q: "[Seminar 01] `ln data.txt hlink.txt` va `ln -s data.txt slink.txt` bajarilgach `rm data.txt` qilinsa qaysi biri ishlaydi?",
+      options: [
+        "Ikkalasi ham ishlamaydi",
+        "Faqat slink.txt ishlaydi",
+        "hlink.txt ishlaydi (Link Count = 1, Inode saqlanadi); slink.txt broken link bo'ladi",
+        "Ikkalasi ham ishlaydi"
+      ],
+      correct: 2,
+      explain: "Hard link to'g'ridan-to'g'ri o'sha Inode # ga bog'langani uchun ma'lumot Link Count 0 ga tushmaguncha diskda saqlanadi; Soft link esa nomi o'chgan yo'lga qarab qolgani uchun ishlamaydi."
     }
   ]
 };
