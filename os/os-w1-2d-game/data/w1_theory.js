@@ -241,12 +241,13 @@ window.W1_THEORY_DATA = {
       },
       sections: [
         {
-          heading: "4.1 Program vs Process va Jarayon Holatlari (W10 #2 & W12 Q1)",
+          heading: "4.1 Program vs Process, Context Switch va Jarayon Holatlari (W10 #2, #13 & W12 Q1)",
           intro: "<strong>Program</strong> — diskda yotgan passiv bajariluvchi fayl (masalan, <code>python3</code> fayli). Siz uni ishga tushirganingizda u RAM ga yuklanib, faol birlikka — <strong>Process</strong> ga aylanadi. Jarayon bajarilishi uchun unga CPU, RAM xotira, ochiq fayllar va kelgusi bajariladigan instruktsiya manzilini ko'rsatuvchi <strong>Program Counter (PC)</strong> zarur.",
           howItWorks: [
             "<strong>Running → Waiting (W10 #2):</strong> Jarayon CPU da ishlab turib sekin disk o'qishini yoki tarmoq javobini so'rasa, natija kelguncha CPU ni band qilmasdan <strong>Waiting (Blocked)</strong> holatiga o'tadi.",
-            "<strong>Running → Ready (W12 Q1 &amp; Sec A #3):</strong> Time-sharing tizimda jarayonning vaqt kvanti (time quantum) tugasa, OS uni to'xtatib <strong>Ready navbati</strong> ga qaytaradi (Pre-emptive scheduling!). Shunda OS uning <strong>Program Counter (PC) va Registrlari</strong> ni saqlashi shart (W12 Q1c).",
-            "<strong>Waiting → Ready (W12 Q1b):</strong> Tarmoq yoki disk operatsiyasi tugaganda bloklangan jarayon darhol CPU ga sakramaydi! U <strong>Ready</strong> holatiga o'tadi va navbatda kutadi, chunki keyingi qaysi tayyor jarayon yurishini <strong>Scheduler / Dispatcher</strong> hal qiladi."
+            "<strong>Running → Ready (W12 Q1a &amp; Sec A #3 — Pre-emptive Scheduling):</strong> Time-sharing tizimda jarayonning vaqt kvanti (time quantum) tugaganda, <strong>Pre-emptive scheduling</strong> majburiy ravishda uni CPU dan olib <strong>Ready</strong> navbatiga qaytaradi!",
+            "<strong>Waiting → Ready va CPU Scheduler (W12 Q1b):</strong> Tarmoq/disk ishi tugaganda bloklangan jarayon to'g'ridan-to'g'ri CPU ga chiqmaydi — avval <strong>Ready</strong> holatiga o'tadi va kutishi mumkin, chunki keyingi qaysi tayyor jarayonni tanlashni <strong>CPU Scheduler (Short-Term Scheduler)</strong> hal qiladi (<em>Dispatcher</em> esa unga boshqaruvni beradi).",
+            "<strong>Context Switch &amp; PC Saqlash (W10 #13 &amp; W12 Q1c):</strong> Bir jarayondan ikkinchisiga o'tayotganda OS joriy jarayonning <strong>Program Counter (PC) va CPU Registrlarini (Execution Context)</strong> uning PCB strukturasiga saqlaydi — toki keyin qaytganida <u>aynan to'xtagan keyingi buyrug'idan</u> davom eta olsin!"
           ],
           realExample: "W12 Section A #1: <em>'Can a process in the waiting state be dispatched to the CPU before the event it is waiting for occurs?'</em> -> Javob: <strong>No!</strong> Chunki u kutayotgan hodisa (disk/tarmoq) hali tugamagan, shuning uchun u avval Ready ga o'tishi kerak.",
           clearDoubt: "<strong>Muhim:</strong> W12 Q1b da so'raladi — nega tarmoq ishi tugagan C jarayoni darhol ishlamay kutib qolishi mumkin? Chunki boshqa jarayon (B) hozir CPU da ishlamoqda va C avval <strong>Ready queue</strong> da Scheduler/Dispatcher navbatini kutishi kerak!",
