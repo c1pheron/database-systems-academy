@@ -672,7 +672,8 @@
             const mode = stream.next().upper;
             const frameTokens = [];
             while (!stream.eof() && !stream.isPunct(')')) {
-              frameTokens.push(stream.next().upper);
+              const ft = stream.next();
+              frameTokens.push(ft.upper || String(ft.value));
             }
             frame = { mode, spec: frameTokens.join(' ') };
           }
@@ -727,14 +728,22 @@
   function parseQuery(stream) {
     let ctes = [];
     if (stream.matchWord('WITH')) {
-      stream.matchWord('RECURSIVE');
+      const isRec = stream.matchWord('RECURSIVE');
       do {
         const cteName = stream.next().value.toLowerCase();
+        let colNames = null;
+        if (stream.matchPunct('(')) {
+          colNames = [];
+          do {
+            colNames.push(stream.next().value.toLowerCase());
+          } while (stream.matchPunct(','));
+          stream.matchPunct(')');
+        }
         stream.expectWord('AS');
         stream.matchPunct('(');
         const cteQuery = parseSetOps(stream);
         stream.matchPunct(')');
-        ctes.push({ name: cteName, query: cteQuery });
+        ctes.push({ name: cteName, colNames, recursive: isRec, query: cteQuery });
       } while (stream.matchPunct(','));
     }
     const body = parseSetOps(stream);
@@ -1506,6 +1515,35 @@
     }
   }
 
+  function computeRowsFrameSlice(items, i, n, spec) {
+    if (!spec) return items.slice(0, i + 1);
+    const s = String(spec).toUpperCase().trim();
+    const resolveBound = (b) => {
+      if (b === 'UNBOUNDED PRECEDING') return 0;
+      if (b === 'UNBOUNDED FOLLOWING') return n - 1;
+      if (b === 'CURRENT ROW') return i;
+      const mPrec = b.match(/^(\d+)\s+PRECEDING$/);
+      if (mPrec) return i - parseInt(mPrec[1], 10);
+      const mFoll = b.match(/^(\d+)\s+FOLLOWING$/);
+      if (mFoll) return i + parseInt(mFoll[1], 10);
+      return i;
+    };
+    let startIdx = 0;
+    let endIdx = i;
+    const bet = s.match(/^BETWEEN\s+(.+?)\s+AND\s+(.+)$/);
+    if (bet) {
+      startIdx = resolveBound(bet[1].trim());
+      endIdx = resolveBound(bet[2].trim());
+    } else {
+      startIdx = resolveBound(s);
+      endIdx = i;
+    }
+    const clampedStart = Math.max(0, startIdx);
+    const clampedEnd = Math.min(n - 1, endIdx);
+    if (clampedEnd < clampedStart) return [];
+    return items.slice(clampedStart, clampedEnd + 1);
+  }
+
   function evaluateWindowFunctions(envs, selectItems, orderBy, ctx) {
     const winNodes = new Set();
     selectItems.forEach(si => collectWinNodes(si.expr, winNodes));
@@ -1553,6 +1591,20 @@
               const isTie = wOrder.length > 0 && compareByOrderList(cur, prev, wOrder, ctx) === 0;
               val = isTie ? prev.__winCache.get(wNode) : prev.__winCache.get(wNode) + 1;
             }
+          } else if (fn === 'NTILE') {
+            const k = Math.max(1, Number(evalExpr(wNode.args[0], cur, ctx)) || 1);
+            const q = Math.floor(n / k);
+            const r = n % k;
+            const split = r * (q + 1);
+            val = i < split ? Math.floor(i / (q + 1)) + 1 : r + Math.floor((i - split) / Math.max(1, q)) + 1;
+          } else if (fn === 'PERCENT_RANK') {
+            let rnk = i + 1;
+            if (i > 0 && wOrder.length > 0) {
+              let k = i;
+              while (k > 0 && compareByOrderList(items[k].env, items[k - 1].env, wOrder, ctx) === 0) k--;
+              rnk = k + 1;
+            }
+            val = n <= 1 ? 0 : (rnk - 1) / (n - 1);
           } else if (fn === 'LEAD' || fn === 'LAG') {
             const offset = wNode.args.length >= 2 ? Number(evalExpr(wNode.args[1], cur, ctx)) : 1;
             const defVal = wNode.args.length >= 3 ? evalExpr(wNode.args[2], cur, ctx) : null;
@@ -1563,15 +1615,29 @@
           } else if (fn === 'FIRST_VALUE') {
             val = evalExpr(wNode.args[0], items[0].env, ctx);
           } else if (fn === 'LAST_VALUE') {
-            const lastIdx = frame ? i : n - 1;
+            let lastIdx = i;
+            if (frame && frame.spec && /UNBOUNDED\s+FOLLOWING/i.test(frame.spec)) {
+              lastIdx = n - 1;
+            } else if (!frame || frame.mode !== 'ROWS') {
+              while (lastIdx + 1 < n && wOrder.length > 0 && compareByOrderList(items[lastIdx + 1].env, cur, wOrder, ctx) === 0) {
+                lastIdx++;
+              }
+            }
             val = evalExpr(wNode.args[0], items[lastIdx].env, ctx);
           } else if (['COUNT', 'SUM', 'AVG', 'MIN', 'MAX'].includes(fn)) {
             let slice;
             if (!wOrder || wOrder.length === 0) {
-              slice = items.map(x => x.env);
+              if (frame && frame.mode === 'ROWS') {
+                slice = computeRowsFrameSlice(items, i, n, frame.spec).map(x => x.env);
+              } else {
+                slice = items.map(x => x.env);
+              }
             } else if (frame && frame.mode === 'ROWS') {
-              // e.g. ROWS UNBOUNDED PRECEDING or ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
-              slice = items.slice(0, i + 1).map(x => x.env);
+              slice = computeRowsFrameSlice(items, i, n, frame.spec).map(x => x.env);
+            } else if (frame && frame.spec && /CURRENT\s+ROW\s+AND\s+UNBOUNDED\s+FOLLOWING/i.test(frame.spec)) {
+              slice = items.slice(i, n).map(x => x.env);
+            } else if (frame && frame.spec && /BETWEEN\s+UNBOUNDED\s+PRECEDING\s+AND\s+UNBOUNDED\s+FOLLOWING/i.test(frame.spec)) {
+              slice = items.map(x => x.env);
             } else {
               // Default RANGE: include all peers tied on ORDER BY
               let endIdx = i;
@@ -1669,8 +1735,55 @@
 
     if (node.ctes && node.ctes.length > 0) {
       for (const cte of node.ctes) {
-        const cteRes = executeQueryNode(cte.query, localCtx, outerEnv);
-        localCtx.ctes[cte.name] = cteRes;
+        if (cte.recursive && cte.query && cte.query.kind === 'SET_OP' && cte.query.op === 'UNION') {
+          const anchorRes = executeQueryNode(cte.query.left, localCtx, outerEnv);
+          const cols = cte.colNames && cte.colNames.length === anchorRes.columns.length ? cte.colNames : anchorRes.columns;
+          const remapRows = (rows, srcCols) => rows.map(r => {
+            const o = {};
+            cols.forEach((c, idx) => { o[c] = r[srcCols[idx]]; });
+            return o;
+          });
+          let allRows = remapRows(anchorRes.rows, anchorRes.columns);
+          let workingRows = allRows.slice();
+          const rowKey = r => JSON.stringify(cols.map(c => r[c]));
+          const seen = new Set(cte.query.all ? [] : allRows.map(rowKey));
+          let depth = 0;
+          while (workingRows.length > 0 && depth < 100) {
+            depth++;
+            localCtx.ctes[cte.name] = { columns: cols, rows: workingRows };
+            const stepRes = executeQueryNode(cte.query.right, localCtx, outerEnv);
+            const stepMapped = remapRows(stepRes.rows, stepRes.columns);
+            const nextWorking = [];
+            for (const r of stepMapped) {
+              if (cte.query.all) {
+                allRows.push(r);
+                nextWorking.push(r);
+              } else {
+                const k = rowKey(r);
+                if (!seen.has(k)) {
+                  seen.add(k);
+                  allRows.push(r);
+                  nextWorking.push(r);
+                }
+              }
+            }
+            workingRows = nextWorking;
+          }
+          localCtx.ctes[cte.name] = { columns: cols, rows: allRows };
+        } else {
+          const cteRes = executeQueryNode(cte.query, localCtx, outerEnv);
+          if (cte.colNames && cte.colNames.length === cteRes.columns.length) {
+            const cols = cte.colNames;
+            const mapped = cteRes.rows.map(r => {
+              const o = {};
+              cols.forEach((c, idx) => { o[c] = r[cteRes.columns[idx]]; });
+              return o;
+            });
+            localCtx.ctes[cte.name] = { columns: cols, rows: mapped };
+          } else {
+            localCtx.ctes[cte.name] = cteRes;
+          }
+        }
       }
     }
 

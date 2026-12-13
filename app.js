@@ -38,13 +38,14 @@
     userName: "Ma'lumotlar Me'mori",
     userHandle: "@explorer",
     totalSolved: 0,
-    totalChallenges: 2950,
+    totalChallenges: 3200,
     totalCapital: 0,
     moduleProgress: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
     mockSolved: 0,
     mock2Solved: 0,
     w5MockSolved: 0,
     w6MockSolved: 0,
+    w7MockSolved: 0,
     realMockSolved: 0
   };
 
@@ -200,6 +201,28 @@
       }
     } catch (e) {}
     state.w6MockSolved = w6MockSolved;
+
+    // W7 For Mock Practice (250 Questions)
+    let w7MockSolved = 0;
+    try {
+      const rawW7 = localStorage.getItem("wiut_ds_w7_for_mock_v1");
+      if (rawW7) {
+        const parsedW7 = JSON.parse(rawW7);
+        if (parsedW7 && Array.isArray(parsedW7.solvedIds)) {
+          w7MockSolved = parsedW7.solvedIds.length;
+          grandTotalSolved += w7MockSolved;
+          grandTotalCapital += (parsedW7.capital || w7MockSolved * 20);
+        }
+      } else {
+        const fbW7 = parseInt(localStorage.getItem("DS_W7_FOR_MOCK_PROGRESS") || "0", 10);
+        if (fbW7 > 0) {
+          w7MockSolved = fbW7;
+          grandTotalSolved += w7MockSolved;
+          grandTotalCapital += w7MockSolved * 20;
+        }
+      }
+    } catch (e) {}
+    state.w7MockSolved = w7MockSolved;
 
     // Real Mock Exams (10 Exams x 10 Questions = 100 Questions)
     let realMockSolved = 0;
@@ -414,6 +437,41 @@
     if (w6TitleEl) w6TitleEl.textContent = w6Copy.title;
     if (w6DescEl) w6DescEl.textContent = w6Copy.desc;
     if (w6BtnEl) w6BtnEl.textContent = w6Copy.btn;
+
+    const w7ValEl = document.getElementById("w7MockProgressVal");
+    if (w7ValEl) {
+      const w7Solved = state.w7MockSolved || 0;
+      w7ValEl.textContent = `${w7Solved} / 250 (${Math.round((w7Solved / 250) * 100)}%)`;
+      if (w7Solved >= 250) {
+        w7ValEl.style.color = "#84b89c";
+        w7ValEl.textContent = `${completedText} ✓ (250/250)`;
+      }
+    }
+
+    const w7MockI18n = {
+      uz: {
+        title: "W7 For Mock — Window Functions, CTE & Optimizatsiya",
+        desc: "50 ta Oyna Funksiyalari (OVER/RANK/NTILE/LAST_VALUE), 50 ta LAG/LEAD/CTE/Recursive, 50 ta Indekslar/EXPLAIN va 100 ta Master Sintez (Mock Q9 & Q10) — 250 ta W7 PostgreSQL mashqi.",
+        btn: "W7 Practice ga Kirish →"
+      },
+      ru: {
+        title: "W7 For Mock — Оконные функции, CTE и Оптимизация",
+        desc: "50 оконных функций (OVER/RANK/NTILE/LAST_VALUE), 50 LAG/LEAD/CTE/Рекурсия, 50 индексов/EXPLAIN и 100 задач синтеза (Mock Q9 & Q10) — 250 упражнений W7.",
+        btn: "Открыть W7 Practice →"
+      },
+      en: {
+        title: "W7 For Mock — Window Functions, CTEs & Optimization",
+        desc: "50 Window Foundations, 50 LAG/LEAD/CTEs/Recursive, 50 Indexes/EXPLAIN ANALYZE, and 100 Exam Q9+Q10 Master Synthesis drills — 250 W7 exercises.",
+        btn: "Launch W7 Practice →"
+      }
+    };
+    const w7Copy = w7MockI18n[lang] || w7MockI18n.uz;
+    const w7TitleEl = document.getElementById("w7MockCardTitle");
+    const w7DescEl = document.getElementById("w7MockCardDesc");
+    const w7BtnEl = document.getElementById("w7MockCardBtn");
+    if (w7TitleEl) w7TitleEl.textContent = w7Copy.title;
+    if (w7DescEl) w7DescEl.textContent = w7Copy.desc;
+    if (w7BtnEl) w7BtnEl.textContent = w7Copy.btn;
 
     const realValEl = document.getElementById("realMockProgressVal");
     if (realValEl) {

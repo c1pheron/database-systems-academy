@@ -371,6 +371,27 @@
             ? "&nbsp;&nbsp;• <code>LEAD()</code> / <code>LAG()</code> — получает значение следующей или предыдущей строки в окне."
             : "&nbsp;&nbsp;• <code>LEAD()</code> / <code>LAG()</code> — shu guruhdagi keyingi yoki oldingi qator qiymatini oladi.");
       }
+      if (/NTILE\s*\(|PERCENT_RANK\s*\(/i.test(sql)) {
+        items.push(isEn
+          ? "&nbsp;&nbsp;• <code>NTILE(k)</code> / <code>PERCENT_RANK()</code> — splits sorted rows into equal-sized quantile buckets or computes relative percentile rank (0 to 1)."
+          : isRu
+            ? "&nbsp;&nbsp;• <code>NTILE(k)</code> / <code>PERCENT_RANK()</code> — делит строки на <code>k</code> равных бакетов или вычисляет процентный ранг от 0 до 1."
+            : "&nbsp;&nbsp;• <code>NTILE(k)</code> / <code>PERCENT_RANK()</code> — qatorlarni <code>k</code> ta teng ulushga bo'ladi yoki 0..1 oralig'ida foiz darajasini hisoblaydi.");
+      }
+      if (/FIRST_VALUE\s*\(|LAST_VALUE\s*\(/i.test(sql)) {
+        items.push(isEn
+          ? "&nbsp;&nbsp;• <code>FIRST_VALUE()</code> / <code>LAST_VALUE()</code> — grabs the first or last value in the window frame (use <code>UNBOUNDED FOLLOWING</code> for true partition end!)."
+          : isRu
+            ? "&nbsp;&nbsp;• <code>FIRST_VALUE()</code> / <code>LAST_VALUE()</code> — берёт первое/последнее значение фрейма (для <code>LAST_VALUE</code> нужен <code>UNBOUNDED FOLLOWING</code>!)."
+            : "&nbsp;&nbsp;• <code>FIRST_VALUE()</code> / <code>LAST_VALUE()</code> — oyna ramkasidagi birinchi yoki oxirgi qiymatni oladi (<code>LAST_VALUE</code> da oxirigacha olish uchun <code>UNBOUNDED FOLLOWING</code> yozing!).");
+      }
+    }
+    if (/^\s*WITH\b/i.test(sql)) {
+      items.push(isEn
+        ? "<strong>CTE (<code>WITH ... AS (...)</code>):</strong> names readable intermediate steps (or <code>WITH RECURSIVE</code> tree traversal) and allows filtering window columns outside."
+        : isRu
+          ? "<strong>CTE (<code>WITH ... AS (...)</code>):</strong> оформляет промежуточные шаги (или рекурсивный обход <code>WITH RECURSIVE</code>) и позволяет фильтровать результаты оконных функций."
+          : "<strong>CTE (<code>WITH ... AS (...)</code>):</strong> oraliq natijalarni (yoki <code>WITH RECURSIVE</code> daraxt aylanishini) nomlab olish va oyna funksiyasi ustunlarini tashqi <code>WHERE</code> da filtrlash imkonini beradi.");
     }
     if (/COUNT\s*\(\s*\*\s*\)/i.test(sql)) {
       items.push(isEn
