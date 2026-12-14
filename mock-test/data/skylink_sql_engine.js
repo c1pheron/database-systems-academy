@@ -1605,6 +1605,14 @@
               rnk = k + 1;
             }
             val = n <= 1 ? 0 : (rnk - 1) / (n - 1);
+          } else if (fn === 'CUME_DIST') {
+            let endPeer = i;
+            if (wOrder.length > 0) {
+              while (endPeer + 1 < n && compareByOrderList(items[endPeer + 1].env, cur, wOrder, ctx) === 0) endPeer++;
+            } else {
+              endPeer = n - 1;
+            }
+            val = n === 0 ? 0 : (endPeer + 1) / n;
           } else if (fn === 'LEAD' || fn === 'LAG') {
             const offset = wNode.args.length >= 2 ? Number(evalExpr(wNode.args[1], cur, ctx)) : 1;
             const defVal = wNode.args.length >= 3 ? evalExpr(wNode.args[2], cur, ctx) : null;
@@ -2111,34 +2119,53 @@
   function handleDDLOrExplain(rawSql) {
     const clean = rawSql.replace(/--.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '').trim().replace(/;+\s*$/, '');
 
-    // CREATE [UNIQUE] INDEX [IF NOT EXISTS] name ON table (col1, col2) [WHERE ...]
-    const createIdx = clean.match(/^CREATE\s+(UNIQUE\s+)?INDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-zA-Z0-9_]+)\s+ON\s+([a-zA-Z0-9_]+)\s*\(([^)]+)\)(?:\s+WHERE\s+([\s\S]+))?$/i);
-    if (createIdx) {
-      const isUnique = !!createIdx[1];
-      const idxName = createIdx[2].toLowerCase();
-      const tblName = createIdx[3].toLowerCase();
-      const cols = createIdx[4].split(',').map(c => c.trim().split(/\s+/)[0].toLowerCase());
-      const whereClause = createIdx[5] ? createIdx[5].trim() : null;
-
-      const db = getDb();
-      if (!db || !db[tblName]) {
-        return { success: false, error: `Jadval topilmadi: '${tblName}'` };
+    // CREATE [UNIQUE] INDEX [IF NOT EXISTS] name ON table (cols/expr) [INCLUDE (c1, c2)] [WHERE ...]
+    const createHead = clean.match(/^CREATE\s+(UNIQUE\s+)?INDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-zA-Z0-9_]+)\s+ON\s+([a-zA-Z0-9_]+)\s*\(/i);
+    if (createHead) {
+      const isUnique = !!createHead[1];
+      const idxName = createHead[2].toLowerCase();
+      const tblName = createHead[3].toLowerCase();
+      const startParen = clean.indexOf('(', createHead[0].length - 1);
+      let depth = 0;
+      let endParen = -1;
+      for (let i = startParen; i < clean.length; i++) {
+        if (clean[i] === '(') depth++;
+        else if (clean[i] === ')') {
+          depth--;
+          if (depth === 0) { endParen = i; break; }
+        }
       }
-      indexCatalog.set(idxName, { name: idxName, table: tblName, cols, unique: isUnique, partialWhere: whereClause });
-      return {
-        success: true,
-        isDdl: true,
-        ddlType: 'CREATE_INDEX',
-        indexSpec: { name: idxName, table: tblName, cols, unique: isUnique, partialWhere: whereClause },
-        columns: ['command', 'index_name', 'table_name', 'columns', 'type'],
-        rows: [{
-          command: 'CREATE INDEX',
-          index_name: idxName,
-          table_name: tblName,
-          columns: `(${cols.join(', ')})`,
-          type: whereClause ? `PARTIAL B-TREE (WHERE ${whereClause})` : (isUnique ? 'UNIQUE B-TREE' : 'B-TREE')
-        }]
-      };
+      if (endParen > startParen) {
+        const innerCols = clean.slice(startParen + 1, endParen);
+        const rest = clean.slice(endParen + 1).trim();
+        const incMatch = rest.match(/^INCLUDE\s*\(([^)]+)\)(?:\s+([\s\S]+))?$/i);
+        const includeCols = incMatch ? incMatch[1].split(',').map(c => c.trim().toLowerCase()) : null;
+        const afterInc = incMatch ? (incMatch[2] || '').trim() : rest;
+        const whereMatch = afterInc.match(/^WHERE\s+([\s\S]+)$/i);
+        const whereClause = whereMatch ? whereMatch[1].trim() : null;
+        if (!afterInc || whereClause) {
+          const cols = innerCols.split(',').map(c => c.trim().replace(/\s+(ASC|DESC)\b/ig, '').replace(/\s+/g, ' ').toLowerCase());
+          const db = getDb();
+          if (!db || !db[tblName]) {
+            return { success: false, error: `Jadval topilmadi: '${tblName}'` };
+          }
+          indexCatalog.set(idxName, { name: idxName, table: tblName, cols, includeCols, unique: isUnique, partialWhere: whereClause });
+          return {
+            success: true,
+            isDdl: true,
+            ddlType: 'CREATE_INDEX',
+            indexSpec: { name: idxName, table: tblName, cols, includeCols, unique: isUnique, partialWhere: whereClause },
+            columns: ['command', 'index_name', 'table_name', 'columns', 'type'],
+            rows: [{
+              command: 'CREATE INDEX',
+              index_name: idxName,
+              table_name: tblName,
+              columns: `(${cols.join(', ')})` + (includeCols ? ` INCLUDE (${includeCols.join(', ')})` : ''),
+              type: whereClause ? `PARTIAL B-TREE (WHERE ${whereClause})` : (includeCols ? 'COVERING B-TREE (INCLUDE)' : (isUnique ? 'UNIQUE B-TREE' : 'B-TREE'))
+            }]
+          };
+        }
+      }
     }
 
     // DROP INDEX
@@ -2339,6 +2366,9 @@
         }
         if (Boolean(eSpec.partialWhere) !== Boolean(uSpec.partialWhere)) {
           return { match: false, message: eSpec.partialWhere ? `Partial index WHERE sharti (${eSpec.partialWhere}) qo'shilishi kerak.` : "Bu indeks uchun WHERE sharti kerak emas." };
+        }
+        if (eSpec.includeCols && (!uSpec.includeCols || uSpec.includeCols.join(',') !== eSpec.includeCols.join(','))) {
+          return { match: false, message: `INCLUDE ustunlari mos kelmadi: kutilgan INCLUDE (${eSpec.includeCols.join(', ')}).` };
         }
         if (eSpec.unique && !uSpec.unique) {
           return { match: false, message: "UNIQUE INDEX yaratilishi kerak edi." };

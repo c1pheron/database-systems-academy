@@ -371,12 +371,12 @@
             ? "&nbsp;&nbsp;• <code>LEAD()</code> / <code>LAG()</code> — получает значение следующей или предыдущей строки в окне."
             : "&nbsp;&nbsp;• <code>LEAD()</code> / <code>LAG()</code> — shu guruhdagi keyingi yoki oldingi qator qiymatini oladi.");
       }
-      if (/NTILE\s*\(|PERCENT_RANK\s*\(/i.test(sql)) {
+      if (/NTILE\s*\(|PERCENT_RANK\s*\(|CUME_DIST\s*\(/i.test(sql)) {
         items.push(isEn
-          ? "&nbsp;&nbsp;• <code>NTILE(k)</code> / <code>PERCENT_RANK()</code> — splits sorted rows into equal-sized quantile buckets or computes relative percentile rank (0 to 1)."
+          ? "&nbsp;&nbsp;• <code>NTILE(k)</code> / <code>PERCENT_RANK()</code> / <code>CUME_DIST()</code> — splits rows into <code>k</code> buckets or computes relative/cumulative percentile rank (0 to 1)."
           : isRu
-            ? "&nbsp;&nbsp;• <code>NTILE(k)</code> / <code>PERCENT_RANK()</code> — делит строки на <code>k</code> равных бакетов или вычисляет процентный ранг от 0 до 1."
-            : "&nbsp;&nbsp;• <code>NTILE(k)</code> / <code>PERCENT_RANK()</code> — qatorlarni <code>k</code> ta teng ulushga bo'ladi yoki 0..1 oralig'ida foiz darajasini hisoblaydi.");
+            ? "&nbsp;&nbsp;• <code>NTILE(k)</code> / <code>PERCENT_RANK()</code> / <code>CUME_DIST()</code> — делит строки на <code>k</code> бакетов или вычисляет относительный/кумулятивный ранг от 0 до 1."
+            : "&nbsp;&nbsp;• <code>NTILE(k)</code> / <code>PERCENT_RANK()</code> / <code>CUME_DIST()</code> — qatorlarni <code>k</code> ta guruhga bo'ladi yoki 0..1 oralig'ida foiz/yig'ma o'rnini hisoblaydi.");
       }
       if (/FIRST_VALUE\s*\(|LAST_VALUE\s*\(/i.test(sql)) {
         items.push(isEn

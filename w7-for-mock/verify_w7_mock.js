@@ -144,4 +144,20 @@ SQL.resetPlannerState();
 const slideRes = SQL.execute(slideQ.expectedSql);
 assert.strictEqual(slideRes.rows[0].avg_prev_3, null, "First row avg_prev_3 must be NULL when excluding current row");
 
+// 5d) Covering INCLUDE index fails if INCLUDE columns are omitted
+const incQ = allQ.find(q => /INCLUDE\s*\(/i.test(q.expectedSql));
+assert(incQ, "Expected INCLUDE covering index question in S3");
+SQL.resetPlannerState();
+const incExp = SQL.execute(incQ.expectedSql);
+SQL.resetPlannerState();
+const incBad = SQL.execute("CREATE INDEX idx_bk_bad ON booking(booked_at)");
+assert.strictEqual(SQL.compareResults(incBad, incExp, incQ).match, false, "Index without INCLUDE columns must fail comparison");
+
+// 5e) CUME_DIST produces valid > 0 and <= 100 values
+const cdQ = allQ.find(q => /CUME_DIST\(/i.test(q.expectedSql));
+assert(cdQ, "Expected CUME_DIST() question in S1");
+SQL.resetPlannerState();
+const cdRes = SQL.execute(cdQ.expectedSql);
+assert(cdRes.rows.every(r => r.sal_cume_dist > 0 && r.sal_cume_dist <= 100), "CUME_DIST*100 must stay in (0, 100]");
+
 console.log("ALL W7 FOR MOCK CHECKS PASSED: 250/250 unique questions (50 Window + 50 Navigation/CTE/Recursive + 50 Indexes/EXPLAIN + 100 Exam Q9+Q10 Synthesis), 750/750 explainers, clean EN/RU & all W7 regression checks passed.");

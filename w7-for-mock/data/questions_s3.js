@@ -125,7 +125,7 @@ window.QUESTIONS_S3 = [
     "difficulty": "Easy",
     "source": "W7 S3 • Single & UNIQUE Indexes",
     "tables": [
-      "flight"
+      "employee"
     ],
     "title": "B-Tree va UNIQUE Indekslar #107",
     "titleEn": "Single & UNIQUE B-Tree Indexes #107",
@@ -133,11 +133,11 @@ window.QUESTIONS_S3 = [
     "hint": "PostgreSQL tashqi kalitlarga (`FK`) o'zi indeks ochmaydi — JOIN larni tezlashtirish uchun ularga alohida `CREATE INDEX` ochish kerak; unikal maydonlar uchun `CREATE UNIQUE INDEX` ishlating.",
     "hintEn": "PostgreSQL does not auto-index foreign keys; use `CREATE INDEX` on FKs and `CREATE UNIQUE INDEX` for unique attributes.",
     "hintRu": "PostgreSQL не индексирует FK автоматически; используйте `CREATE INDEX` для FK и `CREATE UNIQUE INDEX` для уникальности.",
-    "expectedSql": "CREATE INDEX idx_flt_captain_id ON flight(captain_id)",
-    "taskUz": "`flight` jadvalining `captain_id` tashqi kaliti ustuniga `idx_flt_captain_id` indeksini yarating.\nManba: `flight`",
-    "taskEn": "Create index `idx_flt_captain_id` on `flight(captain_id)`.\nTables: `flight`",
-    "taskRu": "Создайте индекс `idx_flt_captain_id` на `flight(captain_id)`.\nТаблицы: `flight`",
-    "task": "`flight` jadvalining `captain_id` tashqi kaliti ustuniga `idx_flt_captain_id` indeksini yarating.\nManba: `flight`"
+    "expectedSql": "DROP INDEX IF EXISTS idx_emp_last_name",
+    "taskUz": "S07 Part B 4d (Ortiqcha indeksni o'chirish): kompozit indeks `(last_name, first_name)` ochilgandan so'ng keraksiz qolgan `idx_emp_last_name` indeksini `DROP INDEX IF EXISTS` bilan o'chiring.\nManba: `employee`",
+    "taskEn": "S07 Part B 4d (Drop redundant index): remove `idx_emp_last_name` safely using `DROP INDEX IF EXISTS idx_emp_last_name`.\nTables: `employee`",
+    "taskRu": "S07 Part B 4d (Удаление лишнего индекса): удалите устаревший `idx_emp_last_name` командой `DROP INDEX IF EXISTS idx_emp_last_name`.\nТаблицы: `employee`",
+    "task": "S07 Part B 4d (Ortiqcha indeksni o'chirish): kompozit indeks `(last_name, first_name)` ochilgandan so'ng keraksiz qolgan `idx_emp_last_name` indeksini `DROP INDEX IF EXISTS` bilan o'chiring.\nManba: `employee`"
   },
   {
     "id": 108,
@@ -225,7 +225,7 @@ window.QUESTIONS_S3 = [
     "difficulty": "Easy",
     "source": "W7 S3 • Single & UNIQUE Indexes",
     "tables": [
-      "passenger"
+      "flight"
     ],
     "title": "B-Tree va UNIQUE Indekslar #112",
     "titleEn": "Single & UNIQUE B-Tree Indexes #112",
@@ -233,11 +233,11 @@ window.QUESTIONS_S3 = [
     "hint": "PostgreSQL tashqi kalitlarga (`FK`) o'zi indeks ochmaydi — JOIN larni tezlashtirish uchun ularga alohida `CREATE INDEX` ochish kerak; unikal maydonlar uchun `CREATE UNIQUE INDEX` ishlating.",
     "hintEn": "PostgreSQL does not auto-index foreign keys; use `CREATE INDEX` on FKs and `CREATE UNIQUE INDEX` for unique attributes.",
     "hintRu": "PostgreSQL не индексирует FK автоматически; используйте `CREATE INDEX` для FK и `CREATE UNIQUE INDEX` для уникальности.",
-    "expectedSql": "CREATE INDEX idx_pax_country ON passenger(country_code)",
-    "taskUz": "`passenger(country_code)` ustunida davlat bo'yicha filtrlarni tezlashtiruvchi `idx_pax_country` indeksini yarating.\nManba: `passenger`",
-    "taskEn": "Create index `idx_pax_country` on `passenger(country_code)`.\nTables: `passenger`",
-    "taskRu": "Создайте индекс `idx_pax_country` на `passenger(country_code)`.\nТаблицы: `passenger`",
-    "task": "`passenger(country_code)` ustunida davlat bo'yicha filtrlarni tezlashtiruvchi `idx_pax_country` indeksini yarating.\nManba: `passenger`"
+    "expectedSql": "ANALYZE flight",
+    "taskUz": "S07 Part B D10 (Statistika yangilash): katta ma'lumot yuklangandan keyin PostgreSQL rejalashtiruvchisi `pg_stats` tahminlari adashmasligi uchun `flight` jadvalida `ANALYZE` buyrug'ini bajaring.\nManba: `flight`",
+    "taskEn": "S07 Part B D10 (Refresh statistics): update optimizer `pg_stats` for `flight` using `ANALYZE flight`.\nTables: `flight`",
+    "taskRu": "S07 Part B D10 (Обновление статистики): обновите статистику планировщика для `flight` командой `ANALYZE flight`.\nТаблицы: `flight`",
+    "task": "S07 Part B D10 (Statistika yangilash): katta ma'lumot yuklangandan keyin PostgreSQL rejalashtiruvchisi `pg_stats` tahminlari adashmasligi uchun `flight` jadvalida `ANALYZE` buyrug'ini bajaring.\nManba: `flight`"
   },
   {
     "id": 113,
@@ -725,7 +725,7 @@ window.QUESTIONS_S3 = [
     "difficulty": "Hard",
     "source": "W7 S3 • Partial & Covering Indexes",
     "tables": [
-      "flight"
+      "passenger"
     ],
     "title": "Partial (WHERE) va Covering Indekslar #137",
     "titleEn": "Partial & Covering B-Tree Indexes #137",
@@ -733,11 +733,11 @@ window.QUESTIONS_S3 = [
     "hint": "`Partial Index` (`CREATE INDEX ... ON t(col) WHERE shart`) kam sonli muhim qatorlarni kichik hajmda indekslaydi; so'rovda ham aynan o'sha `WHERE` sharti bo'lsagina ishlaydi!",
     "hintEn": "A `Partial Index` (`WHERE predicate`) keeps the index compact and fast, and is used only when queries include a matching `WHERE` condition.",
     "hintRu": "Частичный индекс (`WHERE ...`) экономит место и ускоряет поиск, но используется только если запрос содержит подходящее условие `WHERE`.",
-    "expectedSql": "CREATE INDEX idx_flt_route_sched_ac_cov ON flight(route_id, scheduled_departure, aircraft_id)",
-    "taskUz": "COVERING COMPOSITE (Mock 10 Q10!): `flight` da `route_id`, `scheduled_departure` filtrlaridan tashqari `aircraft_id` ni ham qamrab oluvchi (`(route_id, scheduled_departure, aircraft_id)`) `idx_flt_route_sched_ac_cov` indeksini yarating.\nManba: `flight`",
-    "taskEn": "Covering composite index: create `idx_flt_route_sched_ac_cov` on `flight(route_id, scheduled_departure, aircraft_id)`.\nTables: `flight`",
-    "taskRu": "Покрывающий составной индекс: создайте `idx_flt_route_sched_ac_cov` на `flight(route_id, scheduled_departure, aircraft_id)`.\nТаблицы: `flight`",
-    "task": "COVERING COMPOSITE (Mock 10 Q10!): `flight` da `route_id`, `scheduled_departure` filtrlaridan tashqari `aircraft_id` ni ham qamrab oluvchi (`(route_id, scheduled_departure, aircraft_id)`) `idx_flt_route_sched_ac_cov` indeksini yarating.\nManba: `flight`"
+    "expectedSql": "CREATE INDEX idx_pax_email_lower ON passenger(LOWER(email))",
+    "taskUz": "S07 Part B 7b (Expression Index — SARGability): `WHERE LOWER(email) = '...'` so'rovida oddiy indeks ishlamaydi! `passenger` da `LOWER(email)` ifodasi bo'yicha `idx_pax_email_lower` expression indeksini yarating.\nManba: `passenger`",
+    "taskEn": "S07 Part B 7b (Expression Index): create functional index `idx_pax_email_lower` on `passenger(LOWER(email))` so case-insensitive lookups avoid a full `Seq Scan`.\nTables: `passenger`",
+    "taskRu": "S07 Part B 7b (Функциональный индекс): создайте индекс `idx_pax_email_lower` на `passenger(LOWER(email))`, чтобы избежать `Seq Scan`.\nТаблицы: `passenger`",
+    "task": "S07 Part B 7b (Expression Index — SARGability): `WHERE LOWER(email) = '...'` so'rovida oddiy indeks ishlamaydi! `passenger` da `LOWER(email)` ifodasi bo'yicha `idx_pax_email_lower` expression indeksini yarating.\nManba: `passenger`"
   },
   {
     "id": 138,
@@ -745,7 +745,7 @@ window.QUESTIONS_S3 = [
     "difficulty": "Hard",
     "source": "W7 S3 • Partial & Covering Indexes",
     "tables": [
-      "employee"
+      "booking"
     ],
     "title": "Partial (WHERE) va Covering Indekslar #138",
     "titleEn": "Partial & Covering B-Tree Indexes #138",
@@ -753,11 +753,11 @@ window.QUESTIONS_S3 = [
     "hint": "`Partial Index` (`CREATE INDEX ... ON t(col) WHERE shart`) kam sonli muhim qatorlarni kichik hajmda indekslaydi; so'rovda ham aynan o'sha `WHERE` sharti bo'lsagina ishlaydi!",
     "hintEn": "A `Partial Index` (`WHERE predicate`) keeps the index compact and fast, and is used only when queries include a matching `WHERE` condition.",
     "hintRu": "Частичный индекс (`WHERE ...`) экономит место и ускоряет поиск, но используется только если запрос содержит подходящее условие `WHERE`.",
-    "expectedSql": "CREATE INDEX idx_emp_base_sal_name ON employee(base_airport, salary, last_name)",
-    "taskUz": "COVERING COMPOSITE: `employee` da `base_airport`, `salary`, `last_name` ustunlarini qamrab oluvchi `idx_emp_base_sal_name` kompozit indeksini yarating.\nManba: `employee`",
-    "taskEn": "Create covering composite index `idx_emp_base_sal_name` on `employee(base_airport, salary, last_name)`.\nTables: `employee`",
-    "taskRu": "Создайте покрывающий индекс `idx_emp_base_sal_name` на `employee(base_airport, salary, last_name)`.\nТаблицы: `employee`",
-    "task": "COVERING COMPOSITE: `employee` da `base_airport`, `salary`, `last_name` ustunlarini qamrab oluvchi `idx_emp_base_sal_name` kompozit indeksini yarating.\nManba: `employee`"
+    "expectedSql": "CREATE INDEX idx_bk_date_inc ON booking(booked_at) INCLUDE (channel, total_amount)",
+    "taskUz": "S07 Part B D5 (`INCLUDE` Covering Index -> `Index Only Scan`): `booking` da `booked_at` kaliti yoniga `INCLUDE (channel, total_amount)` qo'shib, jadvalni o'qimasdan (`Heap Fetches: 0`) javob beruvchi `idx_bk_date_inc` indeksini yarating.\nManba: `booking`",
+    "taskEn": "S07 Part B D5 (Covering Index with `INCLUDE`): create `idx_bk_date_inc` on `booking(booked_at) INCLUDE (channel, total_amount)` to enable an `Index Only Scan`.\nTables: `booking`",
+    "taskRu": "S07 Part B D5 (Покрывающий индекс `INCLUDE`): создайте `idx_bk_date_inc` на `booking(booked_at) INCLUDE (channel, total_amount)` для `Index Only Scan`.\nТаблицы: `booking`",
+    "task": "S07 Part B D5 (`INCLUDE` Covering Index -> `Index Only Scan`): `booking` da `booked_at` kaliti yoniga `INCLUDE (channel, total_amount)` qo'shib, jadvalni o'qimasdan (`Heap Fetches: 0`) javob beruvchi `idx_bk_date_inc` indeksini yarating.\nManba: `booking`"
   },
   {
     "id": 139,

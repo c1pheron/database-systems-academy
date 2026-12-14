@@ -1547,7 +1547,7 @@ window.QUESTIONS_S4 = [
     "difficulty": "Pro",
     "source": "W7 S4 • Tier 3: Trends, Outliers & Movements",
     "tables": [
-      "flight"
+      "ticket"
     ],
     "title": "LAG/LEAD Trend, Spike va Harakat #225",
     "titleEn": "Period Trends, Outliers & Rank Movement #225",
@@ -1555,11 +1555,11 @@ window.QUESTIONS_S4 = [
     "hint": "`AVG(...) OVER (... ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING)` oldingi 3 ta nuqtani oladi; H1 vs H2 reyting harakatida barcha guruhlar avval alohida CTE da reytinglanishi shart!",
     "hintEn": "`ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING` gives strictly prior benchmarks; for H1 vs H2 rank movements, rank all cohorts in both halves before filtering.",
     "hintRu": "`ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING` берёт строго прошлые строки; для динамики рангов сначала проранжируйте все группы в обоих периодах.",
-    "expectedSql": "WITH ac_gap AS (SELECT f.aircraft_id, f.flight_id, f.flight_no, f.scheduled_departure, LAG(f.actual_arrival) OVER (PARTITION BY f.aircraft_id ORDER BY f.scheduled_departure ASC, f.flight_id ASC) AS prev_arr FROM flight f WHERE f.status = 'COMPLETED') SELECT aircraft_id, flight_id, flight_no, scheduled_departure, prev_arr, ROUND((EXTRACT(EPOCH FROM (scheduled_departure - prev_arr)) / 60)::numeric) AS turnaround_mins FROM ac_gap WHERE prev_arr IS NOT NULL ORDER BY turnaround_mins ASC, flight_id ASC",
-    "taskUz": "Samolyot turnaround (tayyorlanish) vaqti: `'COMPLETED'` reyslarda oldingi reys qo'ngan (`prev_arr` via `LAG`) vaqtdan keyingi uchishgacha o'tgan daqiqani (`turnaround_mins`) hisoblang (`turnaround_mins` ASC, `flight_id` ASC).\nManba: `flight`",
-    "taskEn": "Aircraft turnaround minutes: in a CTE on `'COMPLETED'` flights, get previous `actual_arrival` per `aircraft_id` via `LAG` (`prev_arr`), then compute rounded minutes between `prev_arr` and `scheduled_departure` (`turnaround_mins`). Sort by `turnaround_mins` ASC, `flight_id` ASC.\nTables: `flight`",
-    "taskRu": "Время оборота борта в минутах (`turnaround_mins`): в CTE для `'COMPLETED'` рейсов получите прошлое прибытие `prev_arr` через `LAG` и вычислите разницу до следующего вылета (`turnaround_mins` ASC, `flight_id` ASC).\nТаблицы: `flight`",
-    "task": "Samolyot turnaround (tayyorlanish) vaqti: `'COMPLETED'` reyslarda oldingi reys qo'ngan (`prev_arr` via `LAG`) vaqtdan keyingi uchishgacha o'tgan daqiqani (`turnaround_mins`) hisoblang (`turnaround_mins` ASC, `flight_id` ASC).\nManba: `flight`"
+    "expectedSql": "WITH tkt_cum AS (SELECT t.flight_id, t.ticket_id, t.price, SUM(t.price) OVER (PARTITION BY t.flight_id ORDER BY t.ticket_id ASC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS run_rev, ROW_NUMBER() OVER (PARTITION BY t.flight_id ORDER BY t.ticket_id ASC) AS seq_no FROM ticket t), crossed AS (SELECT flight_id, ticket_id, seq_no, price, run_rev, ROW_NUMBER() OVER (PARTITION BY flight_id ORDER BY seq_no ASC) AS first_hit FROM tkt_cum WHERE run_rev >= 1000) SELECT flight_id, ticket_id, seq_no, price, run_rev FROM crossed WHERE first_hit = 1 ORDER BY run_rev DESC, flight_id ASC",
+    "taskUz": "S07 HA2 (Yig'ma chegaradan o'tish): har bir reys (`flight_id`) da `ticket_id` tartibida sotilgan chiptalar yig'indisi (`run_rev`, `ROWS`) BIRINCHI MARTA `1000` ga yetgan yoki oshgan (`run_rev >= 1000`, `first_hit = 1`) chiptani `2-CTE` bilan toping (`flight_id`, `ticket_id`, `seq_no`, `price`, `run_rev`). Tartib: `run_rev` DESC, `flight_id` ASC.\nManba: `ticket`",
+    "taskEn": "S07 HA2 (Threshold crossing): using a 2-step CTE on `ticket`, track cumulative `run_rev` (`ROWS`) per `flight_id` by `ticket_id ASC` and return the very first ticket where `run_rev >= 1000` (`first_hit = 1`). Sort by `run_rev` DESC, `flight_id` ASC.\nTables: `ticket`",
+    "taskRu": "S07 HA2 (Переход порога): через 2-шаговый CTE по `ticket` отслеживайте накопительную выручку `run_rev` (`ROWS`) внутри `flight_id` и найдите первый билет, где `run_rev >= 1000` (`first_hit = 1`; `run_rev` DESC, `flight_id` ASC).\nТаблицы: `ticket`",
+    "task": "S07 HA2 (Yig'ma chegaradan o'tish): har bir reys (`flight_id`) da `ticket_id` tartibida sotilgan chiptalar yig'indisi (`run_rev`, `ROWS`) BIRINCHI MARTA `1000` ga yetgan yoki oshgan (`run_rev >= 1000`, `first_hit = 1`) chiptani `2-CTE` bilan toping (`flight_id`, `ticket_id`, `seq_no`, `price`, `run_rev`). Tartib: `run_rev` DESC, `flight_id` ASC.\nManba: `ticket`"
   },
   {
     "id": 226,
