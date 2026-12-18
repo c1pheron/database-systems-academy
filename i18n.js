@@ -2,7 +2,7 @@
  * ============================================================================
  * SEVENTYONE+ ACADEMY — TRILINGUAL I18N SYSTEM (UZ / RU / EN)
  * Seamlessly manages Uzbek, Russian & English translations across the entire application.
- * Author: 00023271 • Level 5 • WIUT • 00023271@wiut.uz
+ * Author: Anonymous • Level 5 • WIUT
  * ============================================================================
  */
 
@@ -184,7 +184,7 @@
 
       // Portal (index.html)
       portal_brand_sub: "Computer Science 70+ Ekotizimi • 3 Modul • 2,700 ta Amaliy Keys",
-      portal_user_name: "CS Muhandisi",
+      portal_user_name: "Anonim",
       portal_user_rank: "⭐ Cyber Intern",
       portal_stat_solved: "Jami Bajarildi:",
       portal_stat_capital: "Jami Ball:",
@@ -205,11 +205,11 @@
       portal_oop_btn: "☕ OOP Moduliga Kirish →",
 
       // Portal Author Footer
-      portal_footer_author_id: "Muallif: 00023271",
+      portal_footer_author_id: "Muallif: Anonim",
       portal_footer_desc: "Level 5 talabasi (BSc Computer Science) • Toshkent xalqaro Westminster universiteti (WIUT)",
       portal_footer_badge: "🎯 70%+ First Class Honours Platformasi",
       portal_footer_contact: "Murojaat uchun:",
-      portal_footer_email: "00023271@wiut.uz",
+      portal_footer_email: "Anonim • WIUT",
 
       // DS Hub (ds-hub.html)
       hub_back_portal: "← SeventyOne+ Portali",
@@ -422,7 +422,7 @@
 
       // Portal (index.html)
       portal_brand_sub: "Экосистема Computer Science 70+ • 3 Модуля • 2,700 Практических Кейсов",
-      portal_user_name: "CS Инженер",
+      portal_user_name: "Аноним",
       portal_user_rank: "⭐ Cyber Intern",
       portal_stat_solved: "Всего Решено:",
       portal_stat_capital: "Всего Баллов:",
@@ -443,11 +443,11 @@
       portal_oop_btn: "☕ Войти в Модуль OOP →",
 
       // Portal Author Footer
-      portal_footer_author_id: "Автор: 00023271",
+      portal_footer_author_id: "Автор: Аноним",
       portal_footer_desc: "Студент Level 5 (BSc Computer Science) • Международный Вестминстерский университет в Ташкенте (WIUT)",
       portal_footer_badge: "🎯 Платформа для 70%+ First Class Honours",
       portal_footer_contact: "Контакты:",
-      portal_footer_email: "00023271@wiut.uz",
+      portal_footer_email: "Аноним • WIUT",
 
       // DS Hub (ds-hub.html)
       hub_back_portal: "← Портал SeventyOne+",
@@ -660,7 +660,7 @@
 
       // Portal (index.html)
       portal_brand_sub: "Computer Science 70+ Ecosystem • 3 Modules • 2,700 Practical Cases",
-      portal_user_name: "CS Engineer",
+      portal_user_name: "Anonymous",
       portal_user_rank: "⭐ Cyber Intern",
       portal_stat_solved: "Total Solved:",
       portal_stat_capital: "Total Score:",
@@ -681,11 +681,11 @@
       portal_oop_btn: "☕ Enter OOP Module →",
 
       // Portal Author Footer
-      portal_footer_author_id: "Author: 00023271",
+      portal_footer_author_id: "Author: Anonymous",
       portal_footer_desc: "Level 5 Student (BSc Computer Science) • Westminster International University in Tashkent (WIUT)",
       portal_footer_badge: "🎯 70%+ First Class Honours Platform",
       portal_footer_contact: "Contact:",
-      portal_footer_email: "00023271@wiut.uz",
+      portal_footer_email: "Anonymous • WIUT",
 
       // DS Hub (ds-hub.html)
       hub_back_portal: "← SeventyOne+ Portal",

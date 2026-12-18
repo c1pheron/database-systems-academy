@@ -1,7 +1,7 @@
 // ============================================================================
 // OOP ACADEMY — UNIFIED TRILINGUAL I18N ENGINE (UZ / RU / EN)
 // Seamlessly translates OOP Hub, 6 Weekly Game Simulators, and Dictionary
-// Author: 00023271 • Level 5 • WIUT • 00023271@wiut.uz
+// Author: Anonymous • Level 5 • WIUT
 // Professor Ada • WIUT Object-Oriented Programming (5COSC018C)
 // ============================================================================
 

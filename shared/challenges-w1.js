@@ -1,5 +1,5 @@
 // WIUT OOP (5COSC018C) — WEEK 1 DATASET (50 PROGRESSIVE CHALLENGES)
-// Full Trilingual Support (UZ / RU / EN) — Author: 00023271 • Level 5 • WIUT • 00023271@wiut.uz
+// Full Trilingual Support (UZ / RU / EN) — Author: Anonymous • Level 5 • WIUT
 (typeof window !== 'undefined' ? window : global).OOP_CHALLENGES_W1 = [
   {
     "id": 1,

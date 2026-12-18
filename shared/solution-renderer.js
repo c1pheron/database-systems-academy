@@ -3,7 +3,7 @@
 // Renders rich architectural explanation, clean code, copy/load actions,
 // line-by-line breakdown, common pitfalls, and Westminster CW2/Viva exam guidance.
 // Full Trilingual Support (UZ / RU / EN)
-// Author: 00023271 • Level 5 • WIUT • 00023271@wiut.uz
+// Author: Anonymous • Level 5 • WIUT
 // ============================================================================
 
 (function (global) {

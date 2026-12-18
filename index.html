@@ -518,9 +518,9 @@
       <!-- User Profile & Stats -->
       <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
         <div class="hud-profile-pill">
-          <div style="font-size:18px;">👨‍💻</div>
+          <div style="font-size:18px;">🕵️</div>
           <div class="profile-info">
-            <span id="grandUserName" class="profile-name" data-i18n="portal_user_name">CS Muhandisi</span>
+            <span id="grandUserName" class="profile-name" data-i18n="portal_user_name">Anonim</span>
             <span id="grandUserRank" class="profile-rank" data-i18n="portal_user_rank">⭐ Cyber Intern</span>
           </div>
         </div>
@@ -722,11 +722,11 @@
     <footer style="margin-top: 40px; padding: 24px 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); background: rgba(22, 27, 34, 0.6); border-radius: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
       <div style="display: flex; align-items: center; gap: 14px;">
         <div style="width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #0284c7, #7c3aed); display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);">
-          👨‍💻
+          🕵️
         </div>
         <div>
           <div style="font-size: 14px; font-weight: 700; color: #fff;">
-            <span data-i18n="portal_footer_author_id">Muallif: 00023271</span>
+            <span data-i18n="portal_footer_author_id">Muallif: Anonim</span>
           </div>
           <div style="font-size: 12px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;" data-i18n="portal_footer_desc">
             Level 5 talabasi (BSc Computer Science) • Toshkent xalqaro Westminster universiteti (WIUT)
@@ -737,9 +737,9 @@
         <span style="font-size: 11px; color: #94a3b8; background: rgba(255, 255, 255, 0.05); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1);" data-i18n="portal_footer_badge">
           🎯 70%+ First Class Honours Platformasi
         </span>
-        <a href="mailto:00023271@wiut.uz" style="font-size: 11px; font-weight: 600; color: #a5b4fc; text-decoration: none; background: rgba(165, 180, 252, 0.1); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(165, 180, 252, 0.25); display: inline-flex; align-items: center; gap: 4px;">
-          <span>✉️</span> <span data-i18n="portal_footer_email">00023271@wiut.uz</span>
-        </a>
+        <span style="font-size: 11px; font-weight: 600; color: #a5b4fc; background: rgba(165, 180, 252, 0.1); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(165, 180, 252, 0.25); display: inline-flex; align-items: center; gap: 4px;">
+          <span>🕵️</span> <span data-i18n="portal_footer_email">Anonim • WIUT</span>
+        </span>
         <a href="https://t.me/seventyoneplus_bot" target="_blank" style="font-size: 11px; font-weight: 700; color: #38bdf8; text-decoration: none; background: rgba(56, 189, 248, 0.12); padding: 5px 14px; border-radius: 20px; border: 1px solid rgba(56, 189, 248, 0.3); display: inline-flex; align-items: center; gap: 4px;">
           <span>🤖</span> <span>@seventyoneplus_bot</span>
         </a>
@@ -761,11 +761,7 @@
           tg.expand();
           if (tg.setHeaderColor) tg.setHeaderColor("#161b22");
           if (tg.setBackgroundColor) tg.setBackgroundColor("#0d1117");
-          const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-          if (user) {
-            const nameEl = document.getElementById("grandUserName");
-            if (nameEl) nameEl.textContent = user.first_name + (user.last_name ? " " + user.last_name : "");
-          }
+          // Anonymous mode on portal HUD: keep Anonim / Anonymous instead of personal Telegram name
         } catch (e) {
           console.warn("Telegram init warning:", e);
         }
