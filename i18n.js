@@ -2,7 +2,7 @@
  * ============================================================================
  * SEVENTYONE+ ACADEMY — TRILINGUAL I18N SYSTEM (UZ / RU / EN)
  * Seamlessly manages Uzbek, Russian & English translations across the entire application.
- * Author: Anonymous • Level 5 • WIUT
+ * Author: Anonymous • Level 5
  * ============================================================================
  */
 
@@ -183,12 +183,12 @@
       sec_10_badge: "10F • Korporativ",
 
       // Portal (index.html)
-      portal_brand_sub: "Computer Science 70+ Ekotizimi • 3 Modul • 2,700 ta Amaliy Keys",
+      portal_brand_sub: "SeventyOne+ 70+ Ekotizimi • 3 Modul • 2,700 ta Amaliy Keys",
       portal_user_name: "Anonim",
       portal_user_rank: "⭐ Cyber Intern",
       portal_stat_solved: "Jami Bajarildi:",
       portal_stat_capital: "Jami Ball:",
-      portal_hero_title: "Computer Science Interaktiv IT Modullar Simulyatori",
+      portal_hero_title: "Interaktiv IT Modullar Simulyatori",
       portal_hero_desc: "Xush kelibsiz! Ushbu platforma quruq nazariyadan xoli, 100% amaliy va Sokratik pedagogikaga asoslangan. Quyidagi 3 ta asosiy akademik yo'nalishdan birini tanlang va 1-haftadan 6-haftagacha bo'lgan chuqurlashtirilgan amaliy simulyatorlarga sho'ng'ing:",
       portal_progress_label: "Platformaning Umumiy O'zlashtirilishi",
       portal_progress_completed: "Bajarildi",
@@ -206,10 +206,10 @@
 
       // Portal Author Footer
       portal_footer_author_id: "Muallif: Anonim",
-      portal_footer_desc: "Level 5 talabasi (BSc Computer Science) • Toshkent xalqaro Westminster universiteti (WIUT)",
+      portal_footer_desc: "Level 5 • SeventyOne+ Akademik Platformasi",
       portal_footer_badge: "🎯 70%+ First Class Honours Platformasi",
       portal_footer_contact: "Murojaat uchun:",
-      portal_footer_email: "Anonim • WIUT",
+      portal_footer_email: "Anonim",
 
       // DS Hub (ds-hub.html)
       hub_back_portal: "← SeventyOne+ Portali",
@@ -421,12 +421,12 @@
       sec_10_badge: "10F • Корпоратив",
 
       // Portal (index.html)
-      portal_brand_sub: "Экосистема Computer Science 70+ • 3 Модуля • 2,700 Практических Кейсов",
+      portal_brand_sub: "Экосистема SeventyOne+ 70+ • 3 Модуля • 2,700 Практических Кейсов",
       portal_user_name: "Аноним",
       portal_user_rank: "⭐ Cyber Intern",
       portal_stat_solved: "Всего Решено:",
       portal_stat_capital: "Всего Баллов:",
-      portal_hero_title: "Интерактивный IT-Симулятор Модулей Computer Science",
+      portal_hero_title: "Интерактивный IT-Симулятор Модулей",
       portal_hero_desc: "Добро пожаловать! Платформа построена на 100% практической и сократовской методике без сухой теории. Выберите один из 3 академических треков ниже и погрузитесь в симуляторы с 1 по 6 недели:",
       portal_progress_label: "Общий Прогресс Платформы",
       portal_progress_completed: "Завершено",
@@ -444,10 +444,10 @@
 
       // Portal Author Footer
       portal_footer_author_id: "Автор: Аноним",
-      portal_footer_desc: "Студент Level 5 (BSc Computer Science) • Международный Вестминстерский университет в Ташкенте (WIUT)",
+      portal_footer_desc: "Level 5 • Академическая платформа SeventyOne+",
       portal_footer_badge: "🎯 Платформа для 70%+ First Class Honours",
       portal_footer_contact: "Контакты:",
-      portal_footer_email: "Аноним • WIUT",
+      portal_footer_email: "Аноним",
 
       // DS Hub (ds-hub.html)
       hub_back_portal: "← Портал SeventyOne+",
@@ -659,12 +659,12 @@
       sec_10_badge: "10F • Enterprise",
 
       // Portal (index.html)
-      portal_brand_sub: "Computer Science 70+ Ecosystem • 3 Modules • 2,700 Practical Cases",
+      portal_brand_sub: "SeventyOne+ 70+ Ecosystem • 3 Modules • 2,700 Practical Cases",
       portal_user_name: "Anonymous",
       portal_user_rank: "⭐ Cyber Intern",
       portal_stat_solved: "Total Solved:",
       portal_stat_capital: "Total Score:",
-      portal_hero_title: "Computer Science Interactive IT Modules Simulator",
+      portal_hero_title: "Interactive IT Modules Simulator",
       portal_hero_desc: "Welcome! This platform is designed based on a 100% hands-on and Socratic pedagogy free from dry theory. Select one of the 3 core academic tracks below and dive into in-depth practical simulators spanning Weeks 1 through 6:",
       portal_progress_label: "Overall Platform Mastery",
       portal_progress_completed: "Completed",
@@ -682,10 +682,10 @@
 
       // Portal Author Footer
       portal_footer_author_id: "Author: Anonymous",
-      portal_footer_desc: "Level 5 Student (BSc Computer Science) • Westminster International University in Tashkent (WIUT)",
+      portal_footer_desc: "Level 5 • SeventyOne+ Academic Platform",
       portal_footer_badge: "🎯 70%+ First Class Honours Platform",
       portal_footer_contact: "Contact:",
-      portal_footer_email: "Anonymous • WIUT",
+      portal_footer_email: "Anonymous",
 
       // DS Hub (ds-hub.html)
       hub_back_portal: "← SeventyOne+ Portal",

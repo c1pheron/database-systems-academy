@@ -1,8 +1,8 @@
 // ============================================================================
 // OOP ACADEMY — UNIFIED TRILINGUAL I18N ENGINE (UZ / RU / EN)
 // Seamlessly translates OOP Hub, 6 Weekly Game Simulators, and Dictionary
-// Author: Anonymous • Level 5 • WIUT
-// Professor Ada • WIUT Object-Oriented Programming (5COSC018C)
+// Author: Anonymous • Level 5
+// Professor Ada • Object-Oriented Programming (5COSC018C)
 // ============================================================================
 
 (function () {
@@ -22,7 +22,7 @@
       stat_points_unit: " Ball",
       btn_dict: "📖 Lug'at & Qidiruv",
       hub_hero_title: "Java Core, GoF Design Patterns & Clean Code Arxitekturasi",
-      hub_hero_desc: "Xush kelibsiz! Ushbu platforma Westminster 5COSC018C (OOP) moduli bo'yicha to'liq amaliy tayyorgarlik uchun yaratilgan: Haqiqiy OpenJDK 21 kompilyatori, jonli UML klass diagrammasi, inkapsulyatsiya, polimorfizm, 23 ta GoF dizayn patternlari hamda Assessment 2 (50%) Console Order tizimini qurish bo'yicha 6 ta modul va 900 ta amaliy vazifa!",
+      hub_hero_desc: "Xush kelibsiz! Ushbu platforma 5COSC018C (OOP) moduli bo'yicha to'liq amaliy tayyorgarlik uchun yaratilgan: Haqiqiy OpenJDK 21 kompilyatori, jonli UML klass diagrammasi, inkapsulyatsiya, polimorfizm, 23 ta GoF dizayn patternlari hamda Assessment 2 (50%) Console Order tizimini qurish bo'yicha 6 ta modul va 900 ta amaliy vazifa!",
       hub_progress_title: "OOP Modulining Umumiy O'zlashtirilishi",
       hub_completed: "Bajarildi",
       hub_track_title: "🗺️ O'quv Yo'nalishi & 6 ta Korporativ Modul",
@@ -49,7 +49,7 @@
       hub_w5_btn: "5-Modulga Kirish →",
 
       hub_w6_title: "GoF Dizayn Patternlari & CW2 Buyurtma Tizimi",
-      hub_w6_desc: "23 ta GoF Patternlar (Singleton, Factory, Builder, Decorator, Adapter, Strategy, Observer) va Westminster Assessment 2 (50%) Console Order tizimini qurish.",
+      hub_w6_desc: "23 ta GoF Patternlar (Singleton, Factory, Builder, Decorator, Adapter, Strategy, Observer) va Assessment 2 (50%) Console Order tizimini qurish.",
       hub_w6_btn: "6-Modulga Kirish →",
 
       hub_w7_title: "Polimorfizm & Dinamik Metod Bog'lanishi",
@@ -101,7 +101,7 @@
       stat_points_unit: " Баллов",
       btn_dict: "📖 Словарь и Поиск",
       hub_hero_title: "Java Core, Паттерны GoF и Архитектура Clean Code",
-      hub_hero_desc: "Добро пожаловать! Практическая подготовка по Westminster 5COSC018C (OOP): компилятор OpenJDK 21, живые UML диаграммы классов, инкапсуляция, полиморфизм, 23 паттерна GoF и Assessment 2 (50%) Console Order App на 6 модулях и 900 задачах!",
+      hub_hero_desc: "Добро пожаловать! Практическая подготовка по 5COSC018C (OOP): компилятор OpenJDK 21, живые UML диаграммы классов, инкапсуляция, полиморфизм, 23 паттерна GoF и Assessment 2 (50%) Console Order App на 6 модулях и 900 задачах!",
       hub_progress_title: "Общий Прогресс Модуля OOP",
       hub_completed: "Завершено",
       hub_track_title: "🗺️ Учебный Трек и 6 Корпоративных Модулей",
@@ -128,7 +128,7 @@
       hub_w5_btn: "Войти в Модуль 5 →",
 
       hub_w6_title: "Паттерны Проектирования GoF и Консольное Приложение CW2",
-      hub_w6_desc: "23 паттерна GoF (Singleton, Factory, Builder, Decorator, Adapter, Strategy, Observer) и курсовая работа Westminster Assessment 2 (50%).",
+      hub_w6_desc: "23 паттерна GoF (Singleton, Factory, Builder, Decorator, Adapter, Strategy, Observer) и курсовая работа Assessment 2 (50%).",
       hub_w6_btn: "Войти в Модуль 6 →",
 
       hub_w7_title: "Полиморфизм и Динамическое Связывание",
@@ -180,7 +180,7 @@
       stat_points_unit: " Pts",
       btn_dict: "📖 Dictionary & Search",
       hub_hero_title: "Java Core, GoF Design Patterns & Clean Code Architecture",
-      hub_hero_desc: "Welcome! Designed for Westminster 5COSC018C (OOP) practical mastery: authentic OpenJDK 21 compiler, live UML class diagrams, encapsulation, polymorphism, 23 GoF design patterns, and Assessment 2 (50%) Console Order App across 6 modules and 900 progressive challenges!",
+      hub_hero_desc: "Welcome! Designed for 5COSC018C (OOP) practical mastery: authentic OpenJDK 21 compiler, live UML class diagrams, encapsulation, polymorphism, 23 GoF design patterns, and Assessment 2 (50%) Console Order App across 6 modules and 900 progressive challenges!",
       hub_progress_title: "OOP Curriculum Overall Mastery",
       hub_completed: "Completed",
       hub_track_title: "🗺️ Curriculum Path & 6 Enterprise Modules",
@@ -207,7 +207,7 @@
       hub_w5_btn: "Enter Module 5 →",
 
       hub_w6_title: "GoF Design Patterns & CW2 Console App",
-      hub_w6_desc: "23 GoF Patterns (Singleton, Factory, Builder, Decorator, Adapter, Strategy, Observer) and Westminster Assessment 2 (50%) Console Order Application.",
+      hub_w6_desc: "23 GoF Patterns (Singleton, Factory, Builder, Decorator, Adapter, Strategy, Observer) and Assessment 2 (50%) Console Order Application.",
       hub_w6_btn: "Enter Module 6 →",
 
       hub_w7_title: "Polymorphism & Dynamic Method Dispatch",

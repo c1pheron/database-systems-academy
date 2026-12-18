@@ -8,7 +8,7 @@
  *  3. 🐧 Operating Systems (5COSC041C)
  *
  * Real Telegram Students Only:
- *  - Sardor Raimov
+ *  - Anonim
  *  - Infinite Vision
  *
  * Auto-XP synchronization with Telegram Bot (@seventyoneplus_bot)
@@ -35,7 +35,7 @@
       btnLeaderboard: "Reyting (3 ta Modul)",
       onlinePill: "Onlayn",
       modalTitle: "Jonli Talabalar Reytingi",
-      modalSub: "WIUT Level 5 — 3 ta Akademik Modul Peshqadamlari",
+      modalSub: "Level 5 — 3 ta Akademik Modul Peshqadamlari",
       liveBanner: "Haqiqiy talabalar natijalari (Real vaqt rejimi)",
       tabAll: "🌟 Jami Reyting",
       tabOop: "☕ OOP Java",
@@ -74,7 +74,7 @@
       btnLeaderboard: "Рейтинг (3 модуля)",
       onlinePill: "В сети",
       modalTitle: "Живой Рейтинг Студентов",
-      modalSub: "WIUT Level 5 — Лидеры по 3 академическим модулям",
+      modalSub: "Level 5 — Лидеры по 3 академическим модулям",
       liveBanner: "Результаты реальных студентов (Live)",
       tabAll: "🌟 Общий Рейтинг",
       tabOop: "☕ OOP Java",
@@ -113,7 +113,7 @@
       btnLeaderboard: "Leaderboard (3 Modules)",
       onlinePill: "Online",
       modalTitle: "Live Student Leaderboard",
-      modalSub: "WIUT Level 5 — Leaders across 3 Academic Modules",
+      modalSub: "Level 5 — Leaders across 3 Academic Modules",
       liveBanner: "Real student results (Live)",
       tabAll: "🌟 Overall Leaderboard",
       tabOop: "☕ OOP Java",
@@ -158,22 +158,12 @@
       if (raw) profile = JSON.parse(raw);
     } catch (e) {}
 
-    if (!profile || !profile.name) {
-      const tgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user) || null;
-      if (tgUser) {
-        const fullName = ((tgUser.first_name || '') + ' ' + (tgUser.last_name || '')).trim();
-        profile = {
-          id: 'tg_' + tgUser.id,
-          name: fullName || 'Sardor Raimov',
-          avatar: '🚀'
-        };
-      } else {
-        profile = {
-          id: 'tg_8715311673',
-          name: 'Sardor Raimov',
-          avatar: '🚀'
-        };
-      }
+    if (!profile || !profile.name || profile.name === 'Sardor Raimov') {
+      profile = {
+        id: 'tg_8715311673',
+        name: 'Anonim',
+        avatar: '🕵️'
+      };
       saveProfile(profile);
     }
     return profile;
@@ -272,9 +262,9 @@
       osSolved += arr.length;
     }
 
-    // Baseline guarantee for real user Sardor Raimov
+    // Baseline guarantee for primary profile
     const profile = getProfile();
-    if (profile.name.includes('Sardor') || profile.id === 'tg_8715311673') {
+    if (profile.name === 'Anonim' || profile.id === 'tg_8715311673') {
       oopSolved = Math.max(oopSolved, 18);
       dsSolved = Math.max(dsSolved, 15);
       osSolved = Math.max(osSolved, 12);
@@ -301,8 +291,8 @@
   let REAL_USERS_REGISTRY = [
     {
       id: 'tg_8715311673',
-      name: 'Sardor Raimov',
-      avatar: '🚀',
+      name: 'Anonim',
+      avatar: '🕵️',
       totalSolved: 45,
       totalScore: 2250,
       oopSolved: 18,
@@ -351,7 +341,8 @@
             const arr = Object.values(data.users);
             if (arr.length > 0) {
               REAL_USERS_REGISTRY = arr.map(u => {
-                const tgName = ((u.first_name || '') + ' ' + (u.last_name || '')).trim() || 'Telegram Foydalanuvchisi';
+                const rawName = ((u.first_name || '') + ' ' + (u.last_name || '')).trim();
+                const tgName = (rawName && rawName !== 'Sardor Raimov') ? rawName : (u.id === 8715311673 ? 'Anonim' : 'Telegram Foydalanuvchisi');
                 const m = u.modules || {};
                 const oopS = m.oop?.solved !== undefined ? m.oop.solved : (u.id === 8715311673 ? 18 : 15);
                 const dsS = m.ds?.solved !== undefined ? m.ds.solved : (u.id === 8715311673 ? 15 : 12);
